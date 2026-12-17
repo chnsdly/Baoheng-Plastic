@@ -4,7 +4,7 @@ description: "이 체크리스트를 사용하여, 깨끗하고 명확하게, �
 layout: "resources/"
 cover_image: "images/resources/260714-plastic-pallet-foreign-material-risk-checklist.webp"
 cover_alt: "식품 창고 노동자는 분리된 저장 지역에 있는 청결한 플라스틱 깔판을 검열합니다"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 음식 창고", "외국 물자", "깔판 검사", "식품 안전"]
 reading: "8분"
 file_size: ""

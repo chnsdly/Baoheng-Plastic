@@ -1,128 +1,56 @@
 {{ define "main" }}
-  {{ $products := .RegularPagesRecursive.ByTitle }}
-  {{ $productsRoot := .Site.GetPage "section" "products" }}
-  {{ $listingCopy := $productsRoot.Params.listing }}
-  {{ $families := slice }}
-  {{ with $productsRoot }}{{ $families = .Sections.ByWeight }}{{ end }}
-  {{ $contactURL := "/contact/" | relLangURL }}
-  {{ $selectionURL := "/selection-support/" | relLangURL }}
-
-  <section class="product-listing">
-    <div class="container product-listing__inner">
-      <header class="product-listing__hero">
-        <div class="product-listing__hero-copy">
-          <p class="product-listing__eyebrow">{{ $listingCopy.eyebrow }}</p>
-          <h1 class="product-listing__title">{{ .Title }}</h1>
-          <p class="product-listing__intro">
-            {{ with .Description }}
-              {{ . }}
-            {{ else }}
-              {{ $listingCopy.intro }}
-            {{ end }}
-          </p>
-        </div>
-        <div class="product-listing__hero-actions">
-          <a class="button" href="{{ $contactURL }}">{{ i18n "contact_us" }}</a>
-        </div>
-      </header>
-
-      <div class="product-listing__layout">
-        {{ partial "product-sidebar.html" (dict "page" .) }}
-
-        <div class="product-listing__body">
-          <div class="product-listing__body-header">
-            <p class="product-listing__result-count">
-              <strong>{{ len $products }}</strong>
-              <span>{{ i18n "products" }}</span>
-            </p>
-            <a class="text-link" href="{{ $selectionURL }}">{{ i18n "product_selection_support" }}</a>
-          </div>
-          <div class="product-listing__grid">
-            {{ range $products }}
-              {{ $pageCats := slice }}
-              {{ $family := .Params.product_family | default .Params.product_type }}
-              {{ $series := .Params.product_series }}
-              {{ $familyLabel := $family }}
-              {{ $seriesLabel := $series }}
-              {{ $hasSeriesSection := false }}
-              {{ $productURL := .RelPermalink }}
-              {{ range $families }}
-                {{ if hasPrefix $productURL .RelPermalink }}
-                  {{ $familyLabel = .Title }}
-                  {{ range .Sections.ByWeight }}
-                    {{ if hasPrefix $productURL .RelPermalink }}
-                      {{ $seriesLabel = .Title }}
-                      {{ $hasSeriesSection = true }}
-                    {{ end }}
-                  {{ end }}
-                {{ end }}
-              {{ end }}
-              {{ if and (not $hasSeriesSection) (ne $.Site.Language.Lang "en") }}{{ $seriesLabel = "" }}{{ end }}
-              {{ $kind := .Params.product_kind | default "model" }}
-              {{ with $family }}{{ $pageCats = $pageCats | append . }}{{ end }}
-              {{ with $series }}{{ $pageCats = $pageCats | append . }}{{ end }}
-              {{ with .Params.product_filters }}
-                {{ range . }}{{ $pageCats = $pageCats | append . }}{{ end }}
-              {{ end }}
-              {{ with .Params.pallet_category }}
-                {{ $catVal := . }}
-                {{ if eq (printf "%T" $catVal) "string" }}
-                  {{ $pageCats = $pageCats | append $catVal }}
-                {{ else }}
-                  {{ range $catVal }}{{ $pageCats = $pageCats | append . }}{{ end }}
-                {{ end }}
-              {{ end }}
-              {{ $pageCats = uniq $pageCats }}
-              {{ $productCopy := partial "product-copy.html" . }}
-              {{ $descSource := (index $productCopy "card") | default .Description | default .Params.hero_description | default .Summary }}
-              {{ $desc := $descSource | plainify }}
-              {{ $specs := .Params.specs | default dict }}
-              {{ $dimensions := index $specs "dimensions" }}
-              {{ $dynamicLoad := index $specs "dynamic_load" }}
-              {{ $productTitle := .Title }}
-              <article class="product-listing__card" data-product-card data-categories="{{ delimit $pageCats "|" }}">
-                <a class="product-listing__card-link" href="{{ .RelPermalink }}">
-                  <figure class="product-listing__media">
-                    {{ with .Params.featured_image }}
-                      {{ partial "responsive-image.html" (dict
-                        "src" .
-                        "alt" $productTitle
-                        "class" "product-listing__image"
-                        "sizes" "(min-width: 64rem) 25vw, (min-width: 48rem) 33vw, 92vw"
-                        "widths" (slice 320 480 640 800)
-                      ) }}
-                    {{ else }}
-                      <span class="product-listing__placeholder">{{ .Params.product_type | default "Product" }}</span>
-                    {{ end }}
-                  </figure>
-                  <div class="product-listing__content">
-                    {{ if or $familyLabel $seriesLabel }}
-                      <div class="product-listing__meta">
-                        {{ with $familyLabel }}<p class="product-listing__type">{{ . }}</p>{{ end }}
-                        {{ if ne $kind "model" }}<span class="product-listing__badge">{{ humanize $kind }}</span>{{ end }}
-                      </div>
-                    {{ end }}
-                    <h2 class="product-listing__card-title">{{ .Title }}</h2>
-                    {{ with $seriesLabel }}<p class="product-listing__series-text">{{ . }}</p>{{ end }}
-                    {{ with $desc }}<p class="product-listing__summary">{{ truncate 150 . }}</p>{{ end }}
-                    {{ if or $dimensions $dynamicLoad }}
-                      <dl class="product-listing__specs">
-                        {{ with $dimensions }}
-                          <div><dt>{{ i18n "size" }}</dt><dd>{{ . }}</dd></div>
-                        {{ end }}
-                        {{ with $dynamicLoad }}
-                          <div><dt>{{ i18n "dynamic" }}</dt><dd>{{ . }}</dd></div>
-                        {{ end }}
-                      </dl>
-                    {{ end }}
-                  </div>
-                </a>
-                <a class="product-listing__quote" href="{{ $contactURL }}?product={{ .Title | urlquery }}">{{ i18n "quote_this_product" }}</a>
-              </article>
-            {{ end }}
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+{{ $t := index site.Data.storefront .Language.Lang }}
+{{ $root := eq .Path "/products" }}
+{{ $pallets := strings.HasPrefix .Path "/products/pallets" }}
+{{ $title := .Title }}{{ $cat := 0 }}
+{{ $section := .Path }}
+{{ range $k,$g := partial "store/groups.html" . }}
+  {{ $path := printf "/products/%s" (index $g 0) }}
+  {{ if strings.HasPrefix $section $path }}{{ $cat = $k }}{{ end }}
+  {{ if eq $section $path }}{{ $title = index $g 1 }}{{ end }}
 {{ end }}
+{{ partial "store/banner.html" (dict "page" . "title" $title "family" $cat) }}
+{{ if $root }}
+<section class="wrap other35 family-overview"><div class="list">
+  {{ range $i,$group := partial "store/groups.html" . }}<a class="tile" href="{{ printf "/products/%s/" (index $group 0) | relLangURL }}"><figure>{{ partial "store/family-photo.html" (dict "index" $i) }}</figure><h3>{{ index $group 1 }}</h3></a>{{ end }}
+</div></section>
+{{ else }}
+{{ $items := slice }}
+{{ $priority := slice "3-runner_1210" "nine-leg_1210" "double-faced_1210" "perimeter-base_1210" "food_green_1210" "blow-molding_1210" "3-runner_1208" "nine-leg_1111" "double-faced_1311" "3-runner_1412" "food_blue_1210" "nine-leg_1010" }}
+{{ range .RegularPagesRecursive.ByTitle }}
+  {{ $item := partialCached "store/item.html" . .RelPermalink }}
+  {{ $rank := 100 }}
+  {{ if $pallets }}{{ range $n,$id := $priority }}{{ if eq $item.id $id }}{{ $rank = $n }}{{ end }}{{ end }}{{ end }}
+  {{ if eq $cat 3 }}{{ with findRE "^[0-9]+" $item.id }}{{ $rank = int (index . 0) }}{{ end }}{{ end }}
+  {{ $items = $items | append (merge $item (dict "rank" $rank)) }}
+{{ end }}
+{{ $items = sort $items "rank" }}
+{{ if $pallets }}{{ partial "store/filters.html" (dict "items" $items "t" $t) }}{{ end }}
+<section id="results" data-unit="{{ i18n "products" }}" class="wrap other35 {{ if $pallets }}pallet-results{{ end }}" data-cat="{{ $cat }}">
+  {{ if $pallets }}
+  <div class="bar enhanced" inert><div><b id="count" aria-live="polite">{{ len $items }} {{ i18n "products" }}</b>
+    <div class="viewmodes"><button data-view="grid" aria-pressed="true">{{ $t.grid }}</button><button data-view="table" aria-pressed="false">{{ $t.compare }}</button></div>
+    <button class="more34" aria-label="{{ $t.sort }}" aria-expanded="false" aria-controls="sort34" data-adjust title="{{ $t.sort }}"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h4m4 0h8M2 15h9m4 0h3"/><circle cx="8" cy="5" r="2"/><circle cx="13" cy="15" r="2"/></svg></button>
+  </div>
+  <div class="sortbox" id="sort34"><label>{{ $t.show }}<select name="per"><option>12</option><option>24</option><option value="all">{{ $t.all }}</option></select></label>
+    <label>{{ $t.sort }}<select name="sort"><option value="rank">{{ $t.featured }}</option><option value="name">A–Z</option><option value="size">{{ $t.areasort }}</option></select></label>
+  </div></div>
+  {{ else }}<div class="sub35"><span>{{ len $items }} · {{ $title }}</span><a class="textlink" href="{{ "/resources/buying-guides/" | relLangURL }}?group={{ $cat }}">{{ $t.guides }}</a></div>{{ end }}
+  <div class="list" id="cards">{{ range $items }}{{ partial "store/card.html" . }}{{ end }}</div>
+  {{ if $pallets }}
+    <div id="spec-view" hidden>
+      {{ $standard := slice }}{{ $special := slice }}
+      {{ range $items }}
+        {{ if eq .kind "system" }}<a class="system34" data-key="{{ .id }}" href="{{ .page.RelPermalink }}">{{ .name }} {{ partial "store/icon.html" "right" }}</a>
+        {{ else if or .s.static_load .s.dynamic_load .s.racking_load }}{{ $standard = $standard | append . }}
+        {{ else }}{{ $special = $special | append . }}{{ end }}
+      {{ end }}
+      {{ range slice $standard $special }}{{ if . }}{{ partial "store/matrix.html" (dict "items" . "catalog" true "t" $t) }}{{ end }}{{ end }}
+    </div>
+    <div class="empty" hidden><h3>{{ $t.none }}</h3><button class="textlink" data-clear>{{ $t.clear }}</button></div>
+    <nav class="pagenav" aria-label="{{ i18n "pagination" }}"></nav>
+  {{ end }}
+  {{ with .Sections }}<nav class="collection-links" aria-label="{{ i18n "header_product_categories" }}">{{ range .ByWeight }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</nav>{{ end }}
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</section>
+{{ end }}{{ end }}

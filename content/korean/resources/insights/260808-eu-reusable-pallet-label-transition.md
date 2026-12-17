@@ -4,7 +4,7 @@ description: "EU의 2026 PPWR 지침을 사용하여 팔레트 레코드 또는 
 layout: "resources/"
 cover_image: "images/resources/260808-eu-reusable-pallet-label-transition.webp"
 cover_alt: "창고 반환 루프 staging 영역에 Unbranded 재사용 가능한 플라스틱 팔레트"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["EU PPWR", "재사용할 수 있는 플라스틱 깔판", "수송 포장 상표", "깔판 기록"]
 reading: "6분"
 file_size: ""

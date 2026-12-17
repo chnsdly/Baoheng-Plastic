@@ -3,7 +3,7 @@ title: "플라스틱 깔판 색깔 기호화: 음식, Pharma 및 다 지역 창�
 description: "플라스틱 팔레트 색상 코딩 시스템을 구축하는 실용적인 가이드는 크로스 접촉 위험, 제품 혼합 업 및 일상적인 운영을 늦추지 않고 창고 처리 오류를 줄일 수 있습니다."
 layout: "resources/"
 cover_image: "images/resources/2619-plastic-pallet-color-coding-warehouse-segregation.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 색깔 기호화", "회사 소개", "음식 창고 깔판", "깔판 ID"]
 reading: "8분"
 file_size: ""

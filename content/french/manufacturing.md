@@ -6,7 +6,7 @@ hero:
   eyebrow: "Dans notre usine"
   title: "Fabrication des palettes et conteneurs en plastique"
   text: "Nous fabriquons des produits de fabrication de produits plastiques industriels par injection et par soufflage. Avant la série, nous validons la matière, la construction, les renforts, les contrôles, la quantité par conteneur et les conditions de livraison."
-  image: "/images/visuals-1.jpg"
+  image: "/images/brand/order.webp"
   cta_label: "Envoyer les exigences"
   cta_url: "/contact/?intent=manufacturing-support"
   secondary_label: "Voir les produits"
@@ -24,21 +24,21 @@ processes:
   description: "La conception du produit et la quantité commandée déterminent le procédé. La plupart des palettes, bacs, caisses et poubelles sont injectés ; certains produits creux ou très résistants aux chocs sont soufflés."
   items:
     - title: "Injection"
-      image: "/images/home/factory-1.jpg"
+      image: "/images/brand/plant.webp"
       text: "Utilisée pour les palettes, les caisses et les conteneurs en HDPE ou PP qui demandent des dimensions régulières et une production constante."
       bullets:
         - "Palettes pour rayonnage, gerbables, emboîtables et hygiéniques"
         - "Renforts en acier, surfaces antidérapantes et choix de couleurs"
         - "Procédé adapté aux commandes récurrentes"
     - title: "Soufflage"
-      image: "/images/home/factory-2.jpg"
+      image: "/images/products/blow-molded/showcase-2.webp"
       text: "Utilisé pour certaines pièces qui demandent une bonne résistance aux chocs ou un poids réduit."
       bullets:
         - "Manutention exposée à des chocs fréquents"
         - "Vérification selon la charge et l'épaisseur des parois"
         - "Validation selon les conditions d'utilisation"
     - title: "Outillage et ajustements"
-      image: "/images/products/cnc-machine.jpg"
+      image: "/images/brand/tooling.webp"
       text: "Les outillages peuvent être adaptés pour le logo, la couleur, la zone d'étiquetage, le drainage, les nervures et les renforts."
       bullets:
         - "Couleur, logo, zone de code-barres et étiquetage"

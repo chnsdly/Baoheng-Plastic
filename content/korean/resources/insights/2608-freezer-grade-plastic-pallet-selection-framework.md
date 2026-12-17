@@ -3,7 +3,7 @@ title: "냉장고 창고를 위한 플라스틱 깔판을 지정하는 방법: -
 description: "냉동 환경에 플라스틱 팔레트를 선택하기 위해 조달 및 운영 가이드, 재료 체크, 충격 - 리스크 컨트롤 및 냉간 체인 창고에 대한 구현 표준."
 layout: "resources/"
 cover_image: "images/resources/2608-freezer-grade-plastic-pallet-selection-framework.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["냉동창고", "플라스틱 깔판", "찬 사슬 근수", "HDPE 깔판"]
 reading: "8분"
 file_size: ""

@@ -18,7 +18,7 @@ product_kind: "model"
 pallet_category:
   - "Rackable 3-Runner Pallets"
 specs:
-  dimensions: "1400 × 1200 × 150 毫米"
+  dimensions: "1400 × 1200 × 160 毫米"
   static_load: "3 吨"
   dynamic_load: "1 吨"
   racking_load: "1 吨"

@@ -4,7 +4,7 @@ description: "플라스틱 깔판, 깔판 상자, 토트, 크레이트, 및 쟁�
 layout: "resources/"
 cover_image: "images/resources/2643-plastic-load-carrier-selection-guide.webp"
 cover_alt: "플라스틱 깔판, 깔판 상자, 토트, 크레이트 및 창고 staging 지역에서 배열되는 쟁반"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판", "깔판 상자", "토트와 크레이트", "짐 운반대 선택"]
 reading: "8분"
 file_size: ""

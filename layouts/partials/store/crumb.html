@@ -1,0 +1,3 @@
+<nav class="wrap crumb{{ if and .IsPage (eq .Section "products") }} product-path{{ end }}" aria-label="{{ i18n "breadcrumb_label" }}"><a href="{{ .Site.Home.RelPermalink }}">{{ i18n "home" }}</a>
+{{ range .Ancestors.Reverse }}{{ if and (not .IsHome) (or (not (and $.IsPage (eq $.Section "products"))) (eq . $.Parent)) }}{{ partial "store/icon.html" "next" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+{{ partial "store/icon.html" "next" }}<span aria-current="page">{{ if and .IsPage (eq .Section "products") }}{{ (partialCached "store/item.html" . .RelPermalink).name }}{{ else }}{{ .Title }}{{ end }}</span></nav>

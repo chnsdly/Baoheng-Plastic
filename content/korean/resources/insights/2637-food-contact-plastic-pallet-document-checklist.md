@@ -4,7 +4,7 @@ description: "식품 접촉 플라스틱 깔판이 선언, 수지/특성 세부�
 layout: "resources/"
 cover_image: "images/resources/2637-food-contact-plastic-pallet-document-checklist.webp"
 cover_alt: "식품 물류 창고에서 검사되는 밀봉 된 물품이있는 깨끗한 플라스틱 팔레트"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["식품 접촉 깔판", "플라스틱 팔레트 RFQ", "식품 물류", "관련 문서"]
 reading: "8분"
 file_size: ""

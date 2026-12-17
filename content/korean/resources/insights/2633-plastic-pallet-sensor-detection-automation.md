@@ -4,7 +4,7 @@ description: "광전자 센서, 스캐너, RFID 리더 및 컨베이어 제어�
 layout: "resources/"
 cover_image: "images/resources/2633-plastic-pallet-sensor-detection-automation.webp"
 cover_alt: "자동화된 창고 컨베이어에 고정된 스캐너 문을 통과하는 파란 플라스틱 깔판"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 감지기 탐지", "자동화된 컨베이어 깔판", "ASRS 깔판 스캐닝", "창고 자동화 신뢰성"]
 reading: "8분"
 file_size: ""

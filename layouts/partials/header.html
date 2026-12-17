@@ -1,63 +1,53 @@
-{{- $menu := .Site.Menus.main -}}
-{{- $headerScript := resources.Get "js/site-navigation.js" -}}
-{{- if hugo.IsProduction -}}
-  {{- $headerScript = $headerScript | minify | fingerprint -}}
-{{- end -}}
-
-<header class="site-header" data-site-header data-menu-state="closed">
-  {{ partial "navigation/utility-bar.html" . }}
-
-  <div class="site-header__bar">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="{{ "/" | relLangURL }}" aria-label="{{ .Site.Title }}">
-        {{ partial "responsive-image.html" (dict
-          "src" "images/logo.webp"
-          "alt" .Site.Title
-          "class" "site-header__logo-image"
-          "sizes" "168px"
-          "widths" (slice 168 336)
-          "loading" "eager"
-        ) }}
-      </a>
-
-      {{ partial "navigation/desktop-menu.html" (dict "page" . "menu" $menu) }}
-
-      <button
-        class="site-header__menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-navigation"
-        aria-label="{{ i18n "open_menu" }}"
-        data-menu-toggle
-      >
-        <span class="site-header__menu-icon" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-      </button>
+{{ $t := index site.Data.storefront .Language.Lang }}
+{{ $pallets := "/products/pallets/" | relLangURL }}
+<header class="dark mast">
+  <div class="header wrap">
+    <a class="brand" href="{{ .Site.Home.RelPermalink }}"><img alt="Baoheng Plastic" src="{{ (resources.Get "images/brand/logo.png").RelPermalink }}"></a>
+    <nav class="nav" aria-label="{{ i18n "primary_navigation" }}">
+      <button data-drop="families" aria-controls="families" aria-expanded="false">{{ i18n "products" }}<span class="caret"></span></button>
+      <button data-drop="industry35" aria-controls="industry35" aria-expanded="false">{{ $t.industries }}<span class="caret"></span></button>
+      <a href="{{ "/manufacturing/" | relLangURL }}">{{ $t.factory }}</a>
+      <a href="{{ "/resources/" | relLangURL }}">{{ i18n "resources" }}</a>
+      <a href="{{ "/about/" | relLangURL }}">{{ $t.about }}</a>
+    </nav>
+    <div class="chooser">
+      <button data-drop="langs" aria-label="{{ i18n "language" }}" aria-controls="langs" aria-expanded="false">{{ partial "store/icon.html" "world" }} {{ upper .Language.Lang }}</button>
+      {{ partial "store/quote.html" . }}
+      <button data-drop="drawer" aria-label="{{ i18n "menu" }}" aria-controls="drawer" aria-expanded="false" class="menu">{{ partial "store/icon.html" "menu" }}</button>
     </div>
-  </div>
-
-  <div
-    class="mobile-navigation"
-    id="mobile-navigation"
-    data-menu-drawer
-    data-close-label="{{ i18n "close_menu" }}"
-    hidden
-  >
-    <div class="mobile-navigation__inner">
-      <div class="mobile-navigation__heading">
-        <p>{{ i18n "menu" }}</p>
-        <span>{{ i18n "header_mobile_menu_hint" }}</span>
+    <div class="drop" hidden id="families"><div class="navgrid35">
+      <div><b><a href="{{ "/products/" | relLangURL }}">{{ i18n "products" }}</a></b>{{ partial "store/groups-nav.html" . }}</div>
+      <div><b>{{ $t.choose }}</b>
+        <a href="{{ $pallets }}?view=table">{{ partial "store/selection-icon.html" "compare" }}{{ $t.compare }}</a>
+        <a href="{{ $pallets }}?handling=nest">{{ partial "store/selection-icon.html" "nest" }}{{ $t.nest }}</a>
+        <a href="{{ $pallets }}?handling=rated">{{ partial "store/selection-icon.html" "rated" }}{{ $t.rated }}</a>
+        <a href="{{ "/products/crates-boxes-totes/folding-crates/foldable-crates/" | relLangURL }}">{{ partial "store/selection-icon.html" "fold" }}{{ $t.fold }}</a>
       </div>
-      {{ partial "navigation/mobile-menu.html" (dict "page" . "menu" $menu) }}
+      <div class="navhelp35"><b>{{ $t.support }}</b>
+        <a href="{{ "/resources/buying-guides/" | relLangURL }}">{{ partial "store/selection-icon.html" "guides" }}{{ $t.guides }}</a>
+        <a href="{{ "/selection-support/" | relLangURL }}">{{ partial "store/selection-icon.html" "support" }}{{ i18n "product_selection_support" }}</a>
+        <a class="assist" href="{{ "/contact/" | relLangURL }}">{{ $t.talk }} {{ partial "store/icon.html" "right" }}</a>
+      </div>
+    </div></div>
+    <div class="drop" hidden id="industry35">{{ partial "store/sectors.html" . }}</div>
+    <div class="drop" hidden id="langs">
+      {{ range site.Sites }}{{ $lang := .Language }}{{ $to := .Home.RelPermalink }}
+        {{ range $.AllTranslations }}{{ if eq $lang.Lang .Language.Lang }}{{ $to = .RelPermalink }}{{ end }}{{ end }}
+        <a lang="{{ $lang.Lang }}" href="{{ $to }}" {{ if eq $lang.Lang $.Language.Lang }}aria-current="page"{{ end }}>{{ $lang.Label }}{{ if eq $lang.Lang $.Language.Lang }} ✓{{ end }}</a>
+      {{ end }}
     </div>
+    <nav class="drop navmob35" hidden id="drawer">
+      <a href="{{ "/products/" | relLangURL }}"><strong>{{ i18n "products" }}</strong></a>
+      {{ partial "store/groups-nav.html" . }}
+      <a href="{{ $pallets }}?view=table">{{ partial "store/selection-icon.html" "compare" }}{{ $t.compare }}</a>
+      <details><summary>{{ $t.industries }}</summary>{{ partial "store/sectors.html" . }}</details>
+      <a href="{{ "/resources/buying-guides/" | relLangURL }}">{{ $t.guides }}</a>
+      <a href="{{ "/resources/" | relLangURL }}">{{ i18n "resources" }}</a>
+      <a href="{{ "/manufacturing/" | relLangURL }}">{{ $t.factory }}</a>
+      <a href="{{ "/about/" | relLangURL }}">{{ $t.about }}</a>
+      <a href="{{ "/selection-support/" | relLangURL }}">{{ $t.support }}</a>
+      {{ partial "store/quote.html" . }}
+    </nav>
   </div>
+  <noscript><nav class="wrap fallback">{{ partial "store/groups-nav.html" . }}<a href="{{ "/industries/" | relLangURL }}">{{ $t.industries }}</a> <a href="{{ "/resources/" | relLangURL }}">{{ i18n "resources" }}</a></nav></noscript>
 </header>
-
-<script
-  src="{{ $headerScript.RelPermalink }}"
-  defer
-  {{- if and hugo.IsProduction $headerScript.Data.Integrity }} integrity="{{ $headerScript.Data.Integrity }}" crossorigin="anonymous"{{ end -}}
-></script>

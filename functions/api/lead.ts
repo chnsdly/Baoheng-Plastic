@@ -114,13 +114,26 @@ export const onRequestPost: PagesFunction<LeadEnvironment> = async ({ request, e
   const consent = get("consent");
   const userAgent = (request.headers.get("User-Agent") || "").slice(0, 512);
 
+  // Keep the same D1 and webhook contract for all form types, including native POST.
+  const notes = String(form.get("message") || "").trim();
+  const quantity = String(form.get("qty") || "").trim();
+  const application = String(form.get("application") || "").trim();
+  const message = [
+    notes,
+    quantity && "Quantity: " + quantity,
+    application && "Application: " + application,
+  ].filter(Boolean).join("\n");
+  if (message.length > MAX_LENGTHS.message) {
+    return new Response("Message too long", { status: 422 });
+  }
+
   const leadPayload = {
     name: get("name"),
     email: get("email"),
     phone: get("phone"),
     company: get("company"),
     country: get("country"),
-    message: get("message"),
+    message,
     formType,
     pageUrl,
     intent: get("intent"),

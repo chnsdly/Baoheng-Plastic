@@ -3,7 +3,7 @@ title: "플라스틱 깔판 더미 고도: 구매하기 전에 안전한 지면 
 description: "창고 및 조달 팀을 위한 실용적인 가이드는 깔판 더미 고도, 지면 짐, 및 구획 저장을 위한 플라스틱 깔판을 개량하기 전에 한계를 산출합니다."
 layout: "resources/"
 cover_image: "images/resources/stack-height.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 더미 고도", "층 저장", "블록 스태킹", "창고 깔판 계획"]
 reading: "8분"
 file_size: ""

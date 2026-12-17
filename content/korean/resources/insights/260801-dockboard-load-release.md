@@ -4,7 +4,7 @@ description: "팔레트 적재가 도크 보드를 건너기 전에 실제 이�
 layout: "resources/"
 cover_image: "images/resources/260801-dockboard-load-release.webp"
 cover_alt: "지게차와 안전 관리자가 도크 크로스를 준비하는 지게차 옆에 포장 된 판지가있는 파란색 플라스틱 팔레트"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 dockboard", "dockboard 짐 체크", "지게차 깔판 안전", "창고 선적 선창"]
 reading: "7분"
 file_size: ""

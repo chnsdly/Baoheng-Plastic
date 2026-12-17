@@ -4,7 +4,7 @@ description: "동일한 모형 겹쳐 쌓이는, ID 및 파악 규칙은 유사�
 layout: "resources/"
 cover_image: "images/resources/260721-plastic-pallet-mixed-model-stacking-checks.webp"
 cover_alt: "창고 staging lane에 있는 다른 플라스틱 깔판 모형의 분리된 더미"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 겹쳐 쌓이는", "혼합 깔판 모형", "회사 소개", "깔판 검사"]
 reading: "7분"
 file_size: ""

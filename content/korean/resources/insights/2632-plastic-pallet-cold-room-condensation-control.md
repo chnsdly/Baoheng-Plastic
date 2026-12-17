@@ -4,7 +4,7 @@ description: "냉동고, 냉장 및 주변 구역 사이에 이동하는 플라�
 layout: "resources/"
 cover_image: "images/resources/2632-plastic-pallet-cold-room-condensation-control.webp"
 cover_alt: "파란 플라스틱 깔판은 응축이 형성할지도 모르다 찬 방 문턱의 가까이에 검열했습니다"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 찬 방", "condensation 통제", "찬 사슬 깔판", "냉동 창고 취급"]
 reading: "8분"
 file_size: ""

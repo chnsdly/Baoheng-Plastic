@@ -1,0 +1,27 @@
+{{ $t := .t }}{{ $items := .items }}
+<div class="enhanced" inert id="filters">
+  <section class="wrap lookup">
+    <label class="query33">{{ $t.search }}<span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input type="search" name="q" placeholder="{{ $t.query }}"></span></label>
+    <label>{{ $t.handling }}<select name="handling"><option value="">{{ $t.allHandling }}</option>{{ range slice "nest" "rated" "stackable" }}<option value="{{ . }}">{{ index $t . }}</option>{{ end }}</select></label>
+    <label>{{ $t.footprint }} (mm)<select name="footprint"><option value="">{{ $t.allSizes }}</option>
+      {{ $sizes := slice }}{{ range $items }}{{ with .size }}{{ $sizes = $sizes | append . }}{{ end }}{{ end }}
+      {{ $ordered := slice }}
+      {{ range uniq $sizes }}{{ $edges := split . " × " }}{{ $ordered = $ordered | append (dict "label" . "rank" (add (mul 10000 (int (index $edges 0))) (int (index $edges 1)))) }}{{ end }}
+      {{ range sort $ordered "rank" }}<option>{{ .label }}</option>{{ end }}
+    </select></label>
+    <button class="refine35" data-refine aria-controls="extras35" aria-expanded="false">{{ $t.more }}</button>
+  </section>
+  <section id="extras35" class="wrap extras35" hidden>
+    {{ range slice (slice "base" $t.base (slice "runner" "leg" "double" "perimeter")) (slice "deck" $t.surface (slice "open" "smooth")) (slice "method" (i18n "spec.label.process") (slice "injection" "blow")) (slice "use" $t.uses (slice "food" "pharma" "spill" "print" "egg" "export")) }}
+    <label>{{ index . 1 }}<select name="{{ index . 0 }}"><option value="">{{ $t.all }}</option>{{ range index . 2 }}<option value="{{ . }}">{{ index $t . }}</option>{{ end }}</select></label>
+    {{ end }}
+    {{ range $k := slice "static" "dynamic" "racking" }}
+      {{ $values := slice }}
+      {{ range $items }}{{ with index .raw (printf "%s_load" $k) }}{{ $values = $values | append . }}{{ end }}{{ end }}
+      {{ if $values }}<label>{{ index $t $k }} ≥<select name="{{ $k }}"><option value="">{{ $t.all }}</option>{{ range sort (uniq $values) }}<option>{{ . }}</option>{{ end }}</select></label>{{ end }}
+    {{ end }}
+    <p>{{ $t.note }}</p>
+  </section>
+  <div id="load-choice" class="wrap" data-label="{{ $t.minimum }}" hidden></div>
+  <div class="wrap chips35" hidden><button class="textlink" data-clear>{{ $t.clear }}</button></div>
+</div>

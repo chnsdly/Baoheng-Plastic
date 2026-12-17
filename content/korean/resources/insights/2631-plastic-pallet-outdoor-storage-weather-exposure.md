@@ -4,7 +4,7 @@ description: "구매, 창고 및 물류 팀에 대한 실용적인 가이드는 
 layout: "resources/"
 cover_image: "images/resources/2631-plastic-pallet-outdoor-storage-weather-exposure.webp"
 cover_alt: "배수장치와 검사 통제를 가진 덮은 창고 야드에서 저장되는 플라스틱 깔판"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 옥외 저장", "날씨 노출", "깔판 야드 저장", "창고 깔판 취급"]
 reading: "8분"
 file_size: ""

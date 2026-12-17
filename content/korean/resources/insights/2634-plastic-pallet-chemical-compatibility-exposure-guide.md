@@ -4,7 +4,7 @@ description: "조달, 창고 및 EHS 팀을위한 실용적인 가이드는 화�
 layout: "resources/"
 cover_image: "images/resources/2634-plastic-pallet-chemical-compatibility-exposure-guide.webp"
 cover_alt: "Blue Plastic pallet는 호환성 검토 도중 밀봉한 화학 드럼의외 검열했습니다"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 화학 겸용성", "화학 취급 깔판", "spill 봉합 깔판", "산업 깔판 명세"]
 reading: "8분"
 file_size: ""

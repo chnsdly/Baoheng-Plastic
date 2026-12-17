@@ -3,7 +3,7 @@ title: "플라스틱 깔판 수영장을 치수를 재는 방법: 창고와 근�
 description: "B2B 창고 및 운송 운영을 위한 플라스틱 깔판 수영장 크기, 안전 주식 및 차선 수준 완충기를 산출하는 단계 별 단계 방법을 알아내십시오."
 layout: "resources/"
 cover_image: "images/resources/2612-plastic-pallet-pool-sizing-method.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 수영장", "창고 계획", "깔판 안전 주식", "물류 운영"]
 reading: "8분"
 file_size: ""

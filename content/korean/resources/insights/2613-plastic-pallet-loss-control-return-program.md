@@ -3,7 +3,7 @@ title: "닫히는-Loop Logistics에 있는 플라스틱 깔판 손실을 감소�
 description: "제조업체, 유통업체 및 창고 팀에 대한 실용적인 가이드는 차선 규칙, 소유권 관리, 반품 KPI 및 예외 관리를 통해 플라스틱 팔레트 손실을 줄일 수 있습니다."
 layout: "resources/"
 cover_image: "images/resources/2613-plastic-pallet-loss-control-return-program.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 손실", "닫히는 루프 물류", "깔판 반환", "창고 자산 관리"]
 reading: "9 분"
 file_size: ""

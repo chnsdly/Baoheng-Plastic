@@ -4,7 +4,7 @@ description: "판지, 부대, 드럼, 선반, 감싸기 및 대량 구입의 앞
 layout: "resources/"
 cover_image: "images/resources/260720-plastic-pallet-load-footprint-approval-checks.webp"
 cover_alt: "파란 플라스틱 깔판 표본에 판지 발자국을 검사하는 창고 팀"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 짐 발자국", "단위 짐 승인", "깔판 표본 시험", "회사 소개"]
 reading: "8분"
 file_size: ""

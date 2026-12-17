@@ -4,7 +4,7 @@ description: "반복 플라스틱 깔판 순서가 공급자 명확화, 재시�
 layout: "resources/"
 cover_image: "images/resources/260715-plastic-pallet-change-control-log.webp"
 cover_alt: "들어오는 생산 많은을 가진 찬성된 플라스틱 깔판 표본을 비교하는 창고 팀"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 질", "표본 승인", "공급 업체 변경 제어", "깔판 검사"]
 reading: "8분"
 file_size: ""

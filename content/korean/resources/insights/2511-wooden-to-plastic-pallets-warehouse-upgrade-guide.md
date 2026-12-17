@@ -4,7 +4,7 @@ description: "플라스틱 깔판을 가진 나무로 되는 깔판을 대체할
 layout: "resources/"
 cover_image: "images/resources/2511-wooden-to-plastic-pallets-warehouse-upgrade.webp"
 cover_alt: "취급 업그레이드 전에 나무와 플라스틱 팔레트를 비교하는 창고 팀"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판", "창고 향상", "깔판 RFQ", "취급 안전"]
 reading: "8분"
 file_size: ""

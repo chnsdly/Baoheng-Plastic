@@ -4,7 +4,7 @@ description: "냉장 수송을 위한 플라스틱 깔판을 개량하기 전에
 layout: "resources/"
 cover_image: "images/resources/260731-reefer-pallet-airflow-release.webp"
 cover_alt: "포장된 백색 판지를 가진 파란 플라스틱 깔판은 더 낮은 갑판 오프닝과 더불어 냉장한 트레일러 안쪽에, 눈에 보이는"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 찬 사슬", "냉동 공기 흐름", "깔판 포장 고도", "냉장된 수송"]
 reading: "6분"
 file_size: ""

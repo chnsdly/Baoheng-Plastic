@@ -4,7 +4,7 @@ description: "지게차 운전자가 볼 수 있는 것을 변경할 때 짧게 
 layout: "resources/"
 cover_image: "images/resources/260729-forklift-load-visibility-route-release.webp"
 cover_alt: "표시된 창고 접합에 정지된 전기 포크리프트의 가까이에 판지를 가진 파란 플라스틱 깔판"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 안전", "지게차 가시성", "창고 노선", "깔판 승인"]
 reading: "6분"
 file_size: ""

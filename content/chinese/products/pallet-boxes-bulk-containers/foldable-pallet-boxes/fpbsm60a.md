@@ -17,7 +17,7 @@ product_kind: "model"
 pallet_category:
   - "Foldable Pallet Boxes"
 specs:
-  dimensions: "1200 x 1000 x 600 毫米"
+  dimensions: "1200 × 1000 × 595 毫米"
   static_load: "4 吨"
   dynamic_load: "1 吨"
   racking_load: "0.7 吨"

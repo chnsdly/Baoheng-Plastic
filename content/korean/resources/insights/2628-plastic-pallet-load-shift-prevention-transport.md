@@ -4,7 +4,7 @@ description: "수출, 창고 및 물류 팀에 대한 실용적인 가이드는 
 layout: "resources/"
 cover_image: "images/resources/2628-plastic-pallet-load-shift-prevention-transport.webp"
 cover_alt: "포장된 판지는 창고 선적 선에 짐 안정성을 위해 검사된 파란 플라스틱 깔판에"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 짐 교대", "수송 안정성", "컨테이너 적재", "단위 짐 안정성"]
 reading: "8분"
 file_size: ""

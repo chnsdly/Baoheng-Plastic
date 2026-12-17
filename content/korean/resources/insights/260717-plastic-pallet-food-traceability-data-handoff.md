@@ -4,7 +4,7 @@ description: "이 RFQ 체크리스트를 사용하여 별도의 FDA 식품 추�
 layout: "resources/"
 cover_image: "images/resources/260717-plastic-pallet-food-traceability-data-handoff.webp"
 cover_alt: "식품 창고 팀은 선박 선창에 라벨 플라스틱 팔레트를 스캔"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 traceability", "RFID 깔판", "식품 물류", "깔판 RFQ"]
 reading: "8분"
 file_size: ""

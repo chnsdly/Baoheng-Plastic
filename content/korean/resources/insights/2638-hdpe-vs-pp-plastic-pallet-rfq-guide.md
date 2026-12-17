@@ -4,7 +4,7 @@ description: "HDPE, PP, 버진 또는 재활용 플라스틱 팔레트를 선택
 layout: "resources/"
 cover_image: "images/resources/2638-hdpe-vs-pp-plastic-pallet-rfq-guide.webp"
 cover_alt: "플라스틱 깔판 물자 표본은 창고 검사 지역에서 검사됩니다"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["HDPE 대 PP", "플라스틱 깔판 물자", "깔판 RFQ", "재활용 플라스틱 깔판"]
 reading: "8분"
 file_size: ""

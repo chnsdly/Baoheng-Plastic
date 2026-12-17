@@ -4,7 +4,7 @@ description: "깔판과 포크리프트 승인은 트레일러 지면이 실제�
 layout: "resources/"
 cover_image: "images/resources/260803-trailer-floor-entry-release.webp"
 cover_alt: "지게차 운영자 및 창고 노동자가 트레일러 바닥을 검사하는 동안 unbranded 트레일러의 입구에 판지를 가진 파란 플라스틱 깔판"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 트레일러 선적", "지게차 트레일러 바닥", "팰릿 적재 안전", "창고 선적"]
 reading: "6분"
 file_size: ""

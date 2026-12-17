@@ -4,7 +4,7 @@ description: "ISO 8611-1:2025의 범위를 사용하여 평평한 깔판 상자�
 layout: "resources/"
 cover_image: "images/resources/260725-iso-8611-pallet-box-test-scope.webp"
 cover_alt: "Technician는 창고에 있는 엄밀한 플라스틱 깔판 상자의 기초를 검열합니다"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["ISO 8611", "깔판 상자 테스트", "짐 운반대 검증", "플라스틱 깔판 조달"]
 reading: "6분"
 file_size: ""

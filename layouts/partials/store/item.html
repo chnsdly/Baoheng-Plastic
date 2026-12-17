@@ -1,0 +1,42 @@
+{{- /* Only matching keys come from the English reference. Product text and ratings remain local. */ -}}
+{{- $t := index site.Data.storefront .Language.Lang -}}
+{{- $ref := . -}}
+{{- range .AllTranslations }}{{ if eq .Language.Lang "en" }}{{ $ref = . }}{{ end }}{{ end -}}
+{{- $id := replace .File.ContentBaseName " " "-" -}}
+{{- $type := index (split $id "_") 0 -}}
+{{- $tags := $ref.Params.product_filters | default slice -}}
+{{- $s := .Params.specs | default dict -}}
+{{- $raw := $ref.Params.specs | default dict -}}
+{{- if not $s.dimensions -}}
+  {{- with index site.Data.model_sizes $id }}{{ $s = merge $s (dict "dimensions" .) }}{{ end -}}
+{{- end -}}
+{{- $cover := .Params.featured_image -}}
+{{- $parts := findRE "[0-9]+" (default "" $s.dimensions) -}}
+{{- $size := "" -}}{{- $height := "" -}}
+{{- if ge (len $parts) 2 }}{{ $size = delimit (first 2 $parts) " × " }}{{ end -}}
+{{- if ge (len $parts) 3 }}{{ $height = printf "%s mm" (index $parts 2) }}{{ end -}}
+{{- $base := index (dict "3-runner" "runner" "nine-leg" "leg" "double-faced" "double" "perimeter-base" "perimeter") $type | default "" -}}
+{{- $name := .Title -}}{{- $label := .Parent.LinkTitle -}}
+{{- $handling := slice -}}
+{{- if in $tags "Nestable" }}{{ $handling = $handling | append "nest" }}{{ end -}}
+{{- if in $tags "Stackable" }}{{ $handling = $handling | append "stackable" }}{{ end -}}
+{{- if $raw.racking_load }}{{ $handling = $handling | append "rated" }}{{ end -}}
+{{- $method := "" -}}{{- $deck := "" -}}
+{{- if eq $raw.process "Blow molding" }}{{ $method = "blow" }}{{ else if eq $raw.process "Injection molding" }}{{ $method = "injection" }}{{ end -}}
+{{- if or $base (in $tags "Open Deck") }}{{ $deck = "open" }}{{ else if in $tags "Hygienic" }}{{ $deck = "smooth" }}{{ end -}}
+{{- if $base -}}
+  {{- $name = printf "%s · %s" (index (split $id "_") 1) (index $t $base) -}}
+  {{- $label = printf "%s · %s" $t.open (cond (eq $base "runner") $t.rack (cond (eq $base "leg") $t.nest $t.stackable)) -}}
+{{- else if eq $type "blow-molding" }}{{ $label = printf "%s · %s" $t.blow $t.nest }}
+{{- else if eq $type "food" }}{{ $label = printf "%s · %s" $t.surfaceName $t.food }}{{ if eq .Language.Lang "en" }}{{ $name = printf "1210 · %s" (index (split .Title " ") 0) }}{{ end }}
+{{- else if eq $type "print" }}{{ $label = $t.print }}{{ $name = index (split $id "_") 1 }}
+{{- else if eq $type "spill" }}{{ $label = $t.spill }}{{ $name = printf "%s · %s" (index (findRE "[0-9]+" $id) 0) $height }}
+{{- end -}}
+{{- if strings.HasPrefix $id "1210-fpbss" }}{{ $label = $t.solidWall }}{{ end -}}
+{{- if strings.HasPrefix $id "1210-fpbvs" }}{{ $label = $t.ventWall }}{{ end -}}
+{{- $uses := slice -}}
+{{- range $key,$tag := dict "food" "Food Grade" "pharma" "Pharmaceutical" "spill" "Spill Control" "print" "Printing & Packaging" "egg" "Egg Handling" "export" "Export Pallets" -}}
+  {{- if in $tags $tag }}{{ $uses = $uses | append $key }}{{ end -}}
+{{- end -}}
+{{- $kind := $ref.Params.product_kind | default "model" -}}
+{{- return (dict "page" . "id" $id "cover" $cover "type" $type "kind" $kind "name" $name "label" $label "s" $s "raw" $raw "size" $size "height" $height "base" $base "handling" $handling "uses" $uses "method" $method "deck" $deck "series" $ref.Params.product_series "models" ($ref.Params.product_showcase.items | default slice)) -}}

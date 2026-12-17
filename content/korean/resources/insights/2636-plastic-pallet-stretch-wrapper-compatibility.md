@@ -4,7 +4,7 @@ description: "반자동 및 자동 뻗기 감싸는 선과 믿을 수 있는 플
 layout: "resources/"
 cover_image: "images/resources/2636-plastic-pallet-stretch-wrapper-compatibility.webp"
 cover_alt: "파란 플라스틱 깔판은 창고 영화 긴장 체크 도중 뻗기 래퍼 턴테이블에 판지를 나르습니다"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 스트레치 래퍼", "깔판 감싸기 겸용성", "단위 짐 안정성", "스트레칭 필름 취급"]
 reading: "8분"
 file_size: ""

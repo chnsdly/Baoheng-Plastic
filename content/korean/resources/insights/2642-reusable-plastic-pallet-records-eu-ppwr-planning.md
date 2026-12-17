@@ -4,7 +4,7 @@ description: "EU PPWR 노선 계획, RFQs 및 표본 승인의 앞에 재사용�
 layout: "resources/"
 cover_image: "images/resources/2642-reusable-plastic-pallet-records-eu-ppwr-planning.webp"
 cover_alt: "재가동된 플라스틱 팔레트 및 팔레트 박스는 창고에 있는 반품 루프 문서를 준비했습니다."
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["재사용할 수 있는 플라스틱 깔판", "EU PPWR", "반환 가능한 포장", "회사 소개"]
 reading: "8분"
 file_size: ""

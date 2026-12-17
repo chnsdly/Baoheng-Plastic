@@ -1,0 +1,3 @@
+{{ range $i, $group := partial "store/groups.html" . }}
+  <a class="category" href="{{ printf "/products/%s/" (index $group 0) | relLangURL }}">{{ partial "store/family-icon.html" $i }}{{ index $group 1 }}</a>
+{{ end }}

@@ -6,7 +6,7 @@ hero:
   eyebrow: "Inside our factory"
   title: "How we manufacture plastic pallets and containers"
   text: "We use injection molding and blow molding to produce industrial plastic products. Before mass production, we confirm the material, construction, reinforcement, inspection method, packing quantity, and delivery requirements for the order."
-  image: "/images/visuals-1.jpg"
+  image: "/images/brand/order.webp"
   cta_label: "Send manufacturing requirements"
   cta_url: "/contact/?intent=manufacturing-support"
   secondary_label: "Browse products"
@@ -24,21 +24,21 @@ processes:
   description: "The product design and order quantity determine the process. We use injection molding for most pallets, crates, boxes, and bins, and blow molding for selected hollow or impact-resistant products."
   items:
     - title: "Injection molding"
-      image: "/images/home/factory-1.jpg"
+      image: "/images/brand/plant.webp"
       text: "Used for most HDPE/PP plastic pallets, crates, turnover boxes, and waste bins where dimensional consistency, rib design, and repeatable load performance are required."
       bullets:
         - "Suitable for rackable, stackable, nestable, and hygienic pallet structures"
         - "Supports steel-tube reinforcement, anti-slip deck texture, and color options"
         - "Reliable for repeat orders of standard models"
     - title: "Blow molding"
-      image: "/images/home/factory-2.jpg"
+      image: "/images/products/blow-molded/showcase-2.webp"
       text: "Used for hollow or impact-resistant products where toughness and lower product weight can be important, including selected pallets and large plastic parts."
       bullets:
         - "Useful for impact-prone logistics and outdoor handling scenarios"
         - "Can support heavier-duty formats where structure and wall thickness are critical"
         - "Reviewed case by case based on load and application"
     - title: "Tooling and adjustments"
-      image: "/images/products/cnc-machine.jpg"
+      image: "/images/brand/tooling.webp"
       text: "Tooling support allows standard products to be adjusted for project details such as logo, label zones, drainage, ribs, reinforcement position, and color management."
       bullets:
         - "Logo, color, barcode area, and label-zone options"

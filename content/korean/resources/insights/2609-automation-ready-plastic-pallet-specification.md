@@ -3,7 +3,7 @@ title: "자동화-Ready 플라스틱 깔판: 컨베이어, AS/RS 및 고형물 �
 description: "자동화된 컨베이어 및 AS/RS 환경을 위한 플라스틱 깔판을 지정하는 실제적인 구매자 가이드는, 차원 통제를 포함하여, 밑바닥 갑판 디자인, 편향도 한계 및 조종사 검증 단계."
 layout: "resources/"
 cover_image: "images/resources/2609-automation-ready-plastic-pallet-specification.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["자동화된 창고", "플라스틱 깔판", "ASRS", "컨베이어 깔판"]
 reading: "9 분"
 file_size: ""

@@ -1,0 +1,4 @@
+{{- $url := "/contact/" | relLangURL -}}
+{{- if and .IsPage (eq .Section "products") }}{{ $url = printf "%s?product=%s" $url (.Title | urlquery) }}{{ end -}}
+{{- if eq .Path "/contact" }}{{ $url = "#contact-inquiry" }}{{ end -}}
+<a class="btn" data-quote href="{{ $url }}">{{ i18n "request_quote" }}</a>

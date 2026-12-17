@@ -4,7 +4,7 @@ description: "깔판 명세와 콘테이너 패킹 계획 사이 명확한 hando
 layout: "resources/"
 cover_image: "images/resources/260727-container-pallet-handoff.webp"
 cover_alt: "unbranded 선적 콘테이너로 적재하기 전에 검사되는 파란 플라스틱 깔판에 판지"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 수출", "용기 포장", "화물 고정", "팔레트 사양"]
 reading: "7분"
 file_size: ""

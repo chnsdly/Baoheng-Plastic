@@ -1,0 +1,2 @@
+{{- $t := index site.Data.storefront site.Language.Lang -}}
+{{- return (slice (slice "pallets" $t.pallets) (slice "pallet-boxes-bulk-containers" $t.boxes) (slice "crates-boxes-totes" $t.crates) (slice "waste-bins" $t.bins)) -}}

@@ -4,7 +4,7 @@ description: "실제 하중, 장비, 저장 방법, 정지 규칙 및 가늠자�
 layout: "resources/"
 cover_image: "images/resources/2604-plastic-pallet-pilot-program-warehouse-rollout.webp"
 cover_alt: "더 큰 rollout의 앞에 플라스틱 깔판 예심을 검토하는 창고 팀"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 조종사", "창고 롤아웃", "깔판 합격", "깔판 RFQ"]
 reading: "8분"
 file_size: ""

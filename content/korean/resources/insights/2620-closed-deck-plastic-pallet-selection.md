@@ -3,7 +3,7 @@ title: "닫히는 목 대 열리는 목 플라스틱 깔판: 7개의 RFQ 체크"
 description: "폐쇄 및 오픈 데크 플라스틱 팔레트를로드 접촉, 청소, 배수장치, 장비, 저장 및 견적 요청하기 전에 공급 업체 증거와 비교하십시오."
 layout: "resources/"
 cover_image: "images/resources/2620-closed-vs-open-deck-pallet-selection.png"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["닫히는 갑판 플라스틱 깔판", "열린 갑판 깔판", "플라스틱 깔판 선택", "깔판 RFQ"]
 reading: "7분"
 file_size: ""

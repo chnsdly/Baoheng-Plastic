@@ -6,7 +6,7 @@ hero:
   eyebrow: "우리 공장 내부"
   title: "플라스틱 팔레트와 용기를 제조하는 방법"
   text: "우리는 산업용 플라스틱 제품을 생산하기 위해 사출 성형과 블로우 성형을 사용합니다. 대량 생산 전에 주문의 재료, 구조, 보강, 검사 방법, 포장 수량 및 납품 요구 사항을 확인합니다."
-  image: "/images/visuals-1.jpg"
+  image: "/images/brand/order.webp"
   cta_label: "제조 요구사항 전송"
   cta_url: "/contact/?intent=manufacturing-support"
   secondary_label: "제품 둘러보기"
@@ -24,21 +24,21 @@ processes:
   description: "제품 설계와 주문 수량이 공정을 결정합니다. 대부분의 팔레트, 크레이트, 상자, 및 통에는 사출 성형을 사용하고, 일부 중공 또는 충격 저항 제품에는 블로우 성형을 사용합니다."
   items:
     - title: "사출 성형"
-      image: "/images/home/factory-1.jpg"
+      image: "/images/brand/plant.webp"
       text: "치수 일관성, 리브 설계 및 반복 가능한 하중 성능이 요구되는 대부분의 HDPE/PP 플라스틱 팔레트, 상자, 턴오버 박스 및 폐기물 수거함에 사용됩니다."
       bullets:
         - "랙 적재 가능, 적층 가능, 네스팅 가능 및 위생적인 팔레트 구조에 적합"
         - "강관 보강, 미끄럼 방지 덱 질감, 색상 옵션 지원"
         - "표준 모델 반복 주문에 신뢰할 수 있음"
     - title: "블로우 몰딩"
-      image: "/images/home/factory-2.jpg"
+      image: "/images/products/blow-molded/showcase-2.webp"
       text: "내구성과 낮은 제품 무게가 중요한 중공 또는 충격 저항 제품에 사용되며, 선택된 팔레트와 대형 플라스틱 부품 포함"
       bullets:
         - "충격이 잦은 물류 및 야외 취급 상황에 유용"
         - "구조와 벽 두께가 중요한 경우 더 무거운 형식을 지원할 수 있음"
         - "하중 및 적용 사례에 따라 개별 검토"
     - title: "금형 및 조정"
-      image: "/images/products/cnc-machine.jpg"
+      image: "/images/brand/tooling.webp"
       text: "금형 지원을 통해 로고, 라벨 영역, 배수, 립, 보강 위치, 색상 관리와 같은 프로젝트 세부 사항에 맞게 표준 제품 조정 가능"
       bullets:
         - "로고, 색상, 바코드 영역 및 라벨 영역 옵션"

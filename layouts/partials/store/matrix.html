@@ -1,0 +1,25 @@
+{{ $items := .items }}{{ $t := .t }}{{ $here := .current }}
+{{ $cols := slice }}{{ $gap := false }}
+{{ range $field := slice "static" "dynamic" "racking" }}
+  {{ $key := printf "%s_load" $field }}{{ $n := 0 }}
+  {{ range $items }}{{ if index .s $key }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+  {{ if $n }}{{ $cols = $cols | append (dict "key" $key "label" (index $t $field)) }}{{ if lt $n (len $items) }}{{ $gap = true }}{{ end }}{{ end }}
+{{ end }}
+{{ $special := not $cols }}
+{{ if $special }}{{ $cols = $cols | append (dict "key" "height" "label" $t.height) }}{{ end }}
+{{ if lt (len $cols) 3 }}{{ $cols = $cols | append (dict "key" "weight" "label" (i18n "spec.label.weight")) }}{{ end }}
+{{ if $special }}{{ $cols = $cols | append (dict "key" "material" "label" (i18n "spec.label.material")) }}{{ end }}
+<div class="spec-grid" data-matrix>
+<table class="{{ if .catalog }}catalog-table{{ else }}matrix33{{ end }}">
+  <thead><tr><th scope="col">{{ $t.model }}</th><th class="dim33" scope="col">{{ if $special }}{{ $t.footprint }} (mm){{ else }}{{ i18n "spec.label.dimensions" }}{{ end }}</th>
+  {{ range $cols }}<th scope="col">{{ .label }}</th>{{ end }}</tr></thead>
+  <tbody>{{ range $items }}{{ $item := . }}{{ $active := eq .id (default "" $here) }}
+  <tr data-key="{{ .id }}" {{ if $active }}class="selected"{{ end }}>
+    <th scope="row"><a href="{{ .page.RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}><span class="identity33">{{ if $.images }}<img loading="lazy" alt="" src="{{ partial "image-url.html" (dict "src" .cover "width" 110) }}">{{ end }}<span><span class="model33">{{ .name }}</span>{{ if .deck }}<span class="deck-name">{{ if eq .deck "smooth" }}{{ $t.surfaceName }}{{ else }}{{ $t.open }}{{ end }}</span>{{ end }}<small>{{ .s.dimensions }}</small></span></span></a></th>
+    <td class="dim33">{{ if $special }}{{ .size }}{{ else }}{{ .s.dimensions }}{{ end }}</td>
+    {{ range $cols }}<td data-col="{{ .label }}">{{ if eq .key "height" }}{{ $item.height }}{{ else }}{{ index $item.s .key | default "—" }}{{ end }}</td>{{ end }}
+  </tr>
+  {{ end }}</tbody>
+</table>
+{{ if $gap }}<p class="note33">{{ $t.missing }}</p>{{ end }}
+</div>

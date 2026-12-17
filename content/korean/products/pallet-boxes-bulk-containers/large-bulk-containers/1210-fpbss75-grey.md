@@ -18,7 +18,7 @@ product_kind: "모델"
 pallet_category:
   - "강성 벌크 컨테이너"
 specs:
-  dimensions: "1200 x 1000 x 760 mm"
+  dimensions: "1200 × 1000 × 750 mm"
   static_load: "4 t"
   dynamic_load: "1 t"
   racking_load: "0.7 t"

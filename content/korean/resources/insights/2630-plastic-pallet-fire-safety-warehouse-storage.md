@@ -4,7 +4,7 @@ description: "플라스틱 팔레트 화재 안전, 빈 팔레트 저장, 스뿌
 layout: "resources/"
 cover_image: "images/resources/2630-plastic-pallet-fire-safety-warehouse-storage.webp"
 cover_alt: "플라스틱 깔판 저장 배치, sprinkler 정리 및 불 안전 통제를 검토하는 창고 팀"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 불 안전", "창고 깔판 저장", "빈 깔판 저장", "회사 소개"]
 reading: "8분"
 file_size: ""

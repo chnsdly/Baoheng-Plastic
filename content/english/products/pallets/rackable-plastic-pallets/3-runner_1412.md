@@ -28,7 +28,7 @@ showcase_gallery:
     alt: "1412 open deck 3-runner plastic pallet showcase 3"
 
 specs:
-  dimensions: "1400 × 1200 × 150 mm"
+  dimensions: "1400 × 1200 × 160 mm"
   static_load: "3 t"
   dynamic_load: "1 t"
   racking_load: "1 t"

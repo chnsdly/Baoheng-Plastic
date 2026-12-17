@@ -20,16 +20,16 @@ pallet_category:
   - "Foldable Pallet Boxes"
 showcase_gallery:
   - image: "/images/products/fold/vsdd81a-showcase.jpg"
-    alt: "1210-BF-FPBVSDD76A showcase 1"
+    alt: "1210-BF-FPBVSDD81A showcase 1"
   - image: "/images/products/fold/showcase-1.jpg"
-    alt: "1210-BF-FPBVSDD76A showcase 2"
+    alt: "1210-BF-FPBVSDD81A showcase 2"
   - image: "/images/products/fold/showcase-2.jpg"
-    alt: "1210-BF-FPBVSDD76A showcase 3"
+    alt: "1210-BF-FPBVSDD81A showcase 3"
   - image: "/images/products/fold/showcase-3.jpg"
-    alt: "1210-BF-FPBVSDD76A showcase 3"
+    alt: "1210-BF-FPBVSDD81A showcase 3"
 
 specs:
-  dimensions: "1200 x 1000 x 760 mm"
+  dimensions: "1200 × 1000 × 810 mm"
   static_load: "4 t"
   dynamic_load: "1 t"
   racking_load: "0.7 t"
@@ -51,11 +51,11 @@ contact_cta_label: "Request a quote"
 contact_cta_link: "/contact"
 industry_gallery:
   - image: "/images/products/fold/industry-1.jpg"
-    alt: "1210-BF-FPBVSDD76A industry use 1"
+    alt: "1210-BF-FPBVSDD81A industry use 1"
   - image: "/images/products/fold/industry-2.jpg"
-    alt: "1210-BF-FPBVSDD76A industry use 2"
+    alt: "1210-BF-FPBVSDD81A industry use 2"
   - image: "/images/products/fold/industry-3.jpg"
-    alt: "1210-BF-FPBVSDD76A industry use 1"
+    alt: "1210-BF-FPBVSDD81A industry use 1"
 form_title: "Tell us about your load requirements"
 ---
 

@@ -4,7 +4,7 @@ description: "플라스틱 깔판과 단위 짐 오리엔테이션을 개량하�
 layout: "resources/"
 cover_image: "images/resources/260730-pallet-load-center-nameplate-check.webp"
 cover_alt: "긴 포장된 판지 짐을 가진 파란 플라스틱 깔판은 창고에 있는 전기 포크리프트 포크의 가까이에 둡니다"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 포크리프트", "지게차 로드 센터", "팔레트 방향", "창고 승인"]
 reading: "7분"
 file_size: ""

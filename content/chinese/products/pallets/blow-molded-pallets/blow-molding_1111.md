@@ -27,7 +27,7 @@ showcase_gallery:
     alt: "1111-BP-CD9L15B 展示4"
 
 specs:
-  dimensions: "1100 × 1100 × 150 毫米"
+  dimensions: "1100 × 1100 × 140 毫米"
   static_load: "3 吨"
   dynamic_load: "0.8 吨"
   racking_load: ""

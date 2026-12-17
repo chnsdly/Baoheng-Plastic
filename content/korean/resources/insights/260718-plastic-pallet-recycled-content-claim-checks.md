@@ -4,7 +4,7 @@ description: "RFQ 승인, 고객 파일, 식품 - 지역 검토, 또는 지속 �
 layout: "resources/"
 cover_image: "images/resources/260718-plastic-pallet-recycled-content-claim-checks.webp"
 cover_alt: "재료 및 sourcing 문서에 대한 검토 된 블루 플라스틱 팔레트"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["재활용 플라스틱 깔판", "깔판 RFQ", "지속가능성 주장", "회사 문서"]
 reading: "7분"
 file_size: ""

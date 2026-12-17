@@ -4,7 +4,7 @@ description: "드럼 및 액체 용기에 대한 유출 함유 팔레트를 지�
 layout: "resources/"
 cover_image: "images/resources/2639-spill-containment-pallet-selection-checks.webp"
 cover_alt: "파란 유출 containment 깔판 붙드는 것은 창고 검사 도중 드럼을 밀봉했습니다"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["spill 봉합 깔판", "화학 취급", "드럼 저장", "깔판 RFQ"]
 reading: "8분"
 file_size: ""

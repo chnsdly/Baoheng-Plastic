@@ -131,13 +131,16 @@
 }
 
 .manufacturing-process-card img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
 .manufacturing-process-card__body {
   display: grid;
+  align-content: start;
   gap: space(0.9);
   padding: var(--card-padding);
 }

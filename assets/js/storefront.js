@@ -1,0 +1,456 @@
+"use strict";
+(() => {
+  const one = (s, root = document) => root.querySelector(s);
+  const all = (s, root = document) => Array.from(root.querySelectorAll(s));
+  const clicks = (s, fn) => all(s).forEach(el => el.addEventListener("click", e => {
+    if (el.tagName === "A" && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
+    fn(el, e);
+  }));
+  const mark = (s, active, attr = "aria-pressed") => all(s).forEach(el => el.setAttribute(attr, el === active));
+  const save = fields => {
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries(fields)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(history.state, "", url);
+  };
+  const initial = new URL(location.href).searchParams;
+  // Copy only public catalogue state. Keep translated paths and local drafts separate.
+  function syncLanguages(fields) {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(fields)) {
+      if (value) params.set(key, value);
+    }
+    const suffix = params.size ? "?" + params : "";
+    all("#langs a[lang]").forEach(link => {
+      if (!link.dataset.translation) link.dataset.translation = link.getAttribute("href");
+      link.setAttribute("href", link.dataset.translation + suffix);
+    });
+  }
+  function placeIndustryMenu() {
+    const menu = one("#industry35"), trigger = one('[data-drop="industry35"]');
+    if (!menu || menu.hidden || !trigger?.offsetWidth) return;
+    const header = menu.offsetParent;
+    const x = trigger.getBoundingClientRect().left - header.getBoundingClientRect().left - 23;
+    menu.style.left = Math.max(0, Math.min(x, header.clientWidth - menu.offsetWidth)) + "px";
+  }
+  const hideMenu = active => {
+    all("[data-drop]").forEach(button => {
+      button.setAttribute("aria-expanded", button === active);
+      document.getElementById(button.dataset.drop).hidden = button !== active;
+    });
+    placeIndustryMenu();
+  };
+  window.addEventListener("resize", () => {
+    const active = one('[data-drop][aria-expanded="true"]');
+    if (active && !active.offsetWidth) hideMenu();
+    else placeIndustryMenu();
+  });
+  clicks("[data-drop]", b => hideMenu(b.getAttribute("aria-expanded") === "true" ? null : b));
+  for (const event of ["click", "focusin"]) document.addEventListener(event, e => {
+    if (!e.target.closest(".mast") || (e.type === "click" && e.target.closest(".drop a"))) hideMenu();
+  });
+  document.addEventListener("keydown", e => {
+    const trigger = e.target.closest("[data-drop]");
+    if (trigger && e.key === "ArrowDown") {
+      e.preventDefault();
+      hideMenu(trigger);
+    }
+    const open = one('[data-drop][aria-expanded="true"]');
+    if (!open) return;
+    if (e.key === "Escape") { hideMenu(); open.focus(); return; }
+    if (e.key !== "Tab" && e.key !== "ArrowDown") return;
+    const menu = document.getElementById(open.dataset.drop);
+    const first = one("a[href],button,summary", menu);
+    if (first && trigger === open && !e.shiftKey) {
+      e.preventDefault();
+      first.focus();
+    } else if (e.key === "Tab" && e.shiftKey && e.target === first) {
+      e.preventDefault();
+      open.focus();
+    }
+  });
+  clicks("[data-scene]", b => {
+    mark("[data-scene]", b);
+    one(".hero").classList.toggle("closer", b.dataset.scene === "1");
+  });
+  const categories = all(".family32 .category");
+  let family = 0;
+  function selectFamily(i) {
+    family = (i + categories.length) % categories.length;
+    const current = categories[family], label = one(".fTitle", current).textContent;
+    categories.forEach(el => el.classList.toggle("highlight", el === current));
+    all("[data-art]").forEach((el, n) => el.classList.toggle("show", n === family));
+    one(".product-art").setAttribute("href", current.getAttribute("href"));
+    one(".product-art").setAttribute("aria-label", label);
+    one(".caption32").textContent = label;
+    one(".figure32").textContent = "0" + (family + 1) + " / 04";
+  }
+  categories.forEach((el, i) => {
+    el.addEventListener("mouseenter", () => selectFamily(i));
+    el.addEventListener("focus", () => selectFamily(i));
+  });
+  clicks("[data-step]", b => selectFamily(family + Number(b.dataset.step)));
+  const showcase = one(".product-art");
+  if (showcase) {
+    let start;
+    showcase.addEventListener("touchstart", e => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }, {passive:true});
+    // Claim only horizontal swipes so the browser won't absorb the next tap as a fling stop.
+    showcase.addEventListener("touchmove", e => {
+      if (!start || e.touches.length !== 1 || !e.cancelable) return;
+      const dx = Math.abs(e.touches[0].clientX - start.clientX);
+      const dy = Math.abs(e.touches[0].clientY - start.clientY);
+      if (dx > 10 && dx > dy * 1.5) e.preventDefault();
+    }, {passive:false});
+    showcase.addEventListener("touchcancel", () => { start = null; });
+    showcase.addEventListener("touchend", e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (e.cancelable) e.preventDefault();
+      selectFamily(family + (dx < 0 ? 1 : -1));
+    }, {passive:false});
+  }
+  clicks(".applicationRow [data-use]", b => {
+    mark(".applicationRow [data-use]", b, "aria-expanded");
+    all(".applicationRow [data-use]").forEach(el => el.nextElementSibling.hidden = el !== b);
+    const scene = one("#scenePhoto");
+    scene.srcset = b.dataset.small + " 560w, " + b.dataset.use + " " + b.dataset.width + "w";
+    scene.src = b.dataset.use;
+  });
+  clicks("[data-design]", b => {
+    mark("[data-design]", b);
+    all("[data-panel]").forEach(el => el.hidden = el.dataset.panel !== b.dataset.design);
+  });
+  clicks("[data-plant]", b => {
+    mark("[data-plant]", b);
+    one(".factoryphoto img").src = b.dataset.plant;
+    one(".plantcopy").textContent = b.dataset.copy;
+  });
+
+  clicks("[data-close]", b => b.closest("dialog").close());
+  all("dialog").forEach(el => el.addEventListener("click", e => {
+    if (e.target === el) el.close();
+  }));
+  const detail = one(".mainproduct"), main = one(".galmain");
+  let product = detail?.dataset.product || "";
+  if (main) {
+    const options = all("[data-option]"), photos = all("[data-pic]");
+    const choices = options.length ? options : photos;
+    const viewer = one("#viewer");
+    const original = detail.dataset.product;
+    let index = 0;
+    function choose(el) {
+      index = choices.indexOf(el);
+      const image = one("img", main);
+      main.href = el.href;
+      if (image.src !== el.href || image.hasAttribute("srcset")) {
+        image.removeAttribute("srcset");
+        image.src = el.href;
+      }
+      if (options.length) {
+        const model = el.dataset.option;
+        product = detail.dataset.product + " · " + model;
+        image.alt = product;
+        one(".dims35").textContent = el.dataset.size;
+        mark("[data-option]", el, "aria-current");
+        mark("[data-pick]", all("[data-pick]").find(b => b.dataset.pick === model));
+        all("[data-help], [data-quote]").forEach(link => {
+          const url = new URL(link.href);
+          url.searchParams.set("product", product);
+          link.href = url;
+        });
+        if (index || initial.has("model") || new URL(location.href).searchParams.has("model")) save({model});
+        syncLanguages({model});
+      } else {
+        mark("[data-pic]", el, "aria-current");
+        one(".photono33").textContent = (index + 1) + " / " + photos.length;
+      }
+    }
+    clicks("[data-pic],[data-option]", (b,e) => { e.preventDefault(); choose(b); });
+    if (options.length) choose(options.find(b => b.dataset.option === initial.get("model")) || options[0]);
+    clicks("[data-pick]", b => {
+      const el = options.find(o => o.dataset.option === b.dataset.pick);
+      if (el) { choose(el); el.focus({preventScroll:true}); detail.scrollIntoView(); }
+    });
+    const canvas = one(".canvas", viewer);
+    function show(src, label = product) {
+      one("button", canvas).classList.remove("zoomed");
+      one("img", canvas).src = src;
+      one("img", canvas).alt = label;
+      one(".lightTitle", viewer).textContent = label;
+      if (!viewer.open) viewer.showModal();
+    }
+    clicks("[data-zoom]", (b,e) => {
+      e.preventDefault();
+      const n = choices.findIndex(el => el.href === b.href);
+      if (n >= 0) index = n;
+      show(b.href);
+    });
+    clicks("[data-scale]", () => {
+      const zoomed = one("button", canvas).classList.toggle("zoomed");
+      canvas.scrollTo(zoomed ? (canvas.scrollWidth - canvas.clientWidth)/2 : 0, zoomed ? (canvas.scrollHeight - canvas.clientHeight)/2 : 0);
+    });
+    function advance(step) {
+      if (choices.length < 2) return;
+      // Browsing a series in the lightbox must never commit a new order model.
+      index = (index + step + choices.length) % choices.length;
+      const next = choices[index];
+      if (options.length) show(next.href, original + " · " + next.dataset.option);
+      else {
+        choose(next);
+        show(main.href);
+      }
+    }
+    all("[data-next],[data-prev]").forEach(b => b.hidden = choices.length < 2);
+    clicks("[data-next]", () => advance(1));
+    clicks("[data-prev]", () => advance(-1));
+    viewer.addEventListener("keydown", e => {
+      if (one(".zoomed", viewer)) return;
+      if (e.key === "ArrowRight") advance(1);
+      if (e.key === "ArrowLeft") advance(-1);
+    });
+  }
+  const compare = all("[data-compare]");
+  function compareBy(button) {
+    mark("[data-compare]", button);
+    const set = button.dataset.compare;
+    all("[data-set]").forEach(block => block.hidden = block.dataset.set !== set);
+    history.replaceState({...history.state, set}, "");
+  }
+  if (compare.length) compareBy(compare.find(b => b.dataset.compare === history.state?.set) || compare[0]);
+  clicks("[data-compare]", compareBy);
+
+  const dialog = one("#inquiry");
+  if (dialog) {
+    const form = one("form", dialog), fields = form.elements;
+    const type = fields.form_type.value, intent = fields.intent.value;
+    // Only keep unsent notes in this page. Contact fields stay with the person.
+    const drafts = new Map();
+    const orderFields = ["qty", "application", "message"].filter(name => fields[name]);
+    let draftKey = "", returnTarget;
+    function selectDraft(key) {
+      if (draftKey === key) return;
+      if (draftKey) drafts.set(draftKey, orderFields.map(name => fields[name].value));
+      const saved = drafts.get(key);
+      orderFields.forEach((name,i) => { fields[name].value = saved?.[i] ?? ""; });
+      const extra = one(".lead-extra",form);
+      if (extra) extra.open = Boolean(fields.application?.value);
+      draftKey = key;
+    }
+    dialog.addEventListener("close", () => {
+      if (returnTarget?.getClientRects().length) returnTarget.focus({preventScroll:true});
+    });
+    clicks("[data-quote],[data-help]", (link, e) => {
+      returnTarget = link.closest("#drawer") ? one('[data-drop="drawer"]') : link;
+      e.preventDefault();
+      hideMenu();
+      const help = link.hasAttribute("data-help");
+      selectDraft(JSON.stringify([product, help]));
+      fields.form_type.value = help ? "selection-support" : type;
+      fields.intent.value = help ? "selection-support" : intent;
+      if (product) fields.product.value = product;
+      one("#lead-title").textContent = help ? form.dataset.helpLabel : form.dataset.quoteLabel;
+      one("[data-topic]", form).textContent = help ? form.dataset.load : form.dataset.message;
+      fields.message.placeholder = help ? form.dataset.helpHint : form.dataset.orderHint;
+      one(".lead-form__status", form).hidden = true;
+      one(".itemref", dialog).hidden = !product;
+      if (product) {
+        one(".itemref strong", dialog).textContent = product;
+        one(".itemref span", dialog).textContent = one(".dims35,.detailsize", detail)?.textContent || "";
+        if (main) one(".itemref img", dialog).src = one("[data-pic]", detail)?.href || main.href;
+      }
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      if (one(".cf-turnstile", dialog) && !one("#challenge")) {
+        const script = document.createElement("script");
+        script.id = "challenge";
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+        script.onerror = () => script.remove();
+        document.head.append(script);
+      }
+    });
+  }
+  all(".enhanced").forEach(el => el.removeAttribute("inert"));
+
+  // Match explicit dimensions in order. Free text can also include material or model names.
+  function searchTerm(query) {
+    const normalize = text => text.toLowerCase()
+      .replace(/\bthree(?=[ -]runners?\b)/g,"3").replace(/\bnine(?=[ -]legs?\b)/g,"9").replace(/[\u2010-\u2015_\-\/]/g," ")
+      .replace(/\b(runner|leg|pallet|drum)s\b/g,"$1").replace(/(\d)(runner|leg)\b/g,"$1 $2")
+      .trim().replace(/\s+/g," ");
+    const shapes = [];
+    const words = query.toLowerCase().replace(/(\d),(?=\d{3}(?!\d))/g,"$1").replace(/毫米|мм/g,"mm").replace(/(\d)\s*mm(?=\b|x)/g,"$1")
+      .replace(/\b(\d+)(?:\s*[×x*]\s*|\s+)(\d{3,4})(?:(?:\s*[×x*]\s*|\s+)(\d{2,4}))?\b/g,(raw,l,w,h) => {
+        if (!/[×x*]/.test(raw) && l.length < 3) return raw;
+        shapes.push([l,w,h].filter(Boolean).map(Number));
+        return " ";
+      });
+    const tokens = normalize(words).split(" ").filter(Boolean);
+    return item => {
+      const actual = (item.dims.match(/\d+/g) || []).map(Number);
+      const text = normalize(item.query + " " + item.name);
+      return shapes.every(shape => shape.every((v,i) => actual[i] === v)) && tokens.every(k => text.includes(k));
+    };
+  }
+
+  if (one("#filters")) {
+    const cards = one("#cards"), table = one("#spec-view");
+    const items = all(".tile", cards), rows = new Map(all("[data-key]", table).map(row => [row.dataset.key,row]));
+    const filters = all("#filters select"), q = one("[name=q]");
+    const sort = one("[name=sort]"), per = one("[name=per]");
+    const controls = [...filters,q,sort,per];
+    const chips = one(".chips35"), reset = one("[data-clear]",chips);
+    controls.forEach(el => {
+      if (initial.has(el.name)) el.value = initial.get(el.name);
+      if (el.selectedIndex === -1) el.selectedIndex = 0;
+    });
+    let page = Math.max(1, parseInt(initial.get("page"),10) || 1);
+    let mode = initial.get("view") === "table" ? "table" : "grid";
+    const area = el => {
+      const [a,b] = el.dataset.footprint.split(" × ");
+      return a*b || 0;
+    };
+    const passes = (data, field) => {
+      const actual = data[field.name];
+      if (["static","dynamic","racking"].includes(field.name)) return parseFloat(actual) >= parseFloat(field.value);
+      if (["handling","use"].includes(field.name)) return actual.split(" ").includes(field.value);
+      return actual === field.value;
+    };
+    const loadPrompt = one("#load-choice");
+    const loadFields = filters.filter(el => ["static","dynamic","racking"].includes(el.name));
+    function render() {
+      const load = q.value.trim().match(/^(\d+(?:[.,]\d+)?)\s*(t|tons?|tonnes?|吨|т|kg|千克|кг)$/i);
+      loadPrompt.hidden = !load;
+      loadPrompt.replaceChildren();
+      let minimum;
+      if (load) {
+        const value = Number(load[1].replace(",",".")) / (/^(kg|千克|кг)$/i.test(load[2]) ? 1000 : 1);
+        minimum = value;
+        loadPrompt.append(loadPrompt.dataset.label);
+        for (const field of loadFields) {
+          const button = document.createElement("button");
+          const available = [...field.options].filter(o => parseFloat(o.value) >= value)
+            .sort((a,b) => parseFloat(a.value) - parseFloat(b.value));
+          button.textContent = field.parentElement.firstChild.textContent.trim() + " " + (available[0]?.text || value + " t");
+          button.disabled = !available.length;
+          button.onclick = () => {
+            field.value = available[0].value;
+            q.value = "";
+            update();
+            q.focus({preventScroll:true});
+          };
+          loadPrompt.append(button);
+        }
+      }
+      const active = filters.filter(el => el.value);
+      const matches = searchTerm(load ? "" : q.value);
+      const metric = ["racking","static","dynamic"].find(name => active.some(el => el.name === name)) ||
+        (active.some(el => el.name === "handling" && el.value === "rated") ? "racking" : "dynamic");
+      const filtered = items.filter(el => matches(el.dataset) && active.every(field => passes(el.dataset,field)) &&
+        (!load || loadFields.some(field => parseFloat(el.dataset[field.name]) >= minimum)));
+      if (sort.value === "size") filtered.sort((a,b) => area(a)-area(b));
+      if (sort.value === "name") filtered.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name,undefined,{numeric:true}));
+      const limit = Number(per.value) || items.length || 1;
+      const total = Math.ceil(filtered.length / limit);
+      page = Math.max(1, Math.min(page, total));
+      const chosen = filtered.slice((page-1)*limit, page*limit);
+      items.forEach(el => el.hidden = true);
+      rows.forEach(row => row.hidden = true);
+      chosen.forEach(el => {
+        el.hidden = false;
+        const stat = one("[data-stat]", el);
+        if (stat) {
+          const key = el.dataset[metric] ? metric : "dynamic";
+          stat.textContent = stat.dataset[key];
+          stat.classList.toggle("matched-load", key !== "dynamic");
+        }
+        cards.append(el);
+        const row = rows.get(el.dataset.key);
+        if (row) {
+          row.hidden = false;
+          if (row.tagName === "TR") row.parentElement.append(row);
+        }
+      });
+      all("[data-matrix]",table).forEach(block => block.hidden = !one("tr[data-key]:not([hidden])",block));
+      cards.hidden = mode === "table";
+      table.hidden = !cards.hidden;
+      mark("[data-view]", all("[data-view]").find(el => el.dataset.view === mode));
+      one("#count").textContent = filtered.length + " " + one("#results").dataset.unit;
+      one(".empty").hidden = !!filtered.length;
+      const nav = one(".pagenav");
+      nav.replaceChildren();
+      if (total > 1) for (let i=1; i<=total; i++) {
+        const a = document.createElement("button");
+        a.textContent = i;
+        if (i === page) { a.className = "active"; a.setAttribute("aria-current","page"); }
+        a.onclick = () => {
+          page = i;
+          render();
+          one(".bar").scrollIntoView({block:"start"});
+          one("[aria-current]",nav).focus({preventScroll:true});
+        };
+        nav.append(a);
+      }
+      chips.replaceChildren(reset);
+      for (const field of [...active, ...(q.value ? [q] : [])]) {
+        const button = document.createElement("button");
+        button.textContent = (field === q ? q.value : field.parentElement.firstChild.textContent.trim() + " " + field.selectedOptions[0].text) + " ×";
+        button.onclick = () => { field.value = ""; update(); q.focus({preventScroll:true}); };
+        chips.insertBefore(button,reset);
+      }
+      chips.hidden = chips.children.length === 1;
+      const params = {page:page === 1 ? "" : page,view:cards.hidden ? mode : ""};
+      controls.forEach(el => params[el.name] = el.selectedIndex === 0 ? "" : el.value);
+      save(params);
+      syncLanguages(params);
+    }
+    function update() { page = 1; render(); }
+    controls.forEach(el => el.addEventListener(el === q ? "input" : "change",update));
+    clicks("[data-clear]", () => { [...filters,q].forEach(el => el.value = ""); update(); });
+    clicks("[data-view]", b => { mode = b.dataset.view; render(); });
+    clicks("[data-adjust],[data-refine]", b => {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded",open);
+      if (b.hasAttribute("data-refine")) one("#extras35").hidden = !open;
+    });
+    render();
+  }
+
+  if (one("#articles")) {
+    const entries = JSON.parse(one("#articles").textContent);
+    const group = one("[name=group]"), term = one("[name=articleSearch]");
+    const status = one(".guideRows35 [role=status]"), label = status.textContent;
+    const matches = one("#matches"), latest = one("#latest");
+    const template = one("article",latest);
+    term.value = initial.get("article") || "";
+    group.value = initial.get("group") || "";
+    function filterArticles() {
+      const words = term.value.toLowerCase().trim().split(/\s+/);
+      const filtered = entries.filter(item => (!group.value || group.value === item.group)
+        && words.every(w => [item.title,item.terms,item.label].join(" ").toLowerCase().includes(w)));
+      const active = !!(term.value || group.value);
+      latest.hidden = one(".pagenav").hidden = active;
+      matches.hidden = one("[data-clear]").hidden = !active;
+      status.textContent = active ? label.replace(/^\d+/,filtered.length) : label;
+      matches.replaceChildren();
+      if (active && template) filtered.forEach(item => {
+        const row = template.cloneNode(true), a = one("a",row);
+        a.firstChild.textContent = item.title;
+        a.href = item.url;
+        one(".meta35",row).textContent = item.label;
+        matches.append(row);
+      });
+      save({group:group.value,article:term.value});
+    }
+    term.addEventListener("input",filterArticles);
+    group.addEventListener("change",filterArticles);
+    clicks("[data-clear]", () => { group.value = term.value = ""; filterArticles(); });
+    filterArticles();
+  }
+})();

@@ -4,7 +4,7 @@ description: "밑바닥 접촉, 주자 continuity, 이동 간격, 편향도 및 
 layout: "resources/"
 cover_image: "images/resources/2640-plastic-pallet-conveyor-bottom-contact-checks.webp"
 cover_alt: "롤러와 사슬 컨베이어 이동점의 맞은편에 파란 플라스틱 깔판 나르는 판지"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["컨베이어 플라스틱 깔판", "자동화 겸용성", "깔판 밑바닥 갑판", "창고 취급"]
 reading: "8분"
 file_size: ""

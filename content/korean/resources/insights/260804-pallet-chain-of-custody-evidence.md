@@ -4,7 +4,7 @@ description: "물리적 재료 증거, 대량 균형 및 재활용 플라스틱 
 layout: "resources/"
 cover_image: "images/resources/260804-pallet-chain-of-custody-evidence.webp"
 cover_alt: "창고 검사 테이블에 상표가 붙은 플라스틱 깔판 및 물자 증거 표본"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["재활용 플라스틱 깔판", "custody의 사슬", "대량 균형", "깔판 RFQ"]
 reading: "7분"
 file_size: ""

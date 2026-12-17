@@ -1,110 +1,50 @@
 {{ define "main" }}
-  {{ $pages := .RegularPagesRecursive.ByDate.Reverse }}
-  {{ $paginator := .Store.Get "resourcePaginator" }}
-  {{ if not $paginator }}
-    {{ $paginator = .Paginate $pages }}
-  {{ end }}
-  {{ $root := .Site.GetPage "section" "resources" }}
-  {{ $listingCopy := $root.Params.listing }}
-  {{ $sections := cond (and $root (gt (len $root.Sections) 0)) $root.Sections slice }}
-
-  <section class="resources-listing">
-    <div class="container resources-listing__inner">
-      <header class="resources-listing__hero">
-        <div>
-          <p class="resources-listing__eyebrow">{{ $listingCopy.eyebrow }}</p>
-          <h1 class="resources-listing__title">{{ .Title }}</h1>
-          <p class="resources-listing__intro">
-            {{ with .Description }}
-              {{ . }}
-            {{ else }}
-              {{ $listingCopy.intro }}
-            {{ end }}
-          </p>
-        </div>
-        <a class="button" href="{{ "/contact/" | relLangURL }}">{{ i18n "ask_sourcing_help" }}</a>
-      </header>
-
-      <div class="resources-listing__layout">
-        <aside class="resources-nav" aria-label="{{ i18n "resource_sections" }}">
-          <p class="resources-nav__title">{{ i18n "resource_sections" }}</p>
-          <ul class="resources-nav__list" role="list">
-            {{ with $root }}
-              <li><a class="resources-nav__link{{ if eq $.RelPermalink .RelPermalink }} resources-nav__link--current{{ end }}" href="{{ .RelPermalink }}">{{ i18n "all_resources" }}</a></li>
-            {{ end }}
-            {{ with .Params.sections }}
-              {{ range . }}
-                {{ $href := partial "menu-url.html" (dict "url" .url) }}
-                <li><a class="resources-nav__link{{ if eq $.RelPermalink $href }} resources-nav__link--current{{ end }}" href="{{ $href }}">{{ .label }}</a></li>
-              {{ end }}
-            {{ else }}
-              {{ range $sections }}
-                <li><a class="resources-nav__link{{ if eq $.RelPermalink .RelPermalink }} resources-nav__link--current{{ end }}" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-              {{ end }}
-            {{ end }}
-          </ul>
-        </aside>
-
-        <div class="resources-listing__body">
-          {{ if gt (len $pages) 0 }}
-            <div class="resources-grid">
-              {{ range $paginator.Pages }}
-                {{ $cover := or .Params.cover_image .Params.featured_image }}
-                {{ $cardTitle := .Title }}
-                {{ $cardAlt := .Params.cover_alt | default $cardTitle }}
-                <article class="resource-card">
-                  <a class="resource-card__media" href="{{ .RelPermalink }}">
-                    {{ with $cover }}
-                      {{ partial "responsive-image.html" (dict
-                        "src" .
-                        "alt" $cardAlt
-                        "sizes" "(min-width: 48rem) 28vw, 92vw"
-                        "widths" (slice 320 480 640 800)
-                      ) }}
-                    {{ else }}
-                      <span class="resource-card__placeholder" aria-hidden="true"></span>
-                    {{ end }}
-                  </a>
-                  <div class="resource-card__body">
-                    <p class="resource-card__meta">
-                      {{ .Date.Format (i18n "date_format") }}
-                      <span aria-hidden="true">/</span>
-                      {{ .ReadingTime }} {{ i18n "minutes" }}
-                    </p>
-                    <h2 class="resource-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-                    <p class="resource-card__desc">{{ with .Description }}{{ . }}{{ else }}{{ truncate 170 (.Summary | plainify) }}{{ end }}</p>
-                    <a class="resource-card__link" href="{{ .RelPermalink }}">{{ i18n "read_article" }}</a>
-                  </div>
-                </article>
-              {{ end }}
-            </div>
-            {{ if gt $paginator.TotalPages 1 }}
-              <nav class="res-pager" aria-label="{{ i18n "pagination" }}">
-                {{ with $paginator.Prev }}
-                  <a class="pager-prev" href="{{ .URL }}" rel="prev">&larr; {{ i18n "pagination_previous" }}</a>
-                {{ else }}
-                  <span class="pager-prev disabled" aria-disabled="true">&larr; {{ i18n "pagination_previous" }}</span>
-                {{ end }}
-                {{ range $paginator.Pagers }}
-                  {{ $isCurrent := eq .PageNumber $paginator.PageNumber }}
-                  <a class="pager-num{{ if $isCurrent }} current{{ end }}" href="{{ .URL }}" aria-label="{{ i18n "pagination_page" }} {{ .PageNumber }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
-                {{ end }}
-                {{ with $paginator.Next }}
-                  <a class="pager-next" href="{{ .URL }}" rel="next">{{ i18n "pagination_next" }} &rarr;</a>
-                {{ else }}
-                  <span class="pager-next disabled" aria-disabled="true">{{ i18n "pagination_next" }} &rarr;</span>
-                {{ end }}
-              </nav>
-            {{ end }}
-          {{ else }}
-            <div class="resources-empty">
-              <h2>{{ $listingCopy.empty_title }}</h2>
-              <p>{{ $listingCopy.empty_text }}</p>
-              <a class="button" href="{{ "/contact/" | relLangURL }}">{{ i18n "submit_request" }}</a>
-            </div>
-          {{ end }}
-        </div>
-      </div>
+{{ $t := index site.Data.storefront .Language.Lang }}
+{{ $pager := .Store.Get "resourcePaginator" }}
+{{ $root := site.GetPage "/resources" }}
+{{ $buying := eq .Path "/resources/buying-guides" }}
+{{ partial "store/banner.html" (dict "page" . "title" .Title "picture" "warehouse-light") }}
+<section class="wrap library35">
+  <div class="query35 enhanced" inert>
+    <label>{{ $t.find }}<input name="articleSearch" type="search" placeholder="{{ $t.topic }}"></label>
+    <label>{{ i18n "products" }}<select name="group"><option value="">{{ $t.all }}</option>
+      {{ range $i,$pair := partial "store/groups.html" . }}<option value="{{ $i }}">{{ index $pair 1 }}</option>{{ end }}
+    </select></label>
+  </div>
+  <div class="guides35">
+    <aside><div class="kicker">{{ i18n "resources" }}</div><h2>{{ if $buying }}{{ $t.start }}{{ else }}{{ $t.browse }}{{ end }}</h2>
+      {{ if $buying }}
+        {{ $guides := .RegularPages }}
+        {{ range $i,$prefix := slice "261204-1200" "261205-" "260814-" "261103-" }}
+          {{ $url := printf "%s?group=%d" $.RelPermalink $i }}
+          {{ range $guides }}{{ if strings.HasPrefix .File.ContentBaseName $prefix }}{{ $url = .RelPermalink }}{{ break }}{{ end }}{{ end }}
+          <a href="{{ $url }}">{{ index $t.topics $i }} {{ partial "store/icon.html" "right" }}</a>
+        {{ end }}
+        <a class="all-resources" href="{{ $root.RelPermalink }}">{{ $root.LinkTitle }} {{ partial "store/icon.html" "right" }}</a>
+      {{ else }}
+      <a href="{{ $root.RelPermalink }}">{{ $root.LinkTitle }} {{ partial "store/icon.html" "right" }}</a>
+      {{ range $root.Sections.ByWeight }}<a href="{{ .RelPermalink }}" {{ if eq . $ }}aria-current="page"{{ end }}>{{ .LinkTitle }} {{ partial "store/icon.html" "right" }}</a>{{ end }}
+      {{ end }}
+    </aside>
+    <div class="guideRows35">
+      <div class="sub35"><span role="status">{{ $pager.TotalNumberOfElements }} · {{ .Title }}</span><button class="textlink" data-clear hidden>{{ $t.clear }}</button></div>
+      <div id="latest">{{ range $pager.Pages }}
+        <article><div class="meta35">{{ .Parent.LinkTitle }} · {{ .Date.Format "2006-01-02" }}</div><a class="article35" href="{{ .RelPermalink }}">{{ .Title }}{{ partial "store/icon.html" "right" }}</a></article>
+      {{ end }}</div>
+      <div id="matches" hidden></div>
+      <nav class="pagenav">{{ if gt $pager.TotalPages 1 }}{{ range $pager.Pagers }}<a href="{{ .URL }}" {{ if eq .PageNumber $pager.PageNumber }}aria-current="page"{{ end }}>{{ .PageNumber }}</a>{{ end }}{{ end }}</nav>
     </div>
-  </section>
+  </div>
+  {{ $entries := slice }}
+  {{ range .RegularPagesRecursive.ByDate.Reverse }}
+    {{ $terms := printf "%s %v %v" .File.ContentBaseName .Params.tags .Params.products | lower }}
+    {{ $group := "" }}
+    {{ if findRE "waste.bin|wheeled.bin|commercial.bin" $terms }}{{ $group = "3" }}
+    {{ else if findRE "pallet.box|bulk.container" $terms }}{{ $group = "1" }}
+    {{ else if findRE "crate|tray.rack|poultry|tank-|tote" $terms }}{{ $group = "2" }}
+    {{ else if findRE "pallet|shuttle|rack" $terms }}{{ $group = "0" }}{{ end }}
+    {{ $entries = $entries | append (dict "title" .Title "url" .RelPermalink "terms" $terms "group" $group "label" (printf "%s · %s" .Parent.LinkTitle (.Date.Format "2006-01-02"))) }}
+  {{ end }}
+  <script id="articles" type="application/json">{{ $entries | jsonify | safeJS }}</script>
+</section>
 {{ end }}

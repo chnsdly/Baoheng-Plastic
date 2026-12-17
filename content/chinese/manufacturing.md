@@ -6,7 +6,7 @@ hero:
   eyebrow: "走进工厂"
   title: "塑料托盘及容器的生产方式"
   text: "我们采用注塑和吹塑工艺生产工业塑料制品。批量生产前，工厂会确认材料、产品结构、加固方式、检验方法、装柜数量和交货要求。"
-  image: "/images/visuals-1.jpg"
+  image: "/images/brand/order.webp"
   cta_label: "提交制造需求"
   cta_url: "/contact/?intent=manufacturing-support"
   secondary_label: "浏览产品"
@@ -24,21 +24,21 @@ processes:
   description: "产品结构和采购数量决定生产工艺。大多数托盘、周转筐、周转箱和垃圾桶采用注塑生产，部分中空或高抗冲击产品采用吹塑生产。"
   items:
     - title: "注塑成型"
-      image: "/images/home/factory-1.jpg"
+      image: "/images/brand/plant.webp"
       text: "适用于多数 HDPE/PP 塑料托盘、周转箱、筐和垃圾桶，便于控制尺寸、筋位和批量稳定性。"
       bullets:
         - "覆盖货架托盘、堆垛托盘、九脚托盘和食品级托盘"
         - "支持钢管加固、防滑表面和颜色选项"
         - "适合长期复购和标准型号采购"
     - title: "吹塑成型"
-      image: "/images/home/factory-2.jpg"
+      image: "/images/products/blow-molded/showcase-2.webp"
       text: "适用于部分需要抗冲击和轻量化的大型塑料制品。"
       bullets:
         - "适合高冲击物流和户外使用场景"
         - "可根据载重和壁厚要求评估"
         - "按项目工况确认"
     - title: "模具与调整"
-      image: "/images/products/cnc-machine.jpg"
+      image: "/images/brand/tooling.webp"
       text: "可根据项目需要调整 LOGO、标签区、排水、筋位、加固位置和颜色管理。"
       bullets:
         - "颜色、LOGO、条码区和标签区"

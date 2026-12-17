@@ -26,7 +26,7 @@ showcase_gallery:
     alt: "Palette en plastique soufflé à neuf pieds – 1210 – photo du produit 4"
 
 specs:
-  dimensions: "1200 × 1000 × 150 mm"
+  dimensions: "1200 × 1000 × 140 mm"
   static_load: "1 t"
   dynamic_load: "1 t"
   racking_load: ""

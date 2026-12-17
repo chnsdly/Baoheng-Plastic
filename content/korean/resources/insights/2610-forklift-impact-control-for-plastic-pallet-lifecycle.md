@@ -3,7 +3,7 @@ title: "플라스틱 깔판 Lifecycle를 위한 포크리프트 충격 통제: �
 description: "B2B 창고 팀이 지게차 충격 제어, 사고 코딩 및 차선 수준의 작동 규칙을 표준화하여 팔레트 부수기 및 계획되지 않은 교체 비용을 줄일 수 있는 방법을 알아보세요."
 layout: "resources/"
 cover_image: "images/resources/2610-forklift-impact-control-for-plastic-pallet-lifecycle.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["지게차 충격", "플라스틱 깔판 lifecycle", "창고 SOP", "깔판 손상 감소"]
 reading: "9 분"
 file_size: ""

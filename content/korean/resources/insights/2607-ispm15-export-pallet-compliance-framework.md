@@ -3,7 +3,7 @@ title: "ISPM 15 및 플라스틱 수출 깔판: 구매자가 아직도 검사해
 description: "ISPM 15 재료 범위가 대상 규칙, 화물 요구 사항 및 플라스틱 팔레트 피팅과 분리되는 세 부분 검사를 사용합니다."
 layout: "resources/"
 cover_image: "images/resources/2607-ispm15-export-pallet-compliance-framework.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["ISPM 15", "수출 깔판", "플라스틱 깔판", "팔레트 사양"]
 reading: "7분"
 file_size: ""

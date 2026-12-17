@@ -4,7 +4,7 @@ description: "모델별 팔레트 청소, 검증 및 공개 레코드를 정의�
 layout: "resources/"
 cover_image: "images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 cover_alt: "플라스틱 깔판은 창고에 있는 통제한 청소 그리고 방출을 위해 단계로 꼿습니다"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["식품 창고", "플라스틱 깔판 청소", "sanitation 기록", "깔판 방출"]
 reading: "8분"
 file_size: ""

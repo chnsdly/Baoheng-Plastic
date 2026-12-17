@@ -1,0 +1,10 @@
+<section class="catalogmast dark banner35">
+  {{ if isset . "family" }}
+    <div class="family-banner">{{ partial "store/family-photo.html" (dict "index" .family "banner" true) }}</div>
+  {{ else }}
+    <img src="{{ partial "store/art.html" .picture }}" alt="">
+  {{ end }}
+  {{ partial "store/crumb.html" .page }}
+  <div class="wrap"><h1>{{ .title }}</h1>
+  <a class="textlink" href="{{ "/selection-support/" | relLangURL }}">{{ (index site.Data.storefront .page.Language.Lang).help }}</a></div>
+</section>

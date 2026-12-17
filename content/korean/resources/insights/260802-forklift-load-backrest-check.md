@@ -4,7 +4,7 @@ description: "U.S. 직장에서는 실제 파렛트로드가 운전자를 돌릴
 layout: "resources/"
 cover_image: "images/resources/260802-forklift-load-backrest-check.webp"
 cover_alt: "창고에 있는 정지된 전기 포크리프트의 옆에 감싸인 판지 짐을 가진 파란 플라스틱 깔판"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 안전", "지게차 하중 백레스트", "공급 능력", "창고 취급"]
 reading: "6분"
 file_size: ""

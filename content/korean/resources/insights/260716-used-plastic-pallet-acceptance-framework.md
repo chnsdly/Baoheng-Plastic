@@ -4,7 +4,7 @@ description: "사용될 때, 재사용되거나, 재생된 내용 플라스틱 �
 layout: "resources/"
 cover_image: "images/resources/260716-used-plastic-pallet-acceptance-framework.webp"
 cover_alt: "구매 승인 전에 사용 된 파란색 플라스틱 팔레트를 검사하는 창고 팀"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["사용된 플라스틱 깔판", "깔판 검사", "플라스틱 깔판 sourcing", "재활용 플라스틱 깔판"]
 reading: "8분"
 file_size: ""

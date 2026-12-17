@@ -3,7 +3,7 @@ title: "플라스틱 깔판 크기와 콘테이너 적재를 위한 차원"
 description: "판지 발자국, 콘테이너 선적 계획, 탑재량, 포크리프트 입장 및 목적지 취급에 의하여 플라스틱 깔판 크기 그리고 차원을 비교하십시오."
 layout: "resources/"
 cover_image: "images/resources/2625-plastic-pallet-size-container-loading-guide.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 크기", "컨테이너 적재", "수출 깔판", "판지 palletization"]
 reading: "9 분"
 file_size: ""

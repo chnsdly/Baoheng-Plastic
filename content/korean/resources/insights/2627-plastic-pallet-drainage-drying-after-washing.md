@@ -4,7 +4,7 @@ description: "식품, 음료, 제약 및 깨끗한 창고 팀을위한 실용적
 layout: "resources/"
 cover_image: "images/resources/2627-plastic-pallet-drainage-drying-after-washing.webp"
 cover_alt: "위생 후에 창고 Washdown 지역에 있는 청결한 파란 플라스틱 깔판 건조"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 배수장치", "깔판 건조", "위생 플라스틱 깔판", "Washdown 창고"]
 reading: "8분"
 file_size: ""

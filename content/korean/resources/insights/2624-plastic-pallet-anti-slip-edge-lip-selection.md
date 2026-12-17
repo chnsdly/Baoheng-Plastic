@@ -3,7 +3,7 @@ title: "플라스틱 깔판 반대로 미끄러짐 디자인: 안정되어 있�
 description: "플라스틱 깔판 가장자리 입술, 반대로 미끄러짐 표면 및 고무 삽입이 취급하거나 청소 문제를 창조하지 않고 단위 짐 안정성을 개량할 때 조달과 창고 팀을 위한 실제적인 가이드."
 layout: "resources/"
 cover_image: "images/resources/2624-plastic-pallet-anti-slip-edge-lip-selection.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 반대로 미끄러짐 디자인", "깔판 가장자리 입술", "단위 짐 안정성", "창고 깔판 조달"]
 reading: "8분"
 file_size: ""

@@ -29,7 +29,10 @@
   {{- $srcset := slice -}}
   {{- $largest := $orig -}}
   {{- range $finalWidths -}}
-    {{- $img := $orig.Resize (printf "%dx webp q82" .) -}}
+    {{- $img := $orig -}}
+    {{- if not (and (eq . $orig.Width) (eq $orig.MediaType.SubType "webp") (strings.HasPrefix $imageData.path "images/brand/")) -}}
+      {{- $img = $orig.Resize (printf "%dx webp q82" .) -}}
+    {{- end -}}
     {{- $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
     {{- $largest = $img -}}
   {{- end -}}

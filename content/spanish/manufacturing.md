@@ -6,7 +6,7 @@ hero:
   eyebrow: "Dentro de nuestra fábrica"
   title: "Cómo fabricamos palets y contenedores de plástico"
   text: "Fabricamos productos plásticos industriales mediante moldeo por inyección y soplado. Antes de la producción en serie confirmamos el material, la construcción, los refuerzos, los controles, la cantidad por contenedor y las condiciones de entrega."
-  image: "/images/visuals-1.jpg"
+  image: "/images/brand/order.webp"
   cta_label: "Enviar requisitos"
   cta_url: "/contact/?intent=manufacturing-support"
   secondary_label: "Ver productos"
@@ -24,21 +24,21 @@ processes:
   description: "El diseño del producto y la cantidad del pedido determinan el proceso. La mayoría de los palets, cajas y contenedores de residuos se fabrican por inyección; algunos productos huecos o resistentes a impactos se fabrican por soplado."
   items:
     - title: "Moldeo por inyección"
-      image: "/images/home/factory-1.jpg"
+      image: "/images/brand/plant.webp"
       text: "Se utiliza para palets, cajas y contenedores de HDPE o PP que requieren dimensiones regulares y una producción uniforme."
       bullets:
         - "Palets para estanterías, apilables, encajables e higiénicos"
         - "Refuerzos de acero, superficies antideslizantes y selección de colores"
         - "Proceso adecuado para pedidos recurrentes"
     - title: "Moldeo por soplado"
-      image: "/images/home/factory-2.jpg"
+      image: "/images/products/blow-molded/showcase-2.webp"
       text: "Se utiliza para determinadas piezas que requieren resistencia a los impactos o un peso reducido."
       bullets:
         - "Manipulación expuesta a impactos frecuentes"
         - "Comprobación según la carga y el espesor de las paredes"
         - "Confirmación según las condiciones de uso"
     - title: "Utillaje y ajustes"
-      image: "/images/products/cnc-machine.jpg"
+      image: "/images/brand/tooling.webp"
       text: "Los moldes pueden adaptarse para el logotipo, el color, la zona de etiquetado, el drenaje, los nervios y los refuerzos."
       bullets:
         - "Color, logotipo, código de barras y zona de etiquetado"

@@ -4,7 +4,7 @@ description: "자물쇠 짐 조건, 지원 방법, 물자 노선, 시험 및 플
 layout: "resources/"
 cover_image: "images/resources/2605.webp"
 cover_alt: "플라스틱 깔판 RFQ checklist 창고 측정 공구"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판", "RFQ", "창고 조달", "공급 업체"]
 reading: "8분"
 file_size: ""

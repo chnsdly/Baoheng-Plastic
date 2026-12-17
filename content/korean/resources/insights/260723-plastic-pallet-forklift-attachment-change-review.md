@@ -4,7 +4,7 @@ description: "지게차가 클램프, 푸시-풀 또는 기타 프론트 엔드 
 layout: "resources/"
 cover_image: "images/resources/260723-plastic-pallet-forklift-attachment-change-review.webp"
 cover_alt: "취급 검토 중 파란색 플라스틱 팔레트 옆에 판지 클램프 부착이있는 창고 지게차"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["지게차 부착", "플라스틱 깔판 취급", "창고 안전", "깔판 노선 승인"]
 reading: "7분"
 file_size: ""

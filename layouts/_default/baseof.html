@@ -7,7 +7,7 @@
     {{ .Store.Set "resourcePaginator" (.Paginate $resourcePages) }}
   {{ end }}
   {{ partial "head.html" . }}
-  <!-- Google Tag Manager -->
+  {{ if hugo.IsProduction }}<!-- Google Tag Manager -->
   <script>(function (w, d, s, l, i) {
       w[l] = w[l] || []; w[l].push({
         'gtm.start':
@@ -16,25 +16,38 @@
         j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
           'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
     })(window, document, 'script', 'dataLayer', 'GTM-WDZ3CGT4');</script>
-  <!-- End Google Tag Manager -->
+  <!-- End Google Tag Manager -->{{ end }}
 </head>
 
-<body>
+<body class="{{ if .IsHome }}entry{{ else if eq .Section "products" }}catalogue{{ else }}editorial{{ end }}" {{ if not hugo.IsProduction }}data-preview{{ end }}>
   {{ partial "lead-attribution.html" . }}
   {{ partial "lead-success-event.html" . }}
   <a class="skip-link" href="#main-content">{{ i18n "skip_to_content" }}</a>
-  <!-- Google Tag Manager (noscript) -->
+  {{ if hugo.IsProduction }}<!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WDZ3CGT4" height="0" width="0"
       style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
+  <!-- End Google Tag Manager (noscript) -->{{ end }}
   {{ partial "header.html" . }}
   <main id="main-content" tabindex="-1">
-    {{ partial "breadcrumb.html" . }}
+    {{ if and (not .IsHome) (ne .Section "products") (not (and .IsSection (eq .Section "resources"))) }}{{ partial "store/crumb.html" . }}{{ end }}
     {{ block "main" . }}{{ end }}
   </main>
 
   {{ partial "footer.html" . }}
   {{ partial "whatsapp.html" . }}
+  {{ if not (.Store.Get "inlineLead") }}
+    {{ $t := index site.Data.storefront .Language.Lang }}
+    <dialog id="inquiry" aria-labelledby="lead-title">
+      <button class="close" type="button" data-close aria-label="{{ $t.close }}">×</button>
+      <div class="dialogbody">
+        <h2 id="lead-title">{{ i18n "request_quote" }}</h2>
+        <div class="itemref" hidden><img alt=""><div><strong></strong><span></span></div></div>
+        {{ partial "lead-form.html" (dict "page" . "modal" true "sitekey" .Site.Params.turnstile_site_key "type" (cond (and .IsPage (eq .Section "products")) "product-detail" "contact") "product" (cond (and .IsPage (eq .Section "products")) .Title "")) }}
+      </div>
+    </dialog>
+  {{ end }}
+  {{ $script := resources.Get "js/storefront.js" | minify | fingerprint }}
+  <script src="{{ $script.RelPermalink }}" defer></script>
 </body>
 
 </html>

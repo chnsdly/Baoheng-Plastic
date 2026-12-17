@@ -4,7 +4,7 @@ description: "플라스틱 깔판에 드럼, pails, jerrycans 및 엄밀한 콘�
 layout: "resources/"
 cover_image: "images/resources/2635-plastic-pallet-point-loads-drum-pail-handling.webp"
 cover_alt: "창고 점 짐 검사 도중 밀봉한 드럼 및 pails를 지원하는 파란 플라스틱 깔판"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 점 짐", "드럼 취급 깔판", "pail 저장 깔판", "엄밀한 콘테이너 취급"]
 reading: "8분"
 file_size: ""

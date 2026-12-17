@@ -3,7 +3,7 @@ title: "플라스틱 팔레트 프로그램에서 빈 반품 비용을 삭감하
 description: "빈 리턴화물, 주거 시간 및 공급 업체, 창고 및 유통 업체의 플라스틱 팔레트 프로그램에 손실 감소를위한 실용적인 프레임 워크."
 layout: "resources/"
 cover_image: "images/resources/2618-plastic-pallet-empty-return-logistics-playbook.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 반환 근수", "빈 반환 비용", "깔판 풀기", "창고 운송 계획"]
 reading: "9 분"
 file_size: ""

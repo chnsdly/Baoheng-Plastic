@@ -1,5 +1,6 @@
 ﻿{{ define "main" }}
   {{ $hero := .Params.hero }}
+  {{ $t := index site.Data.storefront .Language.Lang }}
   <article class="manufacturing-page">
     <section class="manufacturing-hero">
       <div class="container manufacturing-hero__grid">
@@ -13,30 +14,25 @@
           </div>
         </div>
         <div class="manufacturing-hero__media">
-          {{ with $hero.image }}{{ partial "responsive-image.html" (dict
+          <div class="press-view">{{ with $hero.image }}{{ partial "responsive-image.html" (dict
             "src" .
             "alt" ($hero.title | default $.Title)
             "sizes" "(min-width: 48rem) 42vw, 92vw"
             "widths" (slice 480 768 960 1200)
             "loading" "eager"
             "fetch" "high"
-          ) }}{{ end }}
-          {{ with $hero.facts }}
-            <div class="manufacturing-hero__facts" role="list">
-              {{ range . }}
-                <div class="manufacturing-fact" role="listitem">
-                  <strong>{{ .value }}</strong>
-                  <span>{{ .label }}</span>
-                </div>
-              {{ end }}
-            </div>
-          {{ end }}
+          ) }}{{ end }}</div>
+          <nav class="factory-steps" aria-label="{{ $t.factory }}">
+            <a href="#molding"><span>01</span>{{ $t.molding }}</a>
+            <a href="#checks"><span>02</span>{{ $t.checks }}</a>
+            <a href="#dispatch"><span>03</span>{{ $t.dispatch }}</a>
+          </nav>
         </div>
       </div>
     </section>
 
     {{ with .Params.processes }}
-      <section class="manufacturing-section manufacturing-section--processes">
+      <section id="molding" class="manufacturing-section manufacturing-section--processes">
         <div class="container">
           <header class="section-head section-head--split">
             <div>
@@ -48,12 +44,12 @@
           <div class="manufacturing-process-grid">
             {{ range .items }}
               <article class="manufacturing-process-card">
-                {{ with .image }}{{ partial "responsive-image.html" (dict
+                <div class="process-view">{{ $title := .title }}{{ with .image }}{{ partial "responsive-image.html" (dict
                   "src" .
-                  "alt" (printf "%s %s" $.Title $.Params.processes.title)
+                  "alt" $title
                   "sizes" "(min-width: 48rem) 28vw, 92vw"
-                  "widths" (slice 320 480 640 800)
-                ) }}{{ end }}
+                  "widths" (slice 640 760 1024 1580)
+                ) }}{{ end }}</div>
                 <div class="manufacturing-process-card__body">
                   {{ with .title }}<h3>{{ . }}</h3>{{ end }}
                   {{ with .text }}<p>{{ . }}</p>{{ end }}
@@ -90,7 +86,7 @@
     {{ end }}
 
     {{ with .Params.quality }}
-      <section class="manufacturing-section manufacturing-section--quality">
+      <section id="checks" class="manufacturing-section manufacturing-section--quality">
         <div class="container manufacturing-quality__grid">
           <header class="section-head section-head--left">
             {{ with .eyebrow }}<p class="page-eyebrow">{{ . }}</p>{{ end }}
@@ -123,7 +119,7 @@
           </article>
         {{ end }}
         {{ with .Params.export }}
-          <article class="industrial-panel industrial-panel--dark">
+          <article id="dispatch" class="industrial-panel industrial-panel--dark">
             {{ with .eyebrow }}<p class="page-eyebrow">{{ . }}</p>{{ end }}
             {{ with .title }}<h2>{{ . }}</h2>{{ end }}
             {{ with .text }}<p>{{ . }}</p>{{ end }}

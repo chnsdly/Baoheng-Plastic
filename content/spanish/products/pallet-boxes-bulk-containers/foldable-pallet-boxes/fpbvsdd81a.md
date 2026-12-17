@@ -28,7 +28,7 @@ showcase_gallery:
     alt: "Caja palet plegable – FPBVSDD81A – foto del producto 4"
 
 specs:
-  dimensions: "1200 x 1000 x 760 mm"
+  dimensions: "1200 × 1000 × 810 mm"
   static_load: "4 t"
   dynamic_load: "1 t"
   racking_load: "0.7 t"

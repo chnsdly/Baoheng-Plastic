@@ -40,9 +40,11 @@
 {{- $pageTitle := .Title | default .Site.Title | plainify -}}
 {{- $pageURL := .Permalink -}}
 {{- $resourcePageNumber := 1 -}}
+{{- $resourceOffset := 0 -}}
 {{- with .Store.Get "resourcePaginator" -}}
   {{- $pageURL = .URL | absURL -}}
   {{- $resourcePageNumber = .PageNumber -}}
+  {{- $resourceOffset = mul (sub .PageNumber 1) .PagerSize -}}
 {{- end -}}
 
 {{- $imageSource := "" -}}
@@ -75,7 +77,13 @@
 {{- end -}}
 
 {{- /* Hugo Pipes: SCSS -> CSS; production: minify + fingerprint (+SRI) */ -}}
-{{- $style := resources.Get "scss/main.scss" | toCSS -}}
+{{- $style := resources.Get "css/showroom.css" -}}
+{{- $article := and (not .IsHome) (ne .Section "products") (not (and .IsSection (eq .Section "resources"))) -}}
+{{- if $article -}}
+  {{- $support := resources.Get "scss/support.scss" | toCSS -}}
+  {{- $style = slice $style $support | resources.Concat "css/content.css" -}}
+{{- end -}}
+{{- $style = slice $style (resources.Get "css/storefront.css") | resources.Concat (cond $article "css/site-article.css" "css/site.css") -}}
 {{- if hugo.IsProduction -}}
   {{- $style = $style | minify | fingerprint -}}
 {{- end -}}
@@ -105,7 +113,7 @@
   {{- with where .AllTranslations "Language.Lang" $defaultLang -}}
     {{- with index . 0 -}}
       {{- $translationURL := .Permalink -}}
-      {{- if gt $resourcePageNumber 1 -}}
+      {{- if and (gt $resourcePageNumber 1) (gt (len .RegularPagesRecursive) $resourceOffset) -}}
         {{- $translationURL = printf "%spage/%d/" .Permalink $resourcePageNumber -}}
       {{- end -}}
       {{- $xDefaultURL = $translationURL -}}
@@ -114,6 +122,8 @@
 {{- end -}}
 <link rel="alternate" hreflang="x-default" href="{{ $xDefaultURL }}">
 {{- range where .AllTranslations "Language.Lang" "ne" "zh" -}}
+  {{- /* An alternate page must exist in that locale. */ -}}
+  {{- if and (gt $resourcePageNumber 1) (le (len .RegularPagesRecursive) $resourceOffset) -}}{{- continue -}}{{- end -}}
   {{- $translationURL := .Permalink -}}
   {{- if gt $resourcePageNumber 1 -}}
     {{- $translationURL = printf "%spage/%d/" .Permalink $resourcePageNumber -}}
@@ -121,6 +131,9 @@
 <link rel="alternate" hreflang="{{ .Language.Locale | default .Language.Lang }}" href="{{ $translationURL }}">
 {{- end -}}
 
+{{- if .IsHome }}
+<link rel="preload" as="image" href="{{ partial "store/art.html" "warehouse-light" }}" fetchpriority="high">
+{{- end }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}"{{ if and hugo.IsProduction $style.Data.Integrity }} integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous"{{ end }}>
 
 {{- /* Open Graph */ -}}

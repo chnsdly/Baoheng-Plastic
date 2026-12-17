@@ -27,7 +27,7 @@ showcase_gallery:
     alt: "1210-BP-CD9L15B 전시용 4"
 
 specs:
-  dimensions: "1200 × 1000 × 150 mm"
+  dimensions: "1200 × 1000 × 140 mm"
   static_load: "1 t"
   dynamic_load: "1 t"
   racking_load: ""

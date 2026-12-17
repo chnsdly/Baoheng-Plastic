@@ -26,7 +26,7 @@ showcase_gallery:
     alt: "Palet de plástico soplado de nueve patas – 1111 – foto del producto 4"
 
 specs:
-  dimensions: "1100 × 1100 × 150 mm"
+  dimensions: "1100 × 1100 × 140 mm"
   static_load: "3 t"
   dynamic_load: "0.8 t"
   racking_load: ""

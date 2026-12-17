@@ -4,7 +4,7 @@ description: "짐 지원, 선반 노출, 빈 회전 비용 및 배열할 수 있
 layout: "resources/"
 cover_image: "images/resources/2606-nestable-vs-rackable-plastic-pallets.webp"
 cover_alt: "수출과 창고 사용을 위해 비교된 Nestable와 Rackable 플라스틱 깔판"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판", "배열된 깔판", "Rackable 깔판", "창고 조달"]
 reading: "8분"
 file_size: ""

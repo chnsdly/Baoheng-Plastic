@@ -1,0 +1,13 @@
+{{- /* Each family has the same projection and a shared 48-unit drawing grid. */ -}}
+<svg class="product-symbol" aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  {{- if eq . 0 -}}
+    <path d="m3 21 18-10 24 8-18 11zM3 21v6l24 9 18-11v-6M27 30v6M9 18l24 8m-18-11 24 8M9 23.3v3.2l5 1.9v-3.2m4 1.5V30l5 1.9v-3.4m9-1.6v3.4l3-1.9V25m4-2.4V26l3-1.8v-3.4"/>
+  {{- else if eq . 1 -}}
+    <path d="m5 16 16-9 22 7-16 10zM5 16v16l22 9 16-10V14M27 24v17M5 27l22 9 16-10M9 17.5V25m5-5.7V27m5-5.8V29m4-6.5v8M31 24v6m4-8.5v6m4-8.5v6M16 20l11-6.5 10 4"/>
+  {{- else if eq . 2 -}}
+    <path d="m3 16 17-9 25 8-17 10zM3 16v3l25 9 17-10v-3M5 20l1 12 21 8 15-9 1-12M28 28l-1 12M10 25v5m4-3.5v5m4-3.5v5m4-3.5v5M32 29v5m3-7v5m3-7v5M13 16l5 1.7m12.5.3 4-2.3"/>
+  {{- else -}}
+    <path d="m12 15 2.7 22.5L26 41l6-3M36 16l-1.5 17M26 41l1-23m-17-6 10-5 18 4-10 6zM10 12v3l18 5 10-6v-3M17 12l4-2 9 2.3M19 22l4 1"/>
+    <ellipse cx="34" cy="36.5" rx="3.2" ry="4" transform="rotate(17 34 36.5)"/>
+  {{- end -}}
+</svg>

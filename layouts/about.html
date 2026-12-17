@@ -4,12 +4,12 @@
   {{- with $hero }}
   <div class="about__hero">
     <div class="container container--wide">
-      <div class="about__hero-inner container container--narrow">
+      <div class="about__hero-inner">
         {{- with .badge }}<div class="about__hero-badge font-meta">{{ . }}</div>{{ end }}
         {{- with .title }}<h1 class="about__hero-title font-display">{{ . }}</h1>{{ end }}
         {{- with .subtitle }}<p class="about__hero-sub font-title-xs text-secondary">{{ . }}</p>{{ end }}
         {{- with .proofs }}
-        <div class="about__hero-proof">
+        <figure class="about__evidence"><div class="stock-view"><img alt="{{ $.Title }}" src="{{ ((resources.Get "images/home/factory-3.jpg").Crop "400x240 TopLeft webp q94").RelPermalink }}" width="400" height="240" fetchpriority="high"></div><figcaption class="about__hero-proof">
           {{- range . }}
           <div class="chip"{{ with .title }} title="{{ . }}"{{ end }}>
             {{- $icon := .icon -}}
@@ -19,7 +19,7 @@
             <span>{{ .text }}</span>
           </div>
           {{- end }}
-        </div>
+        </figcaption></figure>
         {{- end }}
         {{- with .cta }}
         <div class="about__hero-cta">
@@ -27,21 +27,6 @@
         </div>
         {{- end }}
       </div>
-    </div>
-  </div>
-  {{- end }}
-
-  {{- with .Params.stats }}
-  <div class="about__stats">
-    <div class="container">
-      <ul class="stats-grid" role="list">
-        {{- range . }}
-        <li class="stat">
-          <div class="stat__num font-display font-bold">{{ .num }}</div>
-          <div class="stat__label text-secondary">{{ .label }}</div>
-        </li>
-        {{- end }}
-      </ul>
     </div>
   </div>
   {{- end }}
@@ -62,7 +47,7 @@
               "src" .
               "alt" $item.alt
               "sizes" "(min-width: 48rem) 45vw, 92vw"
-              "widths" (slice 480 768 960 1200)
+              "widths" (slice 380 760 960 1200)
             ) }}{{ end }}
           </div>
           <div class="visual__body">
@@ -105,6 +90,21 @@
         </article>
         {{- end }}
       </div>
+    </div>
+  </div>
+  {{- end }}
+
+  {{- with .Params.stats }}
+  <div class="about__stats">
+    <div class="container">
+      <ul class="stats-grid" role="list">
+        {{- range . }}
+        <li class="stat">
+          <div class="stat__num font-display font-bold">{{ .num }}</div>
+          <div class="stat__label text-secondary">{{ .label }}</div>
+        </li>
+        {{- end }}
+      </ul>
     </div>
   </div>
   {{- end }}

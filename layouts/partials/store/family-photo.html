@@ -1,0 +1,12 @@
+{{- /* The same catalogue originals are used in the four family views. Keep
+      the view-specific CSS contours in sync when replacing a source. */ -}}
+{{- $i := .index -}}
+{{- $src := index (slice
+    "pallet/3-runner/1210-hero"
+    "fold/sm60a-hero"
+    "crate-box/foldable-crates-industry-2"
+    "waste/240l-waste-hero") $i -}}
+{{- $img := resources.Get (printf "images/products/%s.webp" $src) -}}
+<span class="family-photo subject-{{ $i }}">
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" decoding="async"{{ if .carousel }} data-art="{{ $i }}"{{ if not $i }} class="show"{{ end }}{{ end }}{{ if not .banner }} loading="lazy"{{ end }}>
+</span>

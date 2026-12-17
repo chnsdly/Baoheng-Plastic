@@ -3,7 +3,7 @@ title: "플라스틱 깔판 추적성: 어떻게 상표가 붙는 체계를 건�
 description: "플라스틱 팔레트 라벨, ID, 스캔 포인트 및 반품 가능한 팔레트 컨트롤에 대한 데이터 규칙을 설계하는 제조업체, 3PL 및 창고 팀을위한 실용적인 가이드."
 layout: "resources/"
 cover_image: "images/resources/2615-plastic-pallet-traceability-labeling-system.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 traceability", "깔판 레테르를 붙이는", "창고 자산 추적", "반환 가능한 포장"]
 reading: "9 분"
 file_size: ""

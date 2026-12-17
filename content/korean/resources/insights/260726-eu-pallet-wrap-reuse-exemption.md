@@ -4,7 +4,7 @@ description: "2026 EU 팔레트 랩 및 스트랩 면제를 올바르게 사용�
 layout: "resources/"
 cover_image: "images/resources/260726-eu-pallet-wrap-reuse-exemption.webp"
 cover_alt: "창고 시효 지역에 있는 unbranded 파란 플라스틱 깔판에 감싸이는 판지"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["EU PPWR", "깔판 감싸기", "reusable 수송 포장", "플라스틱 깔판"]
 reading: "7분"
 file_size: ""

@@ -28,7 +28,7 @@ showcase_gallery:
     alt: "1412 오픈 데크 3러너 플라스틱 팔레트 쇼케이스 3"
 
 specs:
-  dimensions: "1400 × 1200 × 150 mm"
+  dimensions: "1400 × 1200 × 160 mm"
   static_load: "3 t"
   dynamic_load: "1 t"
   racking_load: "1 t"

@@ -4,7 +4,7 @@ description: "안전, 선반 성능, 팔레트 잭 사용, 또는 샘플 테스�
 layout: "resources/"
 cover_image: "images/resources/2644-plastic-pallet-weight-manual-handling-rfq.webp"
 cover_alt: "지게차 및 팔레트 잭 레인 근처의 빈 플라스틱 팔레트를 검토하는 창고 팀"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 무게", "수동 취급", "깔판 RFQ", "창고 안전"]
 reading: "8분"
 file_size: ""

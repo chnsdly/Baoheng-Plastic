@@ -1,0 +1,1 @@
+<div class="sector35">{{ range (site.GetPage "/industries").Sections.ByWeight }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div><a class="moreIndustries" href="{{ "/industries/" | relLangURL }}">{{ (index site.Data.storefront .Language.Lang).alluses }} {{ partial "store/icon.html" "right" }}</a>

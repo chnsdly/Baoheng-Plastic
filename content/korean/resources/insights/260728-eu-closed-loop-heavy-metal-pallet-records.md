@@ -4,7 +4,7 @@ description: "EU Decision 2009/292/EC의 조건을 사용하여 일반 재활용
 layout: "resources/"
 cover_image: "images/resources/260728-eu-closed-loop-heavy-metal-pallet-records.webp"
 cover_alt: "검사되고 창고 반환 지역에서 계산되는 상표가 붙은 재사용할 수 있는 플라스틱 깔판"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["EU 플라스틱 깔판", "닫히는 반복 깔판", "깔판 traceability", "재활용 플라스틱 깔판"]
 reading: "7분"
 file_size: ""

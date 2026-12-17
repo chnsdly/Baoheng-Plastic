@@ -4,7 +4,7 @@ description: "로드 경로, 기본 구조, 처리 경로, 청소 및 샘플 테
 layout: "resources/"
 cover_image: "images/resources/2641-injection-vs-blow-molded-plastic-pallets.webp"
 cover_alt: "사출 성형 및 블로우 성형 플라스틱 팔레트 측면에 비해"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["사출 성형된 깔판", "공급 업체", "플라스틱 깔판 선택", "깔판 RFQ"]
 reading: "8분"
 file_size: ""

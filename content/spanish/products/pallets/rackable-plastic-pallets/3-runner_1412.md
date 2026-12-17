@@ -27,7 +27,7 @@ showcase_gallery:
     alt: "Palet de plástico abierto de tres patines – 1412 – foto del producto 4"
 
 specs:
-  dimensions: "1400 × 1200 × 150 mm"
+  dimensions: "1400 × 1200 × 160 mm"
   static_load: "3 t"
   dynamic_load: "1 t"
   racking_load: "1 t"

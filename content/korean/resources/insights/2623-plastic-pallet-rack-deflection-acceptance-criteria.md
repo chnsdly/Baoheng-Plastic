@@ -3,7 +3,7 @@ title: "플라스틱 깔판 선반 편향도: 대량 순서의 앞에 수락 표
 description: "조달 및 창고 팀을위한 실용적인 가이드는 플라스틱 팔레트 랙 편향도 제한, 테스트 조건 및 랙 가능한 팔레트를 구입하기 전에 승인 규칙을 정의합니다."
 layout: "resources/"
 cover_image: "images/resources/2623-plastic-pallet-rack-deflection-acceptance-criteria.webp"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 선반 deflection", "Rackable 플라스틱 깔판", "깔판 합격 기준", "창고 안전"]
 reading: "8분"
 file_size: ""

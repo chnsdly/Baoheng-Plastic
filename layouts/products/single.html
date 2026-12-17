@@ -1,228 +1,114 @@
 {{ define "main" }}
-  {{ $contactURL := "/contact/" | relLangURL }}
-  {{ $specs := .Params.specs | default dict }}
-  {{ $productCopy := partial "product-copy.html" . }}
-  {{ $heroText := (index $productCopy "hero") | default .Params.hero_description | default .Description | default .Summary }}
-  {{ $family := .Params.product_family | default .Params.product_type }}
-  {{ $series := .Params.product_series }}
-  {{ $familyLabel := $family }}
-  {{ $seriesLabel := $series }}
-  {{ $hasSeriesSection := false }}
-  {{ $productsRoot := .Site.GetPage "section" "products" }}
-  {{ $singleCopy := $productsRoot.Params.single }}
-  {{ $families := slice }}
-  {{ with $productsRoot }}{{ $families = .Sections.ByWeight }}{{ end }}
-  {{ $pageURL := .RelPermalink }}
-  {{ range $families }}
-    {{ if hasPrefix $pageURL .RelPermalink }}
-      {{ $familyLabel = .Title }}
-      {{ range .Sections.ByWeight }}
-        {{ if hasPrefix $pageURL .RelPermalink }}
-          {{ $seriesLabel = .Title }}
-          {{ $hasSeriesSection = true }}
-        {{ end }}
+{{ $t := index site.Data.storefront .Language.Lang }}
+{{ $p := partialCached "store/item.html" . .RelPermalink }}
+{{ $copy := partial "product-copy.html" . }}
+{{ $models := $p.models }}
+{{ $isPallet := strings.HasPrefix .Path "/products/pallets/" }}
+{{ $series := slice }}{{ $same := slice }}
+{{ if $isPallet }}
+  {{ range (site.GetPage "/products/pallets").RegularPagesRecursive.ByTitle }}
+    {{ $other := partialCached "store/item.html" . .RelPermalink }}
+    {{ if eq $other.series $p.series }}{{ $series = $series | append $other }}{{ end }}
+    {{ if and $p.size (eq $other.size $p.size) }}{{ $same = $same | append $other }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $compare := or (gt (len $series) 1) (gt (len $same) 1) }}
+{{ $draw := "" }}
+{{ $gallery := slice $p.cover }}
+{{ range .Params.showcase_gallery }}{{ with .image }}{{ $gallery = $gallery | append . }}{{ end }}{{ end }}
+{{ if and $isPallet (gt (len $gallery) 1) (ne $p.kind "system") (ne $p.type "spill") }}
+  {{ $draw = index $gallery 1 }}
+{{ end }}
+{{ if $models }}{{ $gallery = slice }}{{ range $models }}{{ with or .image .imag }}{{ $gallery = $gallery | append . }}{{ end }}{{ end }}{{ end }}
+{{ partial "store/crumb.html" . }}
+<section class="wrap mainproduct {{ if $models }}series35{{ end }}" data-product="{{ .Title }}" data-model="{{ $p.id }}">
+  <div class="media">
+    {{ with $gallery }}
+      <a class="galmain" data-zoom href="{{ partial "image-url.html" (index . 0) }}" aria-label="{{ $t.zoom }}">
+        {{ partial "responsive-image.html" (dict "src" (index . 0) "alt" $.Title "sizes" "(max-width:767px) 93vw, 48vw" "loading" "eager" "fetch" "high") }}
+        <span>{{ partial "store/icon.html" "zoom" }}</span>
+      </a>
+      {{ if and (not $models) (gt (len .) 1) }}
+        <div class="tray33"><div class="thumbs">
+        {{ range $k,$src := . }}
+          <a data-pic="{{ $k }}" href="{{ partial "image-url.html" $src }}" aria-current="{{ if not $k }}true{{ else }}false{{ end }}" aria-label="{{ i18n "product_gallery" }} {{ add $k 1 }}">
+            <img src="{{ partial "image-url.html" (dict "src" $src "width" 140) }}" loading="lazy" alt="">
+          </a>
+        {{ end }}</div><span class="photono33">1 / {{ len . }}</span></div>
       {{ end }}
     {{ end }}
-  {{ end }}
-  {{ if and (not $hasSeriesSection) (ne .Site.Language.Lang "en") }}{{ $seriesLabel = "" }}{{ end }}
-  {{ $detailHeading := .Params.detail_heading | default $singleCopy.detail_heading }}
-  {{ $detailIntro := (index $productCopy "detailsMarkdown") | default .Params.detail_intro | default .Params.detail_description }}
-  {{ $dimensions := index $specs "dimensions" }}
-  {{ $dynamicLoad := index $specs "dynamic_load" }}
-  {{ $staticLoad := index $specs "static_load" }}
-  {{ $rackingLoad := index $specs "racking_load" }}
-  {{ $material := index $specs "material" }}
-  {{ $allProducts := where .Site.RegularPages "Section" "products" }}
-  {{ $related := slice }}
-  {{ with $series }}
-    {{ $related = where (where $allProducts "Params.product_series" .) "RelPermalink" "ne" $.RelPermalink }}
-  {{ end }}
-  {{ if and (eq (len $related) 0) $family }}
-    {{ $related = where (where $allProducts "Params.product_family" $family) "RelPermalink" "ne" .RelPermalink }}
-  {{ end }}
-
-  <section class="product-single">
-    <div class="container product-single__container">
-      {{ partial "product-sidebar.html" (dict "page" .) }}
-
-      <article class="product-single__content">
-        <header class="product-hero">
-          <div class="product-hero__media-wrap">
-            <figure class="product-hero__media">
-              {{ with .Params.featured_image }}
-                {{ partial "responsive-image.html" (dict
-                  "src" .
-                  "alt" $.Title
-                  "class" "product-hero__image"
-                  "sizes" "(min-width: 48rem) 45vw, 92vw"
-                  "widths" (slice 480 768 960 1200)
-                  "loading" "eager"
-                  "fetch" "high"
-                ) }}
-              {{ else }}
-                <span class="product-hero__placeholder">{{ .Params.product_type | default "Product" }}</span>
-              {{ end }}
-            </figure>
-          </div>
-
-          <div class="product-hero__body">
-            {{ with $familyLabel }}<p class="product-hero__eyebrow">{{ . }}</p>{{ end }}
-            <h1 class="product-hero__title">{{ .Title }}</h1>
-            {{ with $seriesLabel }}<p class="product-hero__series">{{ . }}</p>{{ end }}
-            {{ with $heroText }}<p class="product-hero__description">{{ . }}</p>{{ end }}
-
-            {{ if or $dimensions $dynamicLoad $staticLoad $rackingLoad $material }}
-              <dl class="product-hero__specs">
-                {{ with $dimensions }}<div><dt>{{ i18n "size" }}</dt><dd>{{ . }}</dd></div>{{ end }}
-                {{ with $dynamicLoad }}<div><dt>{{ i18n "dynamic_load" }}</dt><dd>{{ . }}</dd></div>{{ end }}
-                {{ with $staticLoad }}<div><dt>{{ i18n "static_load" }}</dt><dd>{{ . }}</dd></div>{{ end }}
-                {{ with $rackingLoad }}<div><dt>{{ i18n "racking_load" }}</dt><dd>{{ . }}</dd></div>{{ end }}
-                {{ with $material }}<div><dt>{{ i18n "material" }}</dt><dd>{{ . }}</dd></div>{{ end }}
-              </dl>
-              <p class="product-hero__load-note">{{ $singleCopy.load_note }}</p>
-            {{ end }}
-
-            <div class="product-hero__actions">
-              <a class="button" href="{{ $contactURL }}?product={{ .Title | urlquery }}">{{ i18n "request_quote_product" }}</a>
-              <a class="button button--secondary" href="#product-inquiry">{{ i18n "submit_request" }}</a>
-            </div>
-          </div>
-        </header>
-
-        <section class="product-details" aria-labelledby="product-details-heading">
-          <div class="product-details__header">
-            <p class="product-details__eyebrow">{{ $singleCopy.selection_eyebrow }}</p>
-            <h2 class="product-details__title" id="product-details-heading">{{ $detailHeading }}</h2>
-            {{ with $detailIntro }}
-              <div class="product-details__intro">{{ . | markdownify }}</div>
-            {{ end }}
-          </div>
-
-          {{ with .Params.product_showcase }}
-            {{ if .enable }}
-              <section class="product-showcase-grid" aria-labelledby="product-showcase-title">
-                <div class="product-showcase-grid__header">
-                  <div class="product-showcase-grid__headline">
-                    {{ with .title }}<h3 id="product-showcase-title" class="product-showcase-grid__title">{{ . }}</h3>{{ end }}
-                    {{ with .description }}<p class="product-showcase-grid__description">{{ . }}</p>{{ end }}
-                  </div>
-                </div>
-                {{ with .items }}
-                  <div class="product-showcase-grid__items" role="list">
-                    {{ range . }}
-                      {{ $asset := .image | default .imag }}
-                      {{ if $asset }}
-                        <figure class="product-showcase-grid__item" role="listitem">
-                          {{ partial "responsive-image.html" (dict
-                            "src" $asset
-                            "alt" (.alt | default .title | default $.Title)
-                            "class" "product-showcase-grid__image"
-                            "sizes" "(min-width: 48rem) 30vw, 92vw"
-                            "widths" (slice 360 520 720 960)
-                          ) }}
-                          {{ with .title }}<figcaption class="product-showcase-grid__label">{{ . }}</figcaption>{{ end }}
-                        </figure>
-                      {{ end }}
-                    {{ end }}
-                  </div>
-                {{ end }}
-              </section>
-            {{ end }}
-          {{ end }}
-
-          {{ if .Params.specs }}
-            <div class="product-details__specs">
-              {{ partial "product-specs.html" . }}
-            </div>
-          {{ end }}
-
-          {{ with .Params.showcase_gallery }}
-            <div class="product-gallery" aria-label="{{ i18n "product_gallery" }}">
-              {{ range first 4 . }}
-                {{ $galleryAlt := .alt | default $.Title }}
-                {{ with .image }}
-                  <figure class="product-gallery__figure">
-                    {{ partial "responsive-image.html" (dict
-                      "src" .
-                      "alt" $galleryAlt
-                      "class" "product-gallery__image"
-                      "sizes" "(min-width: 48rem) 30vw, 92vw"
-                      "widths" (slice 360 520 720 960)
-                    ) }}
-                  </figure>
-                {{ end }}
-              {{ end }}
-            </div>
-          {{ end }}
-
-          {{ with .Params.industry_gallery }}
-            <div class="product-gallery product-gallery--industry" aria-label="{{ i18n "application_gallery" }}">
-              {{ range first 3 . }}
-                {{ $galleryAlt := .alt | default $.Title }}
-                {{ with .image }}
-                  <figure class="product-gallery__figure">
-                    {{ partial "responsive-image.html" (dict
-                      "src" .
-                      "alt" $galleryAlt
-                      "class" "product-gallery__image"
-                      "sizes" "(min-width: 48rem) 30vw, 92vw"
-                      "widths" (slice 360 520 720 960)
-                    ) }}
-                  </figure>
-                {{ end }}
-              {{ end }}
-            </div>
-          {{ end }}
-
-          <section class="product-inquiry" id="product-inquiry">
-            <div class="product-inquiry__copy">
-              <p class="product-inquiry__eyebrow">{{ $singleCopy.inquiry_eyebrow }}</p>
-              <h2 class="product-inquiry__title">{{ .Params.form_title | default $singleCopy.form_title }}</h2>
-              <p class="product-inquiry__description">
-                {{ (index $productCopy "form") | default .Params.form_description | default $singleCopy.form_description }}
-              </p>
-            </div>
-            {{ partial "lead-form.html" (dict
-              "type" "product-detail"
-              "slug" .File.ContentBaseName
-              "page" .
-              "product" .Title
-              "sitekey" .Site.Params.turnstile_site_key
-              "message_placeholder" $singleCopy.message_placeholder
-            ) }}
-          </section>
-        </section>
-
-        {{ if gt (len $related) 0 }}
-          <section class="product-related" aria-labelledby="related-products-title">
-            <div class="product-related__header">
-              <p class="product-related__eyebrow">{{ $singleCopy.related_eyebrow }}</p>
-              <h2 class="product-related__title" id="related-products-title">{{ $singleCopy.related_title }}</h2>
-            </div>
-            <div class="product-related__grid">
-              {{ range first 3 $related.ByTitle }}
-                {{ $relatedTitle := .Title }}
-                <article class="product-related__card">
-                  <a class="product-related__link" href="{{ .RelPermalink }}">
-                    {{ with .Params.featured_image }}
-                      {{ partial "responsive-image.html" (dict
-                        "src" .
-                        "alt" $relatedTitle
-                        "class" "product-related__image"
-                        "sizes" "(min-width: 48rem) 28vw, 92vw"
-                        "widths" (slice 320 480 640 800)
-                      ) }}
-                    {{ else }}
-                      <span class="product-related__placeholder">{{ .Params.product_type | default "Product" }}</span>
-                    {{ end }}
-                    <span class="product-related__name">{{ .Title }}</span>
-                  </a>
-                </article>
-              {{ end }}
-            </div>
-          </section>
-        {{ end }}
-      </article>
+  </div>
+  <div class="detail">
+    <div class="detailtop"><div class="kicker">{{ .Parent.LinkTitle }}</div>
+      {{ if $compare }}<a class="textlink" href="#comparison">{{ $t.compare }}</a>{{ end }}
     </div>
-  </section>
+    <h1>{{ if $p.base }}{{ $p.name }} <em>{{ $t.openPallet }}</em>{{ else }}{{ .Title }}{{ end }}</h1>
+    {{ if $models }}
+      <div class="choose35" role="group" aria-label="{{ $t.model }}"><span>{{ $t.model }}</span><div>
+      {{ range $n,$m := $models }}{{ with or $m.image $m.imag }}
+        <a href="{{ partial "image-url.html" . }}" data-option="{{ $m.title }}" data-size="{{ index site.Data.model_sizes $m.title | default $t.confirm }}" aria-current="{{ if not $n }}true{{ else }}false{{ end }}">{{ $m.title }}</a>
+      {{ end }}{{ end }}
+      </div></div>
+      <div class="dims35" aria-live="polite">{{ with index $models 0 }}{{ index site.Data.model_sizes .title | default $t.confirm }}{{ end }}</div>
+      {{ if eq $p.id "foldable-crates" }}<p class="height-note">{{ $t.heightNote }}</p>{{ end }}
+    {{ else }}
+      <p class="detailsize">{{ $p.s.dimensions }}{{ if and $p.s.dimensions $p.s.material }} · {{ end }}{{ $p.s.material }}</p>
+    {{ end }}
+    {{ if or $p.s.static_load $p.s.dynamic_load $p.s.racking_load }}
+    <dl class="loads">
+      {{ range $k := slice "static" "dynamic" "racking" }}{{ with index $p.s (printf "%s_load" $k) }}<div><dt>{{ index $t $k }}</dt><dd>{{ . }}</dd></div>{{ end }}{{ end }}
+    </dl>
+    {{ end }}
+    <p class="summary">{{ .Description | default (index $copy "hero") }}</p>
+    <div class="actions">{{ partial "store/quote.html" . }}<a href="{{ "/selection-support/" | relLangURL }}?product={{ .Title | urlquery }}" data-help class="textlink">{{ $t.fit }}</a></div>
+  </div>
+</section>
+{{ if and $models (ne $p.id "foldable-crates") }}
+<div class="height-compare"><section class="wrap spec compareCrates variants65">
+  <div><h2>{{ $t.compare }}</h2><p>{{ .Title }}</p></div>
+  <div><div class="heading35"><span>{{ $t.model }}</span><span>{{ i18n "spec.label.dimensions" }}</span></div>
+    {{ range $models }}<button type="button" data-pick="{{ .title }}"><span>{{ .title }}</span><span>{{ index site.Data.model_sizes .title | default $t.confirm }}</span></button>{{ end }}
+  </div>
+</section></div>
+{{ end }}
+{{ if eq $p.id "foldable-crates" }}
+<div class="height-compare"><section class="wrap spec compareCrates"><div><h2>{{ $t.compareheight }}</h2><p>{{ $t.footprint }} · 55 × 35 cm</p></div><div><div class="heading35"><span>{{ $t.model }}</span><span>{{ $t.height }}</span></div>
+{{ range slice "28-BF" "31-BF" }}<button data-pick="{{ . }}"><span>{{ . }}</span><span>{{ index (split (index site.Data.model_sizes .) " × ") 2 }}</span></button>{{ end }}</div></section></div>
+{{ end }}
+{{ partial "store/context.html" (dict "page" . "p" $p "t" $t "copy" $copy "pallet" $isPallet) }}
+{{ $intro := .Params.detail_intro | default (index $copy "detailsMarkdown") | default .Params.detail_description }}
+{{ if or $p.s $intro }}
+<div class="sheet33"><section class="wrap spec">
+  {{ with $p.s }}
+    <div><h2>{{ i18n "spec.heading" }}</h2><dl>
+    {{ $keys := slice "dimensions" "weight" "material" "process" }}
+    {{ range $.Params.specs_order }}{{ if not (in $keys .) }}{{ $keys = $keys | append . }}{{ end }}{{ end }}
+    {{ range $key,$val := . }}{{ if not (in $keys $key) }}{{ $keys = $keys | append $key }}{{ end }}{{ end }}
+    {{ range $key := $keys }}{{ if in (slice "static_load" "dynamic_load" "racking_load") $key }}{{ continue }}{{ end }}{{ with index $p.s $key }}<div class="tablerow"><dt>{{ i18n (printf "spec.label.%s" $key) | default (humanize $key) }}</dt><dd>{{ . }}</dd></div>{{ end }}{{ end }}
+    </dl></div>
+  {{ end }}
+  {{ with $draw }}<div class="drawing">
+    <div class="between"><h2>{{ i18n "spec.label.dimensions" }}</h2><a href="{{ partial "image-url.html" . }}" class="textlink" data-zoom>{{ $t.zoom }}</a></div>
+    <a href="{{ partial "image-url.html" . }}" data-zoom>{{ partial "responsive-image.html" (dict "src" . "alt" $.Title "sizes" "(max-width:767px) 90vw, 44vw") }}</a>
+  </div>{{ end }}
+  {{ with $intro }}<details class="spec-notes"><summary>{{ $t.support }}</summary>{{ $.RenderString (dict "display" "block") . }}</details>{{ end }}
+</section></div>
+{{ end }}
+{{ if $compare }}
+<section class="wrap related sizes compare33" id="comparison">
+  <div class="lead33"><h2>{{ $t.compare }}</h2>
+    {{ if and (gt (len $series) 1) (gt (len $same) 1) }}<div class="switch33"><button data-compare="series" aria-pressed="true">{{ $t.series }}</button><button data-compare="same" aria-pressed="false">{{ $t.same }}</button></div>{{ end }}
+    <a class="textlink" href="{{ "/products/pallets/" | relLangURL }}">{{ $t.pallets }}</a>
+  </div>
+  <div class="choices33">{{ range $i, $set := slice $series $same }}{{ if gt (len $set) 1 }}
+    <div data-set="{{ if $i }}same{{ else }}series{{ end }}">
+      <p class="context33">{{ if $i }}{{ $p.size }} mm{{ else }}{{ if and (eq $.Language.Lang "en") $p.series }}{{ $p.series }}{{ else }}{{ $t.series }}{{ end }}{{ end }} · {{ len $set }}</p>
+      {{ partial "store/matrix.html" (dict "items" $set "current" $p.id "t" $t "images" $i) }}
+    </div>
+  {{ end }}{{ end }}</div>
+</section>
+{{ else }}
+<nav class="wrap collection-links"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.LinkTitle }}</a><a href="{{ "/products/" | relLangURL }}">{{ i18n "view_all_products" }}</a></nav>
+{{ end }}
+<dialog id="viewer" class="large" aria-label="{{ i18n "product_gallery" }}"><button class="close" data-close aria-label="{{ $t.close }}">×</button><div class="zoom"><div class="lightTitle">{{ .Title }}</div><div class="canvas"><button data-scale aria-label="{{ $t.zoom }}"><img alt="{{ .Title }}"></button></div><div class="lightTools"><button data-prev>‹ {{ i18n "pagination_previous" }}</button><button data-scale>{{ $t.zoom }}</button><button data-next>{{ i18n "pagination_next" }} ›</button></div></div></dialog>
 {{ end }}

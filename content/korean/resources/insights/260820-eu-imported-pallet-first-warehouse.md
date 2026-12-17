@@ -4,7 +4,7 @@ description: "별도 수입, 최초의 창고, 상향 분산, 재사용 시스�
 layout: "resources/"
 cover_image: "images/resources/260820-eu-imported-pallet-first-warehouse.webp"
 cover_alt: "유럽의 유통 창고에 도착하는 브랜드 팔레트 상품"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["EU PPWR", "수입된 깔판 짐", "reusable 수송 포장", "첫 번째 EU 창고"]
 reading: "9 분"
 file_size: ""

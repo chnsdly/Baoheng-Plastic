@@ -4,7 +4,7 @@ description: "손상된 플라스틱 깔판을 고립시키기 위하여 실제�
 layout: "resources/"
 cover_image: "images/resources/2614-plastic-pallet-inspection-retirement-criteria.webp"
 cover_alt: "더 사용하기 전에 플라스틱 깔판을 검열하는 창고 노동자"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 검사", "손상된 깔판 quarantine", "깔판 보충", "창고 안전"]
 reading: "7분"
 file_size: ""

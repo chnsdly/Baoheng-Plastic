@@ -4,7 +4,7 @@ description: "플라스틱 깔판이 알레르기성 경로를 비 알레르기�
 layout: "resources/"
 cover_image: "images/resources/260719-plastic-pallet-allergen-zone-release-checks.webp"
 cover_alt: "통제되는 음식 창고 지역 방출을 위해 준비된 파란 플라스틱 깔판"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 음식 창고", "allergen 통제", "깔판 방출 체크", "창고 QA"]
 reading: "6분"
 file_size: ""

@@ -4,7 +4,7 @@ description: "보호된 품목, 안 포장, 짐 운반대 역할 및 정전기 �
 layout: "resources/"
 cover_image: "images/resources/2626-anti-static-plastic-pallet-selection-guide.webp"
 cover_alt: "표면 저항 미터를 가진 정전기 방지 플라스틱 깔판을 검사하는 창고 통신수"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["정전기 방지 플라스틱 깔판", "ESD 깔판 상자", "ESD 토트", "static dissipative 짐 운반대"]
 reading: "8분"
 file_size: ""

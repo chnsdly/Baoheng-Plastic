@@ -20,16 +20,16 @@ pallet_category:
   - "접이식 팔레트 박스"
 showcase_gallery:
   - image: "/images/products/fold/vsdd81a-showcase.jpg"
-    alt: "1210-BF-FPBVSDD76A 쇼케이스 1"
+    alt: "1210-BF-FPBVSDD81A 쇼케이스 1"
   - image: "/images/products/fold/showcase-1.jpg"
-    alt: "1210-BF-FPBVSDD76A 전시용 2"
+    alt: "1210-BF-FPBVSDD81A 전시용 2"
   - image: "/images/products/fold/showcase-2.jpg"
-    alt: "1210-BF-FPBVSDD76A 전시용 3"
+    alt: "1210-BF-FPBVSDD81A 전시용 3"
   - image: "/images/products/fold/showcase-3.jpg"
-    alt: "1210-BF-FPBVSDD76A 전시용 3"
+    alt: "1210-BF-FPBVSDD81A 전시용 3"
 
 specs:
-  dimensions: "1200 x 1000 x 760 mm"
+  dimensions: "1200 × 1000 × 810 mm"
   static_load: "4 t"
   dynamic_load: "1 t"
   racking_load: "0.7 t"
@@ -51,11 +51,11 @@ contact_cta_label: "견적 요청"
 contact_cta_link: "/contact"
 industry_gallery:
   - image: "/images/products/fold/industry-1.jpg"
-    alt: "1210-BF-FPBVSDD76A 산업용 1"
+    alt: "1210-BF-FPBVSDD81A 산업용 1"
   - image: "/images/products/fold/industry-2.jpg"
-    alt: "1210-BF-FPBVSDD76A 산업용 2"
+    alt: "1210-BF-FPBVSDD81A 산업용 2"
   - image: "/images/products/fold/industry-3.jpg"
-    alt: "1210-BF-FPBVSDD76A 산업용 1"
+    alt: "1210-BF-FPBVSDD81A 산업용 1"
 form_title: "적재 요구 사항에 대해 알려주세요"
 ---
 

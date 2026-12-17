@@ -1,4 +1,6 @@
 {{/* layouts/partials/lead-form.html */}}
+{{ if not .modal }}{{ .page.Store.Set "inlineLead" true }}{{ end }}
+{{ $t := index site.Data.storefront .page.Language.Lang }}
 {{ $type := .type }}
 {{ $slug := .slug }}
 {{ $page := .page }}
@@ -8,7 +10,8 @@
 {{ $product := .product | default "" }}
 {{ $messagePlaceholder := .message_placeholder }}
 
-<form action="/api/lead" method="POST" class="lead-form"
+{{ if not hugo.IsProduction }}<div class="notice">{{ $t.preview }}</div>{{ end }}
+<form data-complete="{{ $t.done }}" data-length="{{ $t.length }}" data-quote-label="{{ i18n "request_quote" }}" data-help-label="{{ $t.help }}" data-load="{{ $t.requirements }}" data-message="{{ $t.order }}" data-order-hint="{{ $t.orderHint }}" data-help-hint="{{ $t.helpHint }}" action="/api/lead" method="POST" class="lead-form"
   data-submitting-label="{{ i18n "contact_form_submitting" }}"
   data-error-bot="{{ i18n "contact_form_error_bot" }}"
   data-error-server="{{ i18n "contact_form_error_server" }}"
@@ -33,25 +36,36 @@
 
   <div style="display:none;"><input name="website" autocomplete="off"></div>
 
-  <label>{{ i18n "contact_form_name_required" }}<input name="name" required autocomplete="name"></label>
-  <label>{{ i18n "contact_form_email_required" }}<input name="email" type="email" required autocomplete="email"></label>
-  <label>{{ i18n "company" }}<input name="company" autocomplete="organization"></label>
-  <label>{{ i18n "country_required" }}<input name="country" required autocomplete="country-name"></label>
-  <label>{{ i18n "contact_form_phone_required" }}<input name="phone" type="tel" required autocomplete="tel"></label>
-  <label class="lead-form__message">{{ i18n "contact_form_message" }}<textarea name="message" rows="4"{{ with $messagePlaceholder }} placeholder="{{ . }}"{{ end }}></textarea></label>
-
+  {{ if ne $type "download" }}
+  <label class="lead-form__request"><span data-topic>{{ if eq $intent "selection-support" }}{{ $t.requirements }}{{ else }}{{ $t.order }}{{ end }}</span>
+    <textarea name="message" rows="2" maxlength="4500" placeholder="{{ if eq $intent "selection-support" }}{{ $t.helpHint }}{{ else }}{{ $messagePlaceholder | default $t.orderHint }}{{ end }}"></textarea>
+  </label>
+  <label class="lead-form__quantity">{{ $t.qty }}<input name="qty" maxlength="80" placeholder="{{ $t.optional }}"></label>
+  {{ end }}
+  <label>{{ i18n "contact_form_name_required" }}<input name="name" maxlength="200" required autocomplete="name"></label>
+  <label>{{ i18n "country_required" }}<input name="country" maxlength="120" required autocomplete="country-name"></label>
+  <label>{{ i18n "contact_form_email_required" }}<input name="email" maxlength="320" type="email" required autocomplete="email"></label>
+  <label>{{ i18n "contact_form_phone_required" }}<input name="phone" maxlength="100" type="tel" required autocomplete="tel"></label>
+  <details class="lead-extra">
+    <summary>{{ if ne $type "download" }}{{ $t.application }} · {{ end }}{{ i18n "company" }} <span>({{ $t.optional }})</span></summary>
+    <div>
+      {{ if ne $type "download" }}<label>{{ $t.application }}<input name="application" maxlength="240"></label>{{ end }}
+      <label>{{ i18n "company" }}<input name="company" maxlength="250" autocomplete="organization"></label>
+    </div>
+  </details>
+  {{ if eq $type "download" }}<label class="lead-form__message">{{ i18n "contact_form_message" }}<textarea name="message" maxlength="5000" rows="3"></textarea></label>{{ end }}
   <p class="lead-form__privacy">
     {{ i18n "contact_form_privacy_notice" }}
     <a href="{{ "/privacy-policy/" | relLangURL }}">{{ i18n "privacy_policy" }}</a>{{ if eq $page.Language.Lang "zh" }}。{{ else }}.{{ end }}
   </p>
 
   <!-- Turnstile -->
-  <div class="cf-turnstile" data-sitekey="{{ $sitekey }}"></div>
+  {{ if hugo.IsProduction }}<div class="cf-turnstile" data-size="flexible" data-sitekey="{{ $sitekey }}"></div>{{ end }}
   <p class="lead-form__status" role="alert" aria-live="assertive" tabindex="-1" hidden></p>
   <button type="submit">{{ i18n "submit_inquiry" }}</button>
 </form>
 
-<script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+{{ if and hugo.IsProduction (not .modal) }}<script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>{{ end }}
 <script>
   (function(){
     const p = new URLSearchParams(location.search);
@@ -101,6 +115,14 @@
 
     document.querySelectorAll("form.lead-form").forEach((form) => {
       form.addEventListener("submit", async (event) => {
+        if (document.body.hasAttribute("data-preview")) {
+          event.preventDefault();
+          const status = form.querySelector("[role=alert]");
+          status.hidden = false;
+          status.textContent = form.dataset.complete;
+          status.focus();
+          return;
+        }
         rememberPendingSubmission(form);
         if (typeof window.fetch !== "function" || typeof window.FormData !== "function") return;
 
@@ -129,7 +151,7 @@
           }
 
           failed = true;
-          status.textContent = response.status === 400 ? form.dataset.errorBot : form.dataset.errorServer;
+          status.textContent = response.status === 422 ? form.dataset.length : response.status === 400 ? form.dataset.errorBot : form.dataset.errorServer;
         } catch (_) {
           failed = true;
           status.textContent = form.dataset.errorNetwork;

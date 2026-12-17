@@ -4,7 +4,7 @@ description: "플라스틱 깔판의 앞에 문서화한 QA 방출 체크를 이
 layout: "resources/"
 cover_image: "images/resources/260722-plastic-pallet-gmp-release-records.webp"
 cover_alt: "깨끗한 파란색 플라스틱 팔레트는 제어 된 창고의 방출 검사를 위해 분리"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+categories: "articles"
 tags: ["플라스틱 깔판 GMP", "약제 창고 깔판", "깔판 방출 기록", "품질 관리"]
 reading: "8분"
 file_size: ""

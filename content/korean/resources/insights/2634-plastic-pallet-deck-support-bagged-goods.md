@@ -4,7 +4,7 @@ description: "플라스틱 팔레트에 밀가루, 수지, 비료, 화학, 피�
 layout: "resources/"
 cover_image: "images/resources/2634-plastic-pallet-deck-support-bagged-goods.webp"
 cover_alt: "창고에 있는 파란 플라스틱 깔판에 겹쳐 쌓이는 백색 bagged 상품, 첫번째 층의 밑에 갑판 지원을 보여주는"
-categories: ".. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ." # articles | downloads | news | faq
+categories: "articles" # articles | downloads | news | faq
 tags: ["플라스틱 깔판 갑판 지원", "블리치 상품 깔판", "열린 갑판 플라스틱 깔판", "깔판 짐 안정성"]
 reading: "8분"
 file_size: ""

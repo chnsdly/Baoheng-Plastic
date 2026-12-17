@@ -1,11 +1,87 @@
 {{ define "main" }}
-
-{{ partial "home/hero.html" . }}
-{{ partial "home/usps.html" . }}
-{{ partial "home/featured.html" . }}
-{{ partial "home/industries.html" . }}
-{{ partial "home/factory.html" . }}
-{{ partial "home/clients.html" . }}
-{{ partial "home/cta.html" . }}
-
+{{ $t := index site.Data.storefront .Language.Lang }}
+{{ $groups := partial "store/groups.html" . }}
+{{ $pallets := "/products/pallets/" | relLangURL }}
+{{ $guides := site.GetPage "/resources/buying-guides" }}
+<section class="hero dark" id="campaign">
+  {{ $hall := partial "store/art.html" "warehouse-light" }}
+  {{ $stack := resources.Get "images/products/pallet/3-runner/showcase-2.webp" }}
+  {{ range slice "second" "first" }}
+    <div class="photo {{ . }}" style="background-image:url({{ $hall }})" aria-hidden="true">
+      <span class="warehouse-stack"><img src="{{ $stack.RelPermalink }}" width="{{ $stack.Width }}" height="{{ $stack.Height }}" alt="" fetchpriority="high"></span>
+    </div>
+  {{ end }}
+  <div class="wrap">
+    <div class="herocopy">
+      <div class="kicker">{{ $t.since }}</div>
+      <h1>{{ $t.heroone }}<br><span>{{ if in (slice "en" "zh" "ko") .Language.Lang }}<i>&amp;</i> {{ end }}{{ $t.herotwo }}</span></h1>
+      <p>{{ $t.origin }}<br>{{ $t.markets }}</p>
+      <div class="actions"><a class="btn white" href="#range">{{ $t.explore }}</a><a class="textlink" href="{{ "/selection-support/" | relLangURL }}">{{ $t.help }}</a></div>
+    </div>
+    <div class="herofoot">
+      <div role="group" class="chapters" aria-label="{{ i18n "product_gallery" }}"><button data-scene="0" aria-pressed="true">01 <small>{{ $t.warehouse }}</small></button><span></span><button data-scene="1" aria-pressed="false">02 <small>{{ $t.closeup }}</small></button></div>
+      <a class="modelnote" href="{{ $pallets }}">{{ partial "store/family-icon.html" 0 }}<span>{{ $t.pallets }}</span></a>
+    </div>
+  </div>
+</section>
+<section class="range32 wrap" id="range">
+  <div class="kicker">{{ $t.range }}</div>
+  <div class="family32">{{ range $i,$g := $groups }}
+    <a class="category{{ if not $i }} highlight{{ end }}" href="{{ printf "/products/%s/" (index $g 0) | relLangURL }}"><span class="counter32">0{{ add $i 1 }}</span><span class="fTitle">{{ index $g 1 }}</span>{{ partial "store/family-icon.html" $i }}</a>
+  {{ end }}</div>
+  <div class="recommend"><span>{{ $t.unsure }}</span><a class="textlink" href="{{ "/selection-support/" | relLangURL }}" data-help>{{ $t.ask }}</a></div>
+  <div class="picture32"><a class="product-art" href="{{ $pallets }}" aria-label="{{ $t.pallets }}">{{ range $i, $_ := $groups }}{{ partial "store/family-photo.html" (dict "index" $i "carousel" true) }}{{ end }}</a>
+    <div class="legend32"><span class="figure32">01 / 04</span><span class="caption32" aria-live="polite">{{ $t.pallets }}</span><div class="cycle">{{ range slice -1 1 }}<button data-step="{{ . }}" aria-label="{{ if lt . 0 }}{{ i18n "pagination_previous" }}{{ else }}{{ i18n "pagination_next" }}{{ end }}">{{ partial "store/icon.html" "next" }}</button>{{ end }}</div></div>
+  </div>
+</section>
+<section class="editor" id="industries"><div class="wrap">
+  <div class="kicker">{{ $t.uses }}</div><div class="between morehome35"><h2>{{ $t.inuse }}</h2><a class="textlink" href="{{ "/industries/" | relLangURL }}">{{ $t.alluses }}</a></div>
+  {{ $scenes := slice }}
+  {{ $compact := slice }}
+  {{ range slice "images/products/pallet/3-runner/industry-3.webp" "images/industry/food-1.jpg" "images/industry/high-1.jpg" "images/industry/cold-1.jpg" }}
+    {{ $scene := resources.Get . }}
+    {{ $compact = $compact | append (dict "url" ($scene.Resize "560x webp q85").RelPermalink "width" $scene.Width) }}
+    {{ if ne $scene.MediaType.SubType "webp" }}{{ $scene = $scene.Resize (printf "%dx webp q89" $scene.Width) }}{{ end }}
+    {{ $scenes = $scenes | append $scene.RelPermalink }}
+  {{ end }}
+  <div class="industry"><div class="scene"><img alt="" loading="lazy" decoding="async" src="{{ index $scenes 0 }}" srcset="{{ (index $compact 0).url }} 560w, {{ index $scenes 0 }} {{ (index $compact 0).width }}w" sizes="(max-width:767px) 100vw, 58vw" id="scenePhoto"></div>
+    <div class="usepanel">{{ range $i,$slug := slice "warehousing-logistics" "food-beverage" "warehousing-logistics" "cold-chain-frozen-food" }}
+      {{ with site.GetPage (printf "/industries/%s" $slug) }}
+      <div class="applicationRow"><button data-use="{{ index $scenes $i }}" data-small="{{ (index $compact $i).url }}" data-width="{{ (index $compact $i).width }}" aria-expanded="{{ if not $i }}true{{ else }}false{{ end }}">{{ if eq $i 2 }}{{ $t.automation }}{{ else }}{{ .LinkTitle }}{{ end }}<span></span></button>
+        <div {{ if $i }}hidden{{ end }}><p>{{ index $t (printf "u%d" $i) }}</p><a class="textlink" href="{{ .RelPermalink }}">{{ i18n "header_view_industry" }}</a></div>
+      </div>{{ end }}
+    {{ end }}</div>
+  </div>
+</div></section>
+{{ $models := slice "rackable-plastic-pallets/3-runner_1210" "nestable-plastic-pallets/nine-leg_1210" "stackable-plastic-pallets/double-faced_1210" }}
+<section class="chooserLab wrap">
+  <div class="kicker">{{ $t.selection }} &nbsp; / &nbsp; 1200 × 1000 mm</div>
+  <div class="between"><h2>{{ $t.three }}</h2><a href="{{ $pallets }}" class="textlink">{{ $t.pallets }}</a></div>
+  <div class="choices" role="group" aria-label="{{ $t.selection }}">{{ range $i,$key := slice $t.rack $t.return $t.stack }}<button data-design="{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ $key }}</button>{{ end }}</div>
+  {{ range $i,$slug := $models }}{{ with site.GetPage (printf "/products/pallets/%s" $slug) }}
+    {{ $kind := index (slice $t.runner $t.leg $t.double) $i }}
+    <div class="model" data-panel="{{ $i }}" {{ if $i }}hidden{{ end }}>
+      <div class="modelcopy"><h3>{{ $kind }}</h3><p>{{ .Description }}</p><dl>
+        <div><dt>{{ $t.base }}</dt><dd>{{ $kind }}</dd></div><div>{{ if eq $i 0 }}<dt>{{ i18n "spec.label.racking_load" }}</dt><dd>{{ .Params.specs.racking_load }}</dd>{{ else }}<dt>{{ i18n "spec.label.dynamic_load" }}</dt><dd>{{ .Params.specs.dynamic_load }}</dd>{{ end }}</div><div><dt>{{ $t.height }}</dt><dd>{{ index (findRE "[0-9]+" .Params.specs.dimensions) 2 }} mm</dd></div>
+      </dl><a class="textlink" href="{{ .RelPermalink }}">{{ $t.see }}</a></div>
+      <a class="object" href="{{ .RelPermalink }}">{{ partial "responsive-image.html" (dict "src" .Params.featured_image "alt" .Title "sizes" "(max-width:767px) 92vw, 48vw") }}</a>
+    </div>
+  {{ end }}{{ end }}
+</section>
+<section class="plant32" id="manufacturing">
+  <div class="factoryphoto"><img loading="lazy" src="{{ partial "store/art.html" "plant" }}" alt="{{ $t.factory }}"><div class="credit32">Linyi &nbsp; / &nbsp; Shandong, China</div></div>
+  <div class="plantbody"><div class="kicker">{{ $t.factory }}</div><h2>{{ $t.inside }}</h2>
+    <div class="facts32"><strong>20,000 <i>m²</i></strong><span>{{ $t.area }}</span></div>
+    <div class="process32"><div class="steps32" role="group" aria-label="{{ $t.factory }}">{{ range $i,$name := slice $t.molding $t.checks $t.dispatch }}
+      <button data-plant="{{ (resources.Get (index (slice "images/brand/plant.webp" "images/brand/resin.webp" "images/products/fold/industry-3.webp") $i)).RelPermalink }}" data-copy="{{ index $t (printf "p%d" $i) }}" aria-pressed="{{ if not $i }}true{{ else }}false{{ end }}">{{ $name }}</button>
+    {{ end }}</div><p aria-live="polite" class="plantcopy">{{ $t.p0 }}</p></div>
+    <a class="textlink" href="{{ "/manufacturing/" | relLangURL }}">{{ $t.factory }}</a>
+  </div>
+</section>
+{{ with $guides }}
+<section class="reading wrap"><div class="between"><h2>{{ $t.guides }}</h2><a href="{{ .RelPermalink }}" class="textlink">{{ $t.allguides }}</a></div>
+  <div class="reads">{{ range $i,$page := first 3 .RegularPagesRecursive.ByDate.Reverse }}
+    <a class="read{{ if in (default "" .Params.cover_image) "products/" }} product-cover{{ end }}" href="{{ .RelPermalink }}">{{ if .Params.cover_image }}{{ partial "responsive-image.html" (dict "src" .Params.cover_image "alt" "" "sizes" (cond (eq $i 0) "(max-width:767px) 92vw, 44vw" "(max-width:767px) 33vw, 16vw") "widths" (slice 320 640 960)) }}{{ else }}<img loading="lazy" alt="" src="{{ index $scenes $i }}">{{ end }}<div><div class="tag">{{ .Date.Format "2006-01-02" }}</div><h3>{{ .LinkTitle }}</h3></div></a>
+  {{ end }}</div>
+</section>{{ end }}
 {{ end }}

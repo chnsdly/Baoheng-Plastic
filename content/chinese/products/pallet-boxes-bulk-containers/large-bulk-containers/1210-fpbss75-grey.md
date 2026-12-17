@@ -18,7 +18,7 @@ product_kind: "model"
 pallet_category:
   - "Rigid Bulk Containers"
 specs:
-  dimensions: "1200 x 1000 x 760 毫米"
+  dimensions: "1200 × 1000 × 750 毫米"
   static_load: "4 吨"
   dynamic_load: "1 吨"
   racking_load: "0.7 吨"
