@@ -157,8 +157,6 @@ html:not(:lang(en)) .loads dt:after{content:none}
 #inquiry .notice{margin-bottom:12px;color:#67696b;font-size:12px}
 body form.lead-form{gap:15px 20px}
 body form.lead-form .lead-form__request,body form.lead-form .lead-form__quantity,.lead-extra{grid-column:1/-1}
-body form.lead-form .lead-form__quantity{display:flex;align-items:baseline;gap:18px}
-body form.lead-form .lead-form__quantity input[name=qty]{width:auto;flex:1;padding:5px 2px;min-height:34px}
 body form.lead-form textarea{min-height:68px}
 body form.lead-form :is(input,textarea):focus-visible{box-shadow:0 1px var(--r);outline:none}
 .lead-extra{border-block:1px solid var(--rule);font:400 14px/1.4 Arial,sans-serif}
