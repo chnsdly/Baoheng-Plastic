@@ -132,7 +132,7 @@
 {{- end -}}
 
 {{- if .IsHome }}
-<link rel="preload" as="image" href="{{ partial "store/art.html" "warehouse-light" }}" fetchpriority="high">
+<link rel="preload" as="image" href="{{ partial "store/art.html" "product-collection" }}" fetchpriority="high">
 {{- end }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}"{{ if and hugo.IsProduction $style.Data.Integrity }} integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous"{{ end }}>
 

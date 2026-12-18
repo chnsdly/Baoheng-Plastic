@@ -4,13 +4,9 @@
 {{ $pallets := "/products/pallets/" | relLangURL }}
 {{ $guides := site.GetPage "/resources/buying-guides" }}
 <section class="hero dark" id="campaign">
-  {{ $hall := partial "store/art.html" "warehouse-light" }}
-  {{ $stack := resources.Get "images/products/pallet/3-runner/showcase-2.webp" }}
-  {{ range slice "second" "first" }}
-    <div class="photo {{ . }}" style="background-image:url({{ $hall }})" aria-hidden="true">
-      <span class="warehouse-stack"><img src="{{ $stack.RelPermalink }}" width="{{ $stack.Width }}" height="{{ $stack.Height }}" alt="" fetchpriority="high"></span>
-    </div>
-  {{ end }}
+  <div class="photo campaign-view" aria-hidden="true">
+    <div class="campaign-image" style="background-image:url({{ partial "store/art.html" "product-collection" }})"></div>
+  </div>
   <div class="wrap">
     <div class="herocopy">
       <div class="kicker">{{ $t.since }}</div>
@@ -20,7 +16,7 @@
     </div>
     <div class="herofoot">
       <div role="group" class="chapters" aria-label="{{ i18n "product_gallery" }}"><button data-scene="0" aria-pressed="true">01 <small>{{ $t.warehouse }}</small></button><span></span><button data-scene="1" aria-pressed="false">02 <small>{{ $t.closeup }}</small></button></div>
-      <a class="modelnote" href="{{ $pallets }}">{{ partial "store/family-icon.html" 0 }}<span>{{ $t.pallets }}</span></a>
+      <a class="modelnote full-range" href="{{ "/products/" | relLangURL }}"><span>{{ $t.range }}</span>{{ partial "store/icon.html" "right" }}</a>
     </div>
   </div>
 </section>

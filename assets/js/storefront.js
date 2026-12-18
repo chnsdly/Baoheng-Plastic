@@ -73,7 +73,7 @@
   });
   clicks("[data-scene]", b => {
     mark("[data-scene]", b);
-    one(".hero").classList.toggle("closer", b.dataset.scene === "1");
+    b.closest("#campaign").classList.toggle("zoomed", b.dataset.scene === "1");
   });
   const categories = all(".family32 .category");
   let family = 0;
