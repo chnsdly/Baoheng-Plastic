@@ -24,6 +24,7 @@
   <input type="hidden" name="intent" value="{{ $intent }}">
   <input type="hidden" name="industry" value="{{ $industry }}">
   <input type="hidden" name="product" value="{{ $product }}">
+  <input type="hidden" name="product_ref" value="">
   <input type="hidden" name="language" value="{{ $page.Language.Lang }}">
   <input type="hidden" name="referrer_url">
   <input type="hidden" name="landing_page_url">
@@ -69,7 +70,7 @@
 <script>
   (function(){
     const p = new URLSearchParams(location.search);
-    const directKeys = ["intent","industry","product","content_asset","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
+    const directKeys = ["intent","industry","product","product_ref","content_asset","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
     const attributionKeys = ["language","referrer_url","landing_page_url","content_asset","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
     let attribution = window.baohengLeadAttribution || {};
     const allowStorage = navigator.doNotTrack !== "1" && window.globalPrivacyControl !== true;

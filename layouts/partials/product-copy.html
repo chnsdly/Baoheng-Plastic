@@ -4,8 +4,10 @@
 {{- $langData := index $data $lang | default (index $data "en") | default dict -}}
 {{- $seriesData := index $langData "series" | default dict -}}
 {{- $familyData := index $langData "families" | default dict -}}
-{{- $series := $page.Params.product_series | default "" -}}
-{{- $family := $page.Params.product_family | default $page.Params.product_type | default "" -}}
+{{- $ref := $page -}}
+{{- range .AllTranslations }}{{ if eq .Language.Lang "en" }}{{ $ref = . }}{{ end }}{{ end -}}
+{{- $series := $ref.Params.product_series | default "" -}}
+{{- $family := $ref.Params.product_family | default $ref.Params.product_type | default "" -}}
 {{- $guide := index $seriesData $series -}}
 {{- if not $guide -}}
   {{- $guide = index $familyData $family -}}
@@ -19,7 +21,7 @@
     {{- end -}}
   {{- end -}}
 
-  {{- $specs := $page.Params.specs | default dict -}}
+  {{- $specs := $ref.Params.specs | default dict -}}
   {{- $staticLoad := index $specs "static_load" -}}
   {{- $dynamicLoad := index $specs "dynamic_load" -}}
   {{- $rackingLoad := index $specs "racking_load" -}}

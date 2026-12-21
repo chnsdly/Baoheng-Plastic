@@ -1,22 +1,27 @@
-{{- /* Only matching keys come from the English reference. Product text and ratings remain local. */ -}}
+{{- /* One reference for identifiers, ratings and imagery. Localize only display text. */ -}}
+{{- $c := index site.Data.catalog .Language.Lang -}}
 {{- $t := index site.Data.storefront .Language.Lang -}}
 {{- $ref := . -}}
 {{- range .AllTranslations }}{{ if eq .Language.Lang "en" }}{{ $ref = . }}{{ end }}{{ end -}}
 {{- $id := replace .File.ContentBaseName " " "-" -}}
 {{- $type := index (split $id "_") 0 -}}
 {{- $tags := $ref.Params.product_filters | default slice -}}
-{{- $s := .Params.specs | default dict -}}
 {{- $raw := $ref.Params.specs | default dict -}}
+{{- $s := $raw -}}
+{{- with $raw.dimensions }}{{ $s = merge $s (dict "dimensions" (replace . " x " " × ")) }}{{ end -}}
+{{- with $raw.material }}{{ $s = merge $s (dict "material" (replace . "/" " / ")) }}{{ end -}}
+{{- if eq $raw.steel_pipes "Supported" }}{{ $s = merge $s (dict "steel_pipes" $c.supported) }}{{ end -}}
 {{- if not $s.dimensions -}}
   {{- with index site.Data.model_sizes $id }}{{ $s = merge $s (dict "dimensions" .) }}{{ end -}}
 {{- end -}}
-{{- $cover := .Params.featured_image -}}
+{{- $cover := $ref.Params.featured_image -}}
 {{- $parts := findRE "[0-9]+" (default "" $s.dimensions) -}}
 {{- $size := "" -}}{{- $height := "" -}}
 {{- if ge (len $parts) 2 }}{{ $size = delimit (first 2 $parts) " × " }}{{ end -}}
 {{- if ge (len $parts) 3 }}{{ $height = printf "%s mm" (index $parts 2) }}{{ end -}}
 {{- $base := index (dict "3-runner" "runner" "nine-leg" "leg" "double-faced" "double" "perimeter-base" "perimeter") $type | default "" -}}
-{{- $name := .Title -}}{{- $label := .Parent.LinkTitle -}}
+{{- $name := .Title -}}{{- $label := "" -}}{{- $code := "" -}}
+{{- $features := slice -}}
 {{- $handling := slice -}}
 {{- if in $tags "Nestable" }}{{ $handling = $handling | append "nest" }}{{ end -}}
 {{- if in $tags "Stackable" }}{{ $handling = $handling | append "stackable" }}{{ end -}}
@@ -24,19 +29,42 @@
 {{- $method := "" -}}{{- $deck := "" -}}
 {{- if eq $raw.process "Blow molding" }}{{ $method = "blow" }}{{ else if eq $raw.process "Injection molding" }}{{ $method = "injection" }}{{ end -}}
 {{- if or $base (in $tags "Open Deck") }}{{ $deck = "open" }}{{ else if in $tags "Hygienic" }}{{ $deck = "smooth" }}{{ end -}}
+{{- if $method }}{{ $s = merge $s (dict "process" (index $t $method)) }}{{ end -}}
 {{- if $base -}}
-  {{- $name = printf "%s · %s" (index (split $id "_") 1) (index $t $base) -}}
-  {{- $label = printf "%s · %s" $t.open (cond (eq $base "runner") $t.rack (cond (eq $base "leg") $t.nest $t.stackable)) -}}
-{{- else if eq $type "blow-molding" }}{{ $label = printf "%s · %s" $t.blow $t.nest }}
-{{- else if eq $type "food" }}{{ $label = printf "%s · %s" $t.surfaceName $t.food }}{{ if eq .Language.Lang "en" }}{{ $name = printf "1210 · %s" (index (split .Title " ") 0) }}{{ end }}
-{{- else if eq $type "print" }}{{ $label = $t.print }}{{ $name = index (split $id "_") 1 }}
-{{- else if eq $type "spill" }}{{ $label = $t.spill }}{{ $name = printf "%s · %s" (index (findRE "[0-9]+" $id) 0) $height }}
+  {{- $name = printf "%s %s" (index (split $id "_") 1) (index $c $type) -}}
+  {{- $label = cond (eq $base "runner") $t.rack (cond (eq $base "leg") $t.nest $t.stackable) -}}
+{{- else if eq $type "blow-molding" -}}
+  {{- $name = printf "%s %s" (index (split $id "_") 1) (index $c $type) -}}
+  {{- $code = $ref.Title -}}{{- $base = "leg" -}}
+{{- else if eq $type "food" -}}
+  {{- $name = printf "%s %s · %s" (index (split $id "_") 2) $c.food (index $c (index (split $id "_") 1)) -}}
+  {{- $label = $t.food -}}
+{{- else if eq $type "print" -}}
+  {{- $name = printf "%s %s" (index (split $id "_") 1) $c.print -}}
+{{- else if eq $type "spill" -}}
+  {{- $name = printf "%s %s · %s" (index (findRE "[0-9]+" $id) 0) $c.spill $height -}}
+{{- else if or (in $tags "Pallet Base") (strings.HasPrefix $id "fpb") -}}
+  {{- if in $tags "Solid Wall" }}{{ $features = $features | append $t.solidWall }}{{ end -}}
+  {{- if in $tags "Ventilated Wall" }}{{ $features = $features | append $t.ventWall }}{{ end -}}
+  {{- if in $tags "Drop Door" }}{{ $features = $features | append $c.door }}{{ end -}}
+  {{- if in $tags "Foldable" -}}
+    {{- $name = $c.folding -}}{{- $code = $ref.Title -}}
+  {{- else -}}
+    {{- $name = $c.rigid -}}{{- $code = delimit (first 2 (split $ref.Title " ")) " " -}}
+    {{- $features = $features | append (index $c (index (split $id "-") 2)) -}}
+  {{- end -}}
+  {{- with $features }}{{ $name = printf "%s · %s" $name (delimit . " · ") }}{{ end -}}
+{{- else if strings.HasSuffix $id "l-waste" -}}
+  {{- $litres := index (findRE "^[0-9]+" $id) 0 -}}
+  {{- $name = printf "%s L %s" $litres (cond (in (slice "660" "1100") $litres) $c.four (cond (in (slice "100" "120" "240") $litres) $c.two $c.bin)) -}}
+{{- else -}}
+  {{- with index $c $id }}{{ $name = . }}{{ end -}}
 {{- end -}}
-{{- if strings.HasPrefix $id "1210-fpbss" }}{{ $label = $t.solidWall }}{{ end -}}
-{{- if strings.HasPrefix $id "1210-fpbvs" }}{{ $label = $t.ventWall }}{{ end -}}
+{{- $title := $name -}}
+{{- if $code }}{{ $title = printf "%s · %s" $name $code }}{{ end -}}
 {{- $uses := slice -}}
 {{- range $key,$tag := dict "food" "Food Grade" "pharma" "Pharmaceutical" "spill" "Spill Control" "print" "Printing & Packaging" "egg" "Egg Handling" "export" "Export Pallets" -}}
   {{- if in $tags $tag }}{{ $uses = $uses | append $key }}{{ end -}}
 {{- end -}}
 {{- $kind := $ref.Params.product_kind | default "model" -}}
-{{- return (dict "page" . "id" $id "cover" $cover "type" $type "kind" $kind "name" $name "label" $label "s" $s "raw" $raw "size" $size "height" $height "base" $base "handling" $handling "uses" $uses "method" $method "deck" $deck "series" $ref.Params.product_series "models" ($ref.Params.product_showcase.items | default slice)) -}}
+{{- return (dict "page" . "title" $title "code" $code "photos" $ref.Params.showcase_gallery "id" $id "cover" $cover "type" $type "kind" $kind "name" $name "label" $label "s" $s "raw" $raw "size" $size "height" $height "base" $base "handling" $handling "uses" $uses "method" $method "deck" $deck "series" $ref.Params.product_series "models" ($ref.Params.product_showcase.items | default slice)) -}}

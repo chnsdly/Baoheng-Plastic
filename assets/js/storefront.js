@@ -144,6 +144,18 @@
     const choices = options.length ? options : photos;
     const viewer = one("#viewer");
     const original = detail.dataset.product;
+    const caption = one(".series-caption", detail);
+    function setReference(code, dimensions) {
+      const ref = [detail.dataset.model, code, dimensions].filter(Boolean).join(" | ");
+      detail.dataset.reference = ref;
+      all("[data-help], [data-quote]").forEach(link => {
+        const url = new URL(link.href);
+        url.searchParams.set("product", product);
+        url.searchParams.set("product_ref", ref);
+        link.href = url;
+      });
+    }
+    if (!options.length) setReference(detail.dataset.code, detail.dataset.dims);
     let index = 0;
     function choose(el) {
       index = choices.indexOf(el);
@@ -160,15 +172,15 @@
         one(".dims35").textContent = el.dataset.size;
         mark("[data-option]", el, "aria-current");
         mark("[data-pick]", all("[data-pick]").find(b => b.dataset.pick === model));
-        all("[data-help], [data-quote]").forEach(link => {
-          const url = new URL(link.href);
-          url.searchParams.set("product", product);
-          link.href = url;
-        });
+        setReference(model, el.dataset.size);
         if (index || initial.has("model") || new URL(location.href).searchParams.has("model")) save({model});
         syncLanguages({model});
       } else {
         mark("[data-pic]", el, "aria-current");
+        if (caption) {
+          caption.hidden = !el.dataset.shared;
+          caption.textContent = el.dataset.shared || "";
+        }
         one(".photono33").textContent = (index + 1) + " / " + photos.length;
       }
     }
@@ -180,6 +192,7 @@
     });
     const canvas = one(".canvas", viewer);
     function show(src, label = product) {
+      if (!options.length && choices[index]?.dataset.shared) label += " · " + choices[index].dataset.shared;
       one("button", canvas).classList.remove("zoomed");
       one("img", canvas).src = src;
       one("img", canvas).alt = label;
@@ -254,7 +267,10 @@
       selectDraft(JSON.stringify([product, help]));
       fields.form_type.value = help ? "selection-support" : type;
       fields.intent.value = help ? "selection-support" : intent;
-      if (product) fields.product.value = product;
+      if (product) {
+        fields.product.value = product;
+        fields.product_ref.value = detail.dataset.reference || "";
+      }
       one("#lead-title").textContent = help ? form.dataset.helpLabel : form.dataset.quoteLabel;
       one("[data-topic]", form).textContent = help ? form.dataset.load : form.dataset.message;
       fields.message.placeholder = help ? form.dataset.helpHint : form.dataset.orderHint;
@@ -280,7 +296,7 @@
 
   // Match explicit dimensions in order. Free text can also include material or model names.
   function searchTerm(query) {
-    const normalize = text => text.toLowerCase()
+    const normalize = text => text.toLowerCase().replace(/(\d)\s*l\b/g,"$1 l")
       .replace(/\bthree(?=[ -]runners?\b)/g,"3").replace(/\bnine(?=[ -]legs?\b)/g,"9").replace(/[\u2010-\u2015_\-\/]/g," ")
       .replace(/\b(runner|leg|pallet|drum)s\b/g,"$1").replace(/(\d)(runner|leg)\b/g,"$1 $2")
       .trim().replace(/\s+/g," ");
@@ -291,12 +307,44 @@
         shapes.push([l,w,h].filter(Boolean).map(Number));
         return " ";
       });
-    const tokens = normalize(words).split(" ").filter(Boolean);
+    const tokens = normalize(words.replace(/(\d)(?=[\u3400-\u9fff])|([\u3400-\u9fff])(?=\d)/g,"$1$2 ")).split(" ").filter(Boolean);
     return item => {
       const actual = (item.dims.match(/\d+/g) || []).map(Number);
       const text = normalize(item.query + " " + item.name);
       return shapes.every(shape => shape.every((v,i) => actual[i] === v)) && tokens.every(k => text.includes(k));
     };
+  }
+
+  if (one("#model-list")) {
+    const table = one("#model-list"), cards = one("#cards"), toggle = one("[data-display]");
+    const q = one("[name=catalogQuery]"), rows = all("[data-family]", table);
+    q.value = initial.get("q") || "";
+    let compare = initial.get("view") === "table";
+    function refresh() {
+      const matches = searchTerm(q.value);
+      const found = new Map();
+      rows.forEach(row => {
+        row.hidden = !matches(row.dataset);
+        if (!row.hidden && !found.has(row.dataset.family)) found.set(row.dataset.family, one("a",row).href);
+      });
+      all(".tile", cards).forEach(card => {
+        if (!card.dataset.original) card.dataset.original = card.href;
+        card.hidden = !found.has(card.dataset.key);
+        card.href = (q.value.trim() && found.get(card.dataset.key)) || card.dataset.original;
+      });
+      one(".model-empty").hidden = !!found.size;
+      table.hidden = !compare || !found.size;
+      cards.hidden = compare || !found.size;
+      toggle.textContent = compare ? toggle.dataset.grid : toggle.dataset.table;
+      toggle.setAttribute("aria-pressed", String(compare));
+      const state = {view: compare ? "table" : "", q:q.value.trim()};
+      save(state);
+      syncLanguages(state);
+    }
+    q.addEventListener("input",refresh);
+    clicks("[data-reset-models]", () => { q.value = ""; refresh(); q.focus(); });
+    toggle.addEventListener("click", () => { compare = !compare; refresh(); });
+    refresh();
   }
 
   if (one("#filters")) {
@@ -325,15 +373,25 @@
     const loadPrompt = one("#load-choice");
     const loadFields = filters.filter(el => ["static","dynamic","racking"].includes(el.name));
     function render() {
-      const load = q.value.trim().match(/^(\d+(?:[.,]\d+)?)\s*(t|tons?|tonnes?|吨|т|kg|千克|кг)$/i);
-      loadPrompt.hidden = !load;
+      // A bare weight may match any rating. A named load must match that field.
+      const query = q.value.trim().toLowerCase();
+      const load = query.match(/(\d+(?:[.,]\d+)?)\s*(tonnes?|tons?|kg|千克|кг|吨|т|t)(?![a-zа-я\d])/i);
+      let rest = load ? query.replace(load[0], " ") : query;
+      const ratingWords = {
+        dynamic: /\bdynamic(?: load)?\b|动载(?:荷)?|dinámica|dynamique|динамическая|동하중/i,
+        static: /\bstatic(?: load)?\b|静载(?:荷)?|estática|statique|статическая|정하중/i,
+        racking: /\brack(?:ing)?(?: load)?\b|货架(?:载荷|载)?|estantería|sur rack|стеллажная|랙 하중/i
+      };
+      const requested = load && Object.keys(ratingWords).find(key => ratingWords[key].test(rest));
+      if (requested) rest = rest.replace(ratingWords[requested], " ").replace(/(?:carga|charge|нагрузка|[≥>=])/gi, " ");
+      loadPrompt.hidden = !load || !!requested;
       loadPrompt.replaceChildren();
       let minimum;
       if (load) {
         const value = Number(load[1].replace(",",".")) / (/^(kg|千克|кг)$/i.test(load[2]) ? 1000 : 1);
         minimum = value;
         loadPrompt.append(loadPrompt.dataset.label);
-        for (const field of loadFields) {
+        for (const field of requested ? [] : loadFields) {
           const button = document.createElement("button");
           const available = [...field.options].filter(o => parseFloat(o.value) >= value)
             .sort((a,b) => parseFloat(a.value) - parseFloat(b.value));
@@ -341,7 +399,7 @@
           button.disabled = !available.length;
           button.onclick = () => {
             field.value = available[0].value;
-            q.value = "";
+            q.value = rest.trim();
             update();
             q.focus({preventScroll:true});
           };
@@ -349,11 +407,11 @@
         }
       }
       const active = filters.filter(el => el.value);
-      const matches = searchTerm(load ? "" : q.value);
-      const metric = ["racking","static","dynamic"].find(name => active.some(el => el.name === name)) ||
+      const matches = searchTerm(rest);
+      const metric = requested || ["racking","static","dynamic"].find(name => active.some(el => el.name === name)) ||
         (active.some(el => el.name === "handling" && el.value === "rated") ? "racking" : "dynamic");
       const filtered = items.filter(el => matches(el.dataset) && active.every(field => passes(el.dataset,field)) &&
-        (!load || loadFields.some(field => parseFloat(el.dataset[field.name]) >= minimum)));
+        (!load || loadFields.some(field => (!requested || field.name === requested) && parseFloat(el.dataset[field.name]) >= minimum)));
       if (sort.value === "size") filtered.sort((a,b) => area(a)-area(b));
       if (sort.value === "name") filtered.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name,undefined,{numeric:true}));
       const limit = Number(per.value) || items.length || 1;
@@ -366,7 +424,9 @@
         el.hidden = false;
         const stat = one("[data-stat]", el);
         if (stat) {
-          const key = el.dataset[metric] ? metric : "dynamic";
+          const key = load && !requested && !(parseFloat(el.dataset[metric]) >= minimum)
+              ? loadFields.find(field => parseFloat(el.dataset[field.name]) >= minimum).name
+              : el.dataset[metric] ? metric : "dynamic";
           stat.textContent = stat.dataset[key];
           stat.classList.toggle("matched-load", key !== "dynamic");
         }

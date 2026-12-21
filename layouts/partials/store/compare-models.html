@@ -1,0 +1,33 @@
+{{ $t := .t }}
+<div class="model-tools enhanced" inert>
+  <label>{{ $t.search }}<input type="search" name="catalogQuery" placeholder="{{ $t.model }} / {{ i18n "spec.label.dimensions" }}"></label>
+  <button class="textlink" type="button" data-display aria-controls="model-list" aria-pressed="false" data-grid="{{ $t.grid }}" data-table="{{ $t.compare }}">{{ $t.compare }}</button>
+</div>
+<div id="model-list" hidden>
+  <table aria-label="{{ .title }}">
+    <thead><tr><th scope="col">{{ .title }}</th><th scope="col">{{ if eq .cat 3 }}L{{ else }}{{ $t.model }}{{ end }}</th><th scope="col">{{ i18n "spec.label.dimensions" }}</th></tr></thead>
+    <tbody>
+    {{ range .items }}
+      {{ $item := . }}
+      {{ $rows := .models | default (slice (dict "title" .code)) }}
+      {{ range $rows }}
+        {{ $size := $item.s.dimensions }}
+        {{ $href := $item.page.RelPermalink }}
+        {{ $code := .title }}
+        {{ if $item.models }}
+          {{ $size = index site.Data.model_sizes $code }}
+          {{ $href = printf "%s?model=%s" $href ($code | urlquery) }}
+        {{ else if eq $.cat 3 }}
+          {{ $code = printf "%s L" (index (findRE "^[0-9]+" $item.id) 0) }}
+        {{ end }}
+        <tr data-family="{{ $item.id }}" data-dims="{{ $size }}" data-name="{{ $item.name }}" data-query="{{ $code }} {{ $size }} {{ $item.s.material }}">
+          <th scope="row"><a href="{{ $href }}">{{ $item.name }}</a></th>
+          <td><a href="{{ $href }}" class="catalog-code">{{ $code }}</a></td>
+          <td>{{ $size | default $t.confirm }}</td>
+        </tr>
+      {{ end }}
+    {{ end }}
+    </tbody>
+  </table>
+</div>
+<p class="model-empty" role="status" hidden>{{ $t.none }} <button type="button" class="textlink" data-reset-models>{{ $t.clear }}</button></p>

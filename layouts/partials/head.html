@@ -1,6 +1,8 @@
 {{- /* Page metadata */ -}}
+{{- $displayTitle := .Title -}}
 {{- $productCopy := dict -}}
 {{- if and .IsPage (eq .Section "products") -}}
+  {{- $displayTitle = (partialCached "store/item.html" . .RelPermalink).title -}}
   {{- $productCopy = partial "product-copy.html" . -}}
 {{- end -}}
 {{- $title := .Site.Title -}}
@@ -8,7 +10,7 @@
   {{- $title = . -}}
 {{- end -}}
 {{- if and (not .Params.seo_title) (not .IsHome) -}}
-  {{- with .Title -}}
+  {{- with $displayTitle -}}
     {{- $titleText := . | plainify -}}
     {{- if gt (len $titleText) 55 -}}
       {{- $title = . -}}
@@ -24,7 +26,7 @@
 {{- $rawDescription := .Params.seo_description | default .Description | default .Params.hero_description | default (index $productCopy "card") | default .Summary | default .Site.Params.description -}}
 {{- if and .IsPage (eq .Section "products") (not .Params.seo_description) -}}
   {{- $productBaseDescription := .Description | default .Params.hero_description | default (index $productCopy "card") | default .Summary | default .Site.Params.description -}}
-  {{- $rawDescription = printf "%s: %s" (.Title | plainify) ($productBaseDescription | plainify) -}}
+  {{- $rawDescription = printf "%s: %s" ($displayTitle | plainify) ($productBaseDescription | plainify) -}}
 {{- end -}}
 {{- $descriptionText := $rawDescription | plainify -}}
 {{- if and (lt (len $descriptionText) 50) .Params.hero_description -}}
@@ -37,7 +39,7 @@
   {{- $descriptionText = truncate 160 $descriptionText -}}
 {{- end -}}
 {{- $description := $descriptionText -}}
-{{- $pageTitle := .Title | default .Site.Title | plainify -}}
+{{- $pageTitle := $displayTitle | default .Site.Title | plainify -}}
 {{- $pageURL := .Permalink -}}
 {{- $resourcePageNumber := 1 -}}
 {{- $resourceOffset := 0 -}}

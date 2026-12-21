@@ -6,14 +6,16 @@
 {{- $orgName := $orgParams.name | default (.Site.Params.company_name | default .Site.Title) -}}
 {{- $orgLogo := $orgParams.logo | default (.Site.Params.logo | absURL) -}}
 {{- $langCode := .Site.Language.Locale | default .Site.Language.Lang -}}
+{{- $displayTitle := .Title -}}
 {{- $productCopy := dict -}}
 {{- if and .IsPage (eq .Section "products") -}}
+  {{- $displayTitle = (partialCached "store/item.html" . .RelPermalink).title -}}
   {{- $productCopy = partial "product-copy.html" . -}}
 {{- end -}}
 {{- $descSource := .Params.seo_description | default .Description | default .Params.hero_description | default (index $productCopy "card") | default .Summary | default .Site.Params.description -}}
 {{- if and .IsPage (eq .Section "products") (not .Params.seo_description) -}}
   {{- $productBaseDescription := .Description | default .Params.hero_description | default (index $productCopy "card") | default .Summary | default .Site.Params.description -}}
-  {{- $descSource = printf "%s: %s" (.Title | plainify) ($productBaseDescription | plainify) -}}
+  {{- $descSource = printf "%s: %s" ($displayTitle | plainify) ($productBaseDescription | plainify) -}}
 {{- end -}}
 {{- $desc := ($descSource | plainify) -}}
 
@@ -108,7 +110,7 @@
   "@type" $pageType
   "@id" $pageID
   "url" .Permalink
-  "name" (.Title | default .Site.Title)
+  "name" ($displayTitle | default .Site.Title)
   "description" $desc
   "inLanguage" $langCode
   "isPartOf" (dict "@id" $websiteID)
@@ -128,7 +130,7 @@
       {{- $position = add $position 1 -}}
     {{- end -}}
   {{- end -}}
-  {{- $items = $items | append (dict "@type" "ListItem" "position" $position "name" .Title "item" .Permalink) -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" $position "name" $displayTitle "item" .Permalink) -}}
   {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" .Permalink) "itemListElement" $items) -}}
 {{- end -}}
 

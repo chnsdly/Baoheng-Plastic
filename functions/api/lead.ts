@@ -18,6 +18,7 @@ const MAX_LENGTHS: Record<string, number> = {
   intent: 160,
   industry: 160,
   product: 250,
+  product_ref: 110,
   language: 20,
   referrer_url: 512,
   landing_page_url: 512,
@@ -118,8 +119,10 @@ export const onRequestPost: PagesFunction<LeadEnvironment> = async ({ request, e
   const notes = String(form.get("message") || "").trim();
   const quantity = String(form.get("qty") || "").trim();
   const application = String(form.get("application") || "").trim();
+  const productRef = get("product_ref").replace(/[\r\n]+/g, " ");
   const message = [
     notes,
+    productRef && "Product ref: " + productRef,
     quantity && "Quantity: " + quantity,
     application && "Application: " + application,
   ].filter(Boolean).join("\n");
