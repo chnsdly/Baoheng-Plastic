@@ -191,12 +191,11 @@ body form.lead-form :is(input,textarea):focus-visible{box-shadow:0 1px var(--r);
 .sheet33 .spec-notes{margin-top:10px}
 .tablerow dd,.loads dd,.tile .data,.dims35,.compareCrates button{font-variant-numeric:tabular-nums}
 .product-path{overflow-wrap:anywhere}
-#cards .tile figure{background:#f5f6f6;display:grid;place-items:center;overflow:hidden}
+#cards .tile figure{aspect-ratio:4/3;background:#f5f6f6;padding:5%;display:grid;grid-template:100% / 100%;place-items:center;overflow:hidden}
 #cards .tile figure img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;mix-blend-mode:multiply}
-#results[data-cat="2"] #cards figure{background:#050505}
+#results[data-cat="2"] #cards figure{background:#050505;padding:0}
 #results[data-cat="2"] #cards figure img{mix-blend-mode:normal}
-#cards .tile figure.photo-card{padding:0;background:#eef0f0}
-#cards .tile figure.photo-card img{object-fit:cover;mix-blend-mode:normal}
+#cards .tile figure.photo-card img{mix-blend-mode:normal}
 #cards .tile h3{line-height:1.22;text-wrap:pretty}
 #cards .tile .data{margin-top:auto;padding-top:10px}
 #cards .tile .tag{margin-bottom:8px}
@@ -308,7 +307,7 @@ footer .leg:first-child{margin:0}
 .catalog-table .identity33{min-height:0;padding:0}
 #results[data-cat="3"] #cards .tile figure{padding:5%}
 #results[data-cat="3"] #cards .tile .data{min-height:36px}
-#results[data-cat="1"] #cards .tile figure.photo-card img{object-fit:contain;background:#eef1f5}
+
 #cards [data-key="food_white_1210"] figure,.mainproduct[data-model="food_white_1210"] .galmain{background:#eceff1}
 #cards [data-key="food_white_1210"] figure img,.mainproduct[data-model="food_white_1210"] .galmain img{mix-blend-mode:normal;filter:drop-shadow(0 5px 5px #1a304119)}
 #cards [data-key="660l-waste"] figure img,.mainproduct[data-model="660l-waste"] .galmain img{mix-blend-mode:normal}
@@ -478,7 +477,11 @@ footer .leg:first-child{margin:0}
 .catalog-ref .catalog-code {margin-inline-start:6px;color:#24282a;font-weight:600}
 .mainproduct .detail h1 {text-wrap:pretty;font-size:clamp(30px,3.15vw,52px);line-height:1.1}
 #cards .tile .catalog-code {font-size:clamp(12px,.95vw,15px)}
-#cards .tile .data {flex-wrap:wrap;gap:4px 8px}
+#cards .tile .data{display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1.45;border-top:1px solid #e5e7e8}
+#cards .tile .data :is(span,em){white-space:normal;overflow-wrap:anywhere}
+#cards .tile .data span{font-variant-numeric:tabular-nums;text-wrap:balance}
+#cards .tile .data em{color:#52575a}
+#cards .tile .data em.matched-load{color:var(--r)}
 #cards .tile h3 {hyphens:auto}
 @media(max-width:540px){.mainproduct .detail h1 {font-size:clamp(27px,7.4vw,36px)}}
 
@@ -497,4 +500,46 @@ footer .leg:first-child{margin:0}
   #model-list :is(td,th){padding:11px 5px}
   #model-list tr>:first-child{width:38%}
   #model-list .catalog-code{font-size:12px}
+}
+
+/* Shared controls, model navigation and compact comparison views. */
+.model-tools output{margin-inline-start:auto;font-size:14px;align-self:end;padding-bottom:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.model-tools output:empty{display:none}
+.catalog-empty{padding:32px 0;border-top:1px solid #dfe2e4}
+.catalog-empty>div{display:flex;gap:12px 26px;flex-wrap:wrap;margin-top:12px}
+.catalog-empty .textlink,.model-tools button{display:inline-flex;align-items:center;min-height:44px;margin:0}
+.catalog-empty a{color:var(--r)}
+#cards .tile:focus-visible,.related-models a:focus-visible,.wa-fab .wa-fab__btn:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+.mainproduct .detail .summary{line-height:1.58;text-wrap:pretty}
+.mainproduct .detail .detailsize{font-variant-numeric:tabular-nums;word-spacing:normal}
+.mainproduct .detail .catalog-code{font-size:1em}
+.related-models{padding-block:clamp(24px,3.8vw,56px) 4px}
+.related-models h2{font-size:clamp(22px,2.2vw,32px);margin-bottom:18px;line-height:1.18}
+.related-models>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px 24px}
+.related-models a{display:grid;grid-template-columns:80px 1fr 16px;gap:12px;align-items:center;border-top:1px solid #dfe2e4;padding:14px 0;line-height:1.35;font-size:16px;overflow-wrap:anywhere}
+.related-models img{width:80px;height:64px;background:#f5f6f6;object-fit:contain}
+.related-models small{display:block;color:#51565a;margin-top:3px;font:400 13px/1.35 Arial,sans-serif}
+.related-models a:hover{color:var(--r)}
+.related-models svg{width:16px;height:16px}
+@media(max-width:700px){
+  #cards .tile .data{font-size:clamp(12px,3.1vw,14px)}
+  .model-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .model-tools output{grid-area:2/1/3/3;margin:0;padding:0;font-size:13px;min-height:18px}
+  .model-tools output:empty{display:block}
+  .model-tools button{max-width:34vw;white-space:normal;text-align:end}
+  #model-list table,#model-list tbody{display:block}
+  #model-list thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #model-list tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:14px 0;border-top:1px solid #dfe2e4}
+  #model-list tr>:is(th,td){width:auto;border:none;padding:0}
+  #model-list tr>th:first-child{grid-column:1/-1;width:auto;font-weight:550;font-size:15px}
+  #model-list td:last-child{text-align:end;max-width:48vw;font-variant-numeric:tabular-nums}
+  #model-list td a{font-size:13px}
+  #model-list a{display:inline-block;padding:4px 0}
+  .mainproduct .detail .detailsize{font-size:15px;line-height:1.5}
+  .mainproduct .detail .actions{flex-wrap:wrap;row-gap:8px}
+  .mainproduct .detail .actions .textlink{min-height:44px;display:inline-flex;align-items:center}
+  body:has(.model-tools input:focus,.lookup input:focus,dialog[open]) .wa-fab{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #cards .tile figure img,.wa-fab .wa-fab__btn{transition:none;transform:none}
 }

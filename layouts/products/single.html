@@ -120,6 +120,7 @@
   {{ end }}{{ end }}</div>
 </section>
 {{ else }}
+{{ if not $isPallet }}{{ partial "store/related.html" $p }}{{ end }}
 <nav class="wrap collection-links"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.LinkTitle }}</a><a href="{{ "/products/" | relLangURL }}">{{ i18n "view_all_products" }}</a></nav>
 {{ end }}
 <dialog id="viewer" class="large" aria-label="{{ i18n "product_gallery" }}"><button class="close" data-close aria-label="{{ $t.close }}">×</button><div class="zoom"><div class="lightTitle">{{ $p.title }}</div><div class="canvas"><button data-scale aria-label="{{ $t.zoom }}"><img alt="{{ $p.title }}"></button></div><div class="lightTools"><button data-prev>‹ {{ i18n "pagination_previous" }}</button><button data-scale>{{ $t.zoom }}</button><button data-next>{{ i18n "pagination_next" }} ›</button></div></div></dialog>

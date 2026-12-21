@@ -50,7 +50,7 @@
       {{ end }}
       {{ range slice $standard $special }}{{ if . }}{{ partial "store/matrix.html" (dict "items" . "catalog" true "t" $t) }}{{ end }}{{ end }}
     </div>
-    <div class="empty" hidden><h3>{{ $t.none }}</h3><button class="textlink" data-clear>{{ $t.clear }}</button></div>
+    {{ partial "store/no-results.html" (dict "t" $t "pallets" true) }}
     <nav class="pagenav" aria-label="{{ i18n "pagination" }}"></nav>
   {{ end }}
   {{ with .Sections }}<nav class="collection-links" aria-label="{{ i18n "header_product_categories" }}">{{ range .ByWeight }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</nav>{{ end }}

@@ -1,0 +1,7 @@
+<div class="catalog-empty {{ if .pallets }}empty{{ else }}model-empty{{ end }}" hidden>
+  <h3 role="status">{{ .t.none }}</h3>
+  <div>
+    <button type="button" class="textlink" {{ if .pallets }}data-clear{{ else }}data-reset-models{{ end }}>{{ .t.clear }}</button>
+    <a class="textlink" href="{{ "/selection-support/" | relLangURL }}" data-help>{{ .t.help }} {{ partial "store/icon.html" "right" }}</a>
+  </div>
+</div>

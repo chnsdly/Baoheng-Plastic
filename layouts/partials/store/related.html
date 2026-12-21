@@ -1,0 +1,29 @@
+{{/* Compare siblings by matching footprint or nearby nominal capacity. */}}
+{{- $current := . -}}
+{{- $items := slice -}}
+{{- $isBin := strings.HasSuffix .id "l-waste" -}}
+{{- range .page.Parent.RegularPages.ByTitle -}}
+  {{- $alt := partialCached "store/item.html" . .RelPermalink -}}
+  {{- if eq $alt.id $current.id }}{{ continue }}{{ end -}}
+  {{- $rank := 2 -}}
+  {{- if and $current.size (eq $alt.size $current.size) }}{{ $rank = 1 }}{{ end -}}
+  {{- if and $current.s.dimensions (eq $alt.s.dimensions $current.s.dimensions) }}{{ $rank = 0 }}{{ end -}}
+  {{- if and $isBin (strings.HasSuffix $alt.id "l-waste") -}}
+    {{- $rank = math.Abs (sub (int (index (findRE "^[0-9]+" $alt.id) 0)) (int (index (findRE "^[0-9]+" $current.id) 0))) -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "item" $alt "rank" $rank) -}}
+{{- end -}}
+{{- with $items -}}
+<section class="wrap related-models" aria-labelledby="related-heading">
+  <h2 id="related-heading">{{ (index site.Data.catalog site.Language.Lang).related }}</h2>
+  <div>
+    {{ range first 3 (sort . "rank") }}{{ with .item }}
+      <a href="{{ .page.RelPermalink }}">
+        {{ partial "responsive-image.html" (dict "src" .cover "alt" "" "sizes" "84px" "widths" (slice 110 168)) }}
+        <span>{{ .name }}{{ with .code }}<small class="catalog-code">{{ . }}</small>{{ end }}{{ with .s.dimensions }}<small>{{ . }}</small>{{ end }}</span>
+        {{ partial "store/icon.html" "next" }}
+      </a>
+    {{ end }}{{ end }}
+  </div>
+</section>
+{{- end -}}

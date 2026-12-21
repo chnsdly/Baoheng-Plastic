@@ -1,11 +1,12 @@
 {{ $t := .t }}
 <div class="model-tools enhanced" inert>
   <label>{{ $t.search }}<input type="search" name="catalogQuery" placeholder="{{ $t.model }} / {{ i18n "spec.label.dimensions" }}"></label>
+  <output data-match-count aria-live="polite" data-label="{{ (index site.Data.catalog site.Language.Lang).matches }}"></output>
   <button class="textlink" type="button" data-display aria-controls="model-list" aria-pressed="false" data-grid="{{ $t.grid }}" data-table="{{ $t.compare }}">{{ $t.compare }}</button>
 </div>
 <div id="model-list" hidden>
   <table aria-label="{{ .title }}">
-    <thead><tr><th scope="col">{{ .title }}</th><th scope="col">{{ if eq .cat 3 }}L{{ else }}{{ $t.model }}{{ end }}</th><th scope="col">{{ i18n "spec.label.dimensions" }}</th></tr></thead>
+    <thead><tr><th scope="col">{{ .title }}</th><th scope="col">{{ if eq .cat 3 }}{{ (index site.Data.catalog site.Language.Lang).capacity }}{{ else }}{{ $t.model }}{{ end }}</th><th scope="col">{{ i18n "spec.label.dimensions" }}</th></tr></thead>
     <tbody>
     {{ range .items }}
       {{ $item := . }}
@@ -30,4 +31,4 @@
     </tbody>
   </table>
 </div>
-<p class="model-empty" role="status" hidden>{{ $t.none }} <button type="button" class="textlink" data-reset-models>{{ $t.clear }}</button></p>
+{{ partial "store/no-results.html" (dict "t" $t) }}

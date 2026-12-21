@@ -12,27 +12,28 @@
 {{- if and (not .Params.seo_title) (not .IsHome) -}}
   {{- with $displayTitle -}}
     {{- $titleText := . | plainify -}}
-    {{- if gt (len $titleText) 55 -}}
+    {{- if gt (strings.RuneCount $titleText) 55 -}}
       {{- $title = . -}}
     {{- else -}}
       {{- $title = printf "%s | %s" . $.Site.Title -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- if gt (len ($title | plainify)) 70 -}}
+{{- /* Keep complete identifiers and final color/height qualifiers on product pages. */}}
+{{- if and (not (and .IsPage (eq .Section "products"))) (gt (strings.RuneCount ($title | plainify)) 70) -}}
   {{- $title = truncate 68 $title -}}
 {{- end -}}
 
 {{- $rawDescription := .Params.seo_description | default .Description | default .Params.hero_description | default (index $productCopy "card") | default .Summary | default .Site.Params.description -}}
 {{- if and .IsPage (eq .Section "products") (not .Params.seo_description) -}}
   {{- $productBaseDescription := .Description | default .Params.hero_description | default (index $productCopy "card") | default .Summary | default .Site.Params.description -}}
-  {{- $rawDescription = printf "%s: %s" ($displayTitle | plainify) ($productBaseDescription | plainify) -}}
+  {{- $rawDescription = partial "store/meta-description.html" (dict "page" . "description" $productBaseDescription) -}}
 {{- end -}}
 {{- $descriptionText := $rawDescription | plainify -}}
 {{- if and (lt (len $descriptionText) 50) .Params.hero_description -}}
   {{- $descriptionText = .Params.hero_description | plainify -}}
 {{- end -}}
-{{- if and (lt (len $descriptionText) 50) (not .IsHome) .Title -}}
+{{- if and (lt (len $descriptionText) 50) (not .IsHome) (ne .Section "products") .Title -}}
   {{- $descriptionText = printf "%s - %s" (.Title | plainify) $descriptionText -}}
 {{- end -}}
 {{- if gt (len $descriptionText) 170 -}}

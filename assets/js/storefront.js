@@ -148,6 +148,15 @@
     function setReference(code, dimensions) {
       const ref = [detail.dataset.model, code, dimensions].filter(Boolean).join(" | ");
       detail.dataset.reference = ref;
+      const wa = one("[data-wa-intro]");
+      if (wa) {
+        const chat = one("a", wa);
+        const url = new URL(chat.href);
+        const page = new URL(location.pathname, location.origin);
+        if (options.length) page.searchParams.set("model", code);
+        url.searchParams.set("text", [wa.dataset.waIntro, product, dimensions, page.href].filter(Boolean).join("\n"));
+        chat.href = url.href;
+      }
       all("[data-help], [data-quote]").forEach(link => {
         const url = new URL(link.href);
         url.searchParams.set("product", product);
@@ -156,12 +165,19 @@
       });
     }
     if (!options.length) setReference(detail.dataset.code, detail.dataset.dims);
+    const cover = one("img", main);
+    const firstSource = {src:cover.src, srcset:cover.getAttribute("srcset")};
     let index = 0;
     function choose(el) {
       index = choices.indexOf(el);
       const image = one("img", main);
       main.href = el.href;
-      if (image.src !== el.href || image.hasAttribute("srcset")) {
+      if (index === 0 && firstSource.srcset) {
+        if (!image.hasAttribute("srcset")) {
+          image.setAttribute("srcset", firstSource.srcset);
+          image.src = firstSource.src;
+        }
+      } else if (image.src !== el.href || image.hasAttribute("srcset")) {
         image.removeAttribute("srcset");
         image.src = el.href;
       }
@@ -322,9 +338,12 @@
     let compare = initial.get("view") === "table";
     function refresh() {
       const matches = searchTerm(q.value);
+      const capacity = q.value.trim().match(/^(\d+)\s*(?:l|升|л)$/i);
       const found = new Map();
+      let matchCount = 0;
       rows.forEach(row => {
-        row.hidden = !matches(row.dataset);
+        row.hidden = capacity ? row.dataset.family !== capacity[1] + "l-waste" : !matches(row.dataset);
+        if (!row.hidden) matchCount++;
         if (!row.hidden && !found.has(row.dataset.family)) found.set(row.dataset.family, one("a",row).href);
       });
       all(".tile", cards).forEach(card => {
@@ -333,6 +352,8 @@
         card.href = (q.value.trim() && found.get(card.dataset.key)) || card.dataset.original;
       });
       one(".model-empty").hidden = !!found.size;
+      const count = one("[data-match-count]");
+      count.textContent = q.value.trim() ? count.dataset.label + " · " + matchCount : "";
       table.hidden = !compare || !found.size;
       cards.hidden = compare || !found.size;
       toggle.textContent = compare ? toggle.dataset.grid : toggle.dataset.table;

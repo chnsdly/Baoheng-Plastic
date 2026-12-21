@@ -22,7 +22,11 @@
     "stacknest-crate": "Stack-Nest Crates with Metal Handles",
     "supported": "Supported",
     "heightNote": "Both models have a 550 × 350 mm footprint. The height difference is 35 mm.",
-    "seriesPhoto": "Series example · configuration may vary"
+    "seriesPhoto": "Series example · configuration may vary",
+    "inquiry": "Hello, I’d like a quote for",
+    "related": "Related products",
+    "capacity": "Capacity",
+    "matches": "Matches"
   },
   "zh": {
     "3-runner": "网格川字托盘",
@@ -47,7 +51,11 @@
     "stacknest-crate": "铁把手堆叠周转筐",
     "supported": "支持",
     "heightNote": "底面均为 550 × 350 mm，两款高度相差 35 mm。",
-    "seriesPhoto": "系列示意图，配置以所选型号为准"
+    "seriesPhoto": "系列示意图，配置以所选型号为准",
+    "inquiry": "您好，我想咨询以下产品的价格",
+    "related": "相关产品",
+    "capacity": "容量",
+    "matches": "匹配型号"
   },
   "fr": {
     "3-runner": "Palette ajourée à 3 semelles",
@@ -72,7 +80,11 @@
     "stacknest-crate": "Caisses gerbables et emboîtables à poignées métalliques",
     "supported": "Compatible",
     "heightNote": "Même base de 550 × 350 mm. Écart de hauteur de 35 mm.",
-    "seriesPhoto": "Exemple de la série, configuration selon le modèle"
+    "seriesPhoto": "Exemple de la série, configuration selon le modèle",
+    "inquiry": "Bonjour, je souhaite un devis pour",
+    "related": "Produits similaires",
+    "capacity": "Capacité",
+    "matches": "Résultats"
   },
   "es": {
     "3-runner": "Palé calado de 3 patines",
@@ -97,7 +109,11 @@
     "stacknest-crate": "Cajas apilables y encajables con asas metálicas",
     "supported": "Compatible",
     "heightNote": "Ambos modelos tienen una base de 550 × 350 mm y una diferencia de altura de 35 mm.",
-    "seriesPhoto": "Ejemplo de la serie, la configuración varía según el modelo"
+    "seriesPhoto": "Ejemplo de la serie, la configuración varía según el modelo",
+    "inquiry": "Hola, quisiera una cotización para",
+    "related": "Productos relacionados",
+    "capacity": "Capacidad",
+    "matches": "Resultados"
   },
   "ru": {
     "3-runner": "Решётчатый поддон на трёх полозьях",
@@ -122,7 +138,11 @@
     "stacknest-crate": "Вкладываемые штабелируемые ящики с металлическими ручками",
     "supported": "Предусмотрено",
     "heightNote": "Основание обеих моделей — 550 × 350 мм. Разница по высоте — 35 мм.",
-    "seriesPhoto": "Пример серии, комплектация зависит от модели"
+    "seriesPhoto": "Пример серии, комплектация зависит от модели",
+    "inquiry": "Здравствуйте! Прошу сообщить цену на",
+    "related": "Похожие товары",
+    "capacity": "Объём",
+    "matches": "Найдено"
   },
   "ko": {
     "3-runner": "망형 3러너 팔레트",
@@ -147,6 +167,10 @@
     "stacknest-crate": "금속 손잡이형 적층·중첩 상자",
     "supported": "지원",
     "heightNote": "두 모델의 바닥은 550 × 350 mm이며 높이 차이는 35 mm입니다.",
-    "seriesPhoto": "시리즈 예시 이미지로 모델별 구성이 다릅니다"
+    "seriesPhoto": "시리즈 예시 이미지로 모델별 구성이 다릅니다",
+    "inquiry": "안녕하세요. 다음 제품의 견적을 부탁드립니다.",
+    "related": "관련 제품",
+    "capacity": "용량",
+    "matches": "검색 결과"
   }
 }

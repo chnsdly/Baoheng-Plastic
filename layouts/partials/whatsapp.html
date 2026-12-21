@@ -1,10 +1,4 @@
-{{/*
-  WhatsApp Icon-only FAB (no messageTpl) — responsive sizes
-  - 不预填任何文本；仅打开 wa.me/PHONE
-  - 手机端按钮更大；可切换左右；支持安全边距
-  - 轻量埋点可保留/删除
-*/}}
-
+{{/* Send only the public product reference. Non-product pages keep the plain chat link. */}}
 {{- $cfg := .Site.Params.whatsapp -}}
 {{- if and $cfg ($cfg.enabled | default true) -}}
   {{- $phone := $cfg.phone | default "" -}}
@@ -12,6 +6,15 @@
     {{- $label := i18n "whatsapp_chat" -}}
     {{- $href := printf "https://wa.me/%s" $phone -}}
 
+    {{- $intro := "" -}}
+    {{- if and .IsPage (eq .Section "products") -}}
+      {{- $item := partialCached "store/item.html" . .RelPermalink -}}
+      {{- $intro = (index site.Data.catalog .Language.Lang).inquiry -}}
+      {{- $lines := slice $intro $item.title -}}
+      {{- with $item.s.dimensions }}{{ $lines = $lines | append . }}{{ end -}}
+      {{- $lines = $lines | append .Permalink -}}
+      {{- $href = printf "%s?text=%s" $href (delimit $lines "\n" | urlquery) -}}
+    {{- end -}}
     {{- $side := $cfg.side | default "right" -}}
     {{- $sizeDesktop := $cfg.sizeDesktop | default 60 -}}
     {{- $sizeMobile  := $cfg.sizeMobile  | default 72 -}}
@@ -22,8 +25,8 @@
          data-wa
          data-side="{{ $side }}"
          style="--wa-size-desktop: {{ $sizeDesktop }}px; --wa-size-mobile: {{ $sizeMobile }}px; --wa-offset-desktop: {{ $offsetDesktop }}px; --wa-offset-mobile: {{ $offsetMobile }}px;"
-         data-wa-href="{{ $href }}">
-      <a class="wa-fab__btn" href="{{ $href }}" target="_blank" rel="noopener"
+         {{ with $intro }}data-wa-intro="{{ . }}"{{ end }}>
+      <a class="wa-fab__btn" href="{{ $href }}" target="_blank" rel="noopener noreferrer"
          aria-label="{{ $label }}" title="{{ $label }}">
         <img class="wa-fab__icon" src="{{ "images/icons/whatsapp.svg" | relURL }}" width="24" height="24" alt="" aria-hidden="true" loading="lazy" decoding="async" />
       </a>
@@ -92,14 +95,8 @@
         var root = document.querySelector('[data-wa]');
         if(!root) return;
         var a = root.querySelector('.wa-fab__btn');
-        var baseHref = root.getAttribute('data-wa-href');
 
         a.addEventListener('click', function(){
-          try{
-            var url = new URL(baseHref);
-            url.searchParams.delete('text'); // 保证不带任何预填文本
-            a.setAttribute('href', url.toString());
-          }catch(e){}
           // 轻量埋点（可删除）
           try{ window.dataLayer = window.dataLayer || []; window.dataLayer.push({event:'WhatsAppOpen', placement:'fab'}); }catch(e){}
           try{ if(window.fbq) window.fbq('trackCustom','WhatsAppOpen',{placement:'fab'}); }catch(e){}
