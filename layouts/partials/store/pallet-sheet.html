@@ -1,0 +1,43 @@
+{{ $p := .p }}{{ $r := .r }}{{ $t := .t }}
+<section class="wrap review-close">
+  <div>
+    <h2>{{ $r.quote }}</h2>
+    <p>{{ $r.terms }}</p>
+    <p>{{ $r.proof }}</p>
+    {{ partial "store/quote.html" $p.page }}
+  </div>
+  <div class="review-links">
+    {{ $guides := site.GetPage "/resources/buying-guides" }}
+    {{ range $id,$name := dict "261204-1200" $r.guide "261222-600x400" $r.layout }}
+      {{ range $guides.RegularPages }}{{ if strings.HasPrefix .File.ContentBaseName $id }}
+        <a href="{{ .RelPermalink }}">{{ $name }}{{ partial "store/icon.html" "right" }}</a>
+      {{ end }}{{ end }}
+    {{ end }}
+    <a href="{{ "/manufacturing/" | relLangURL }}">{{ (site.GetPage "/manufacturing").LinkTitle }} {{ partial "store/icon.html" "right" }}</a>
+  </div>
+</section>
+<section class="pallet-print" aria-label="{{ $r.title }}">
+  <div class="print-brand"><img alt="Baoheng Plastic" src="{{ (resources.Get "images/brand/logo.png").RelPermalink }}"><span>{{ $r.title }} · {{ $r.version }} 01</span></div>
+  <h2>{{ $p.title }}</h2>
+  <p>{{ $p.s.dimensions }} · {{ $p.s.material }} · {{ $p.s.process }} · {{ $p.s.weight }}</p>
+  <div class="print-images">
+    <img src="{{ partial "image-url.html" $p.cover }}" alt="{{ $p.title }}" width="1024" height="768" loading="lazy">
+    {{ with .draw }}<img src="{{ partial "image-url.html" . }}" alt="{{ $r.drawing }}" width="1024" height="768" loading="lazy">{{ end }}
+  </div>
+  <div class="print-stats">{{ range $mode := slice "static" "dynamic" "racking" }}
+    {{ $value := partial "store/load-kg.html" (index $p.s (printf "%s_load" $mode)) }}
+    <div>{{ index $t $mode }}<b>{{ if $value }}{{ lang.FormatNumber 0 $value }} kg{{ else }}—{{ end }}</b></div>
+  {{ end }}</div>
+  <p>{{ if $p.s.racking_load }}{{ $r.rackNote }}{{ else }}{{ $r.noRack }}{{ end }} {{ if $p.s.steel_pipes }}{{ $r.steel }}{{ end }}</p>
+  {{ if eq $p.id "3-runner_1210" }}
+    <h3>{{ $r.entry }} · {{ $r.wh }}</h3>
+    <div class="print-clearance">{{ range site.Data.runner_openings.entries }}<span>{{ .edge }} mm {{ $r.side }} &nbsp; <b>{{ .width }} × {{ .height }} mm</b></span>{{ end }}</div>
+  {{ end }}
+  <div data-print-use hidden><h3>{{ $r.check }}</h3><p></p></div>
+  <h3>{{ $r.quote }}</h3>
+  <p>{{ $r.terms }} {{ $r.proof }}</p>
+  <h3>{{ $r.orderDetails }}</h3>
+  <div class="print-fields">{{ range slice $t.qty $r.destination (printf "%s (kg)" $r.weight) (printf "%s (mm)" $r.span) }}<div><span>{{ . }}</span><i></i></div>{{ end }}</div>
+  <p class="print-note">{{ $r.note }}</p>
+  <div class="print-contact"><strong>{{ site.Title }}</strong> · {{ site.Params.contact_email }} · {{ site.Params.contact_phone }}<br><a href="{{ $p.page.Permalink }}">{{ $p.page.Permalink }}</a></div>
+</section>

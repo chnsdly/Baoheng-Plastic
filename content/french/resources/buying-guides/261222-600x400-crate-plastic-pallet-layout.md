@@ -13,14 +13,13 @@ author: "Baoheng Plastic"
 
 Des bacs en plastique de 600 × 400 mm peuvent former une couche idéale de quatre bacs sur une palette de 1200 × 800 mm. Une palette de 1200 × 1000 mm peut en recevoir cinq si les deux orientations sont autorisées. Le [guide dimensionnel de Didak Injection](https://www.didak.eu/en/expertise/knowledge-base/the-euronorm-for-crates-en-4147-explained) décrit cette modularité. Il s’agit de quantités géométriques pour des dimensions extérieures exactes, sans jeu ni débord.
 
-## Dessinez les deux dispositions
+{{< crate-layers
+  unit="bacs par couche"
+  note="Pour placer cinq bacs sur la 1210, tournez les trois bacs de la deuxième rangée de 90°. Vérifiez la surface utile et le jeu nécessaire avec les bacs remplis."
+  link="Voir la palette 1210 à trois semelles"
+>}}
 
-Prenez le côté de 1200 mm de la palette comme largeur de chaque rangée.
-
-- Sur 1200 × 800 mm, disposez deux rangées de deux bacs, côté de 600 mm dans le sens de la rangée. Chaque rangée a une profondeur de 400 mm, soit 2 × 400 = 800 mm. On obtient 4 bacs par couche.
-- Sur 1200 × 1000 mm, disposez une rangée de deux bacs, côté de 600 mm dans le sens de la rangée, et une rangée de trois bacs, côté de 400 mm dans ce sens. Les profondeurs sont de 400 et 600 mm, soit 1000 mm. On obtient 5 bacs par couche.
-
-Si tous les bacs doivent garder la même orientation, la disposition à cinq bacs ne convient plus. Sur 1200 × 1000 mm, avec le côté de 600 mm dans le sens de la rangée, on conserve 4 bacs par couche. Vérifiez de quels côtés doivent rester accessibles les étiquettes à scanner, les poignées et les ouvertures de prélèvement.
+Si les étiquettes ou les poignées doivent toutes être orientées du même côté, prévoyez quatre bacs par couche, côté de 600 mm parallèle au bord de 1200 mm.
 
 ## Comparez le nombre de palettes
 

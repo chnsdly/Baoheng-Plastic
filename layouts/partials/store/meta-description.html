@@ -1,7 +1,8 @@
 {{- $item := partialCached "store/item.html" .page .page.RelPermalink -}}
 {{- $parts := slice $item.title -}}
+{{- with $item.variant }}{{ $parts = $parts | append .caption }}{{ end -}}
 {{- with $item.s.dimensions }}{{ $parts = $parts | append . }}{{ end -}}
 {{- with $item.s.dynamic_load }}{{ $parts = $parts | append (printf "%s %s" (index site.Data.storefront site.Language.Lang).dynamic .) }}{{ end -}}
 {{- with $item.models }}{{ $parts = $parts | append (printf "%s × %d" (index site.Data.storefront site.Language.Lang).model (len .)) }}{{ end -}}
-{{- with .description }}{{ $parts = $parts | append (. | plainify) }}{{ end -}}
+{{- if and .description (not $item.variant) }}{{ $parts = $parts | append (.description | plainify) }}{{ end -}}
 {{- return (delimit $parts " · ") -}}

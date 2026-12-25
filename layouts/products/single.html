@@ -4,6 +4,8 @@
 {{ $copy := partial "product-copy.html" . }}
 {{ $models := $p.models }}
 {{ $isPallet := strings.HasPrefix .Path "/products/pallets/" }}
+{{ $review := and $isPallet (eq $p.size "1200 × 1000") }}
+{{ $r := index site.Data.pallet_review .Language.Lang }}
 {{ $series := slice }}{{ $same := slice }}
 {{ if $isPallet }}
   {{ range (site.GetPage "/products/pallets").RegularPagesRecursive.ByTitle }}
@@ -31,7 +33,7 @@
 {{ end }}
 {{ if $models }}{{ $gallery = slice }}{{ range $models }}{{ with or .image .imag }}{{ $gallery = $gallery | append . }}{{ end }}{{ end }}{{ end }}
 {{ partial "store/crumb.html" . }}
-<section class="wrap mainproduct {{ if $models }}series35{{ end }}" data-product="{{ $p.title }}" data-model="{{ $p.id }}" data-code="{{ $p.code }}" data-dims="{{ $p.s.dimensions }}">
+<section class="wrap mainproduct {{ if $models }}series35{{ end }}{{ if $review }} pallet-review{{ end }}" data-product="{{ $p.title }}" data-model="{{ $p.id }}" data-code="{{ $p.code }}" data-dims="{{ $p.s.dimensions }}">
   <div class="media">
     {{ with $gallery }}
       <a class="galmain" data-zoom href="{{ partial "image-url.html" (index . 0) }}" aria-label="{{ $t.zoom }}">
@@ -41,7 +43,7 @@
       {{ if and (not $models) (gt (len .) 1) }}
         <div class="tray33"><div class="thumbs">
         {{ range $k,$src := . }}
-          <a data-pic="{{ $k }}" {{ if in $shared $src }}data-shared="{{ (index site.Data.catalog $.Language.Lang).seriesPhoto }}"{{ end }} href="{{ partial "image-url.html" $src }}" aria-current="{{ if not $k }}true{{ else }}false{{ end }}" aria-label="{{ i18n "product_gallery" }} {{ add $k 1 }}">
+          <a data-pic="{{ $k }}" {{ if and $review (eq $k 1) }}data-pic-name="{{ $r.drawing }}"{{ end }} {{ if in $shared $src }}data-shared="{{ (index site.Data.catalog $.Language.Lang).seriesPhoto }}"{{ end }} href="{{ partial "image-url.html" $src }}" aria-current="{{ if not $k }}true{{ else }}false{{ end }}" aria-label="{{ if and $review (eq $k 1) }}{{ $r.drawing }}{{ else }}{{ i18n "product_gallery" }} {{ add $k 1 }}{{ end }}">
             <img src="{{ partial "image-url.html" (dict "src" $src "width" 140) }}" loading="lazy" alt="">
           </a>
         {{ end }}</div><span class="photono33">1 / {{ len . }}</span></div>
@@ -53,8 +55,8 @@
     <div class="detailtop"><div class="kicker">{{ .Parent.LinkTitle }}</div>
       {{ if $compare }}<a class="textlink" href="#comparison">{{ $t.compare }}</a>{{ end }}
     </div>
-    <h1>{{ $p.name }}</h1>
-    {{ with $p.code }}<div class="catalog-ref">{{ $t.model }} <bdi class="catalog-code">{{ . }}</bdi></div>{{ end }}
+    <h1>{{ if $p.variant }}{{ $p.title }}{{ else if and $review (eq .Language.Lang "en") }}{{ range $i,$word := split $p.name " " }}{{ if $i }} {{ end }}{{ if in $word "-" }}<span class="keep-model">{{ $word }}</span>{{ else }}{{ $word }}{{ end }}{{ end }}{{ else }}{{ $p.name }}{{ end }}</h1>
+    {{ if not $p.variant }}{{ with $p.code }}<div class="catalog-ref">{{ $t.model }} <bdi class="catalog-code">{{ . }}</bdi></div>{{ end }}{{ end }}
     {{ if $models }}
       <div class="choose35" role="group" aria-label="{{ $t.model }}"><span>{{ $t.model }}</span><div>
       {{ range $n,$m := $models }}{{ with or $m.image $m.imag }}
@@ -66,13 +68,43 @@
     {{ else }}
       <p class="detailsize">{{ if and (not $p.s.dimensions) (eq $p.kind "model") }}{{ $t.confirm }}{{ else }}{{ $p.s.dimensions }}{{ end }}{{ if and $p.s.dimensions $p.s.material }} · {{ end }}{{ $p.s.material }}</p>
     {{ end }}
-    {{ if or $p.s.static_load $p.s.dynamic_load $p.s.racking_load }}
+    {{ if $review }}
+      <dl class="loads reference-loads">
+        {{ range $k := slice "static" "dynamic" "racking" }}
+          {{ $kg := partial "store/load-kg.html" (index $p.s (printf "%s_load" $k)) }}
+          <div><dt>{{ index $t $k }}</dt><dd>{{ if $kg }}{{ lang.FormatNumber 0 $kg }} <span>kg</span>{{ else }}<span aria-label="{{ $r.noRack }}">—</span>{{ end }}</dd></div>
+        {{ end }}
+      </dl>
+    {{ else if or $p.s.static_load $p.s.dynamic_load $p.s.racking_load }}
     <dl class="loads">
       {{ range $k := slice "static" "dynamic" "racking" }}{{ with index $p.s (printf "%s_load" $k) }}<div><dt>{{ index $t $k }}</dt><dd>{{ . }}</dd></div>{{ end }}{{ end }}
     </dl>
     {{ end }}
-    <p class="summary">{{ .Description | default (index $copy "hero") }}</p>
-    <div class="actions">{{ partial "store/quote.html" . }}<a href="{{ "/selection-support/" | relLangURL }}?product={{ $p.title | urlquery }}" data-help class="textlink">{{ $t.fit }}</a></div>
+    {{ if $p.variant }}{{ partial "store/box-variant.html" $p }}
+    {{ else if $review }}
+      <p class="summary">{{ if $p.s.racking_load }}{{ $r.rackNote }}{{ else }}{{ $r.noRack }}{{ end }}</p>
+    {{ else }}<p class="summary">{{ .Description | default (index $copy "hero") }}</p>{{ end }}
+    <div class="actions product-actions">
+      {{ partial "store/quote.html" . }}
+      {{ with site.Params.whatsapp }}
+        {{ if and .enabled .phone }}
+          {{ $intro := (index site.Data.catalog $.Language.Lang).inquiry }}
+          {{ $msg := printf "%s\n%s\n%s\n%s" $intro $p.title ($p.s.dimensions | default "") $.Permalink }}
+          <a class="chat-inline" data-wa-product href="https://wa.me/{{ .phone }}?text={{ $msg | urlquery }}" target="_blank" rel="noopener noreferrer" aria-label="{{ i18n "whatsapp_chat" }}">
+            <img width="18" height="18" alt="" src="{{ "images/icons/whatsapp.svg" | relURL }}">WhatsApp
+          </a>
+        {{ end }}
+      {{ end }}
+      {{ if not $review }}<a href="{{ "/selection-support/" | relLangURL }}?product={{ $p.title | urlquery }}" data-help class="textlink">{{ $t.fit }}</a>{{ end }}
+    </div>
+    {{ if $review }}
+      <div class="review-tools">
+        <a href="#fit-check">{{ $r.check }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5"/></svg></a>
+        <button type="button" data-print-sheet hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5zM14 9h1"/></svg>{{ $r.sheet }}</button>
+        <button type="button" data-copy-link="{{ .Permalink }}" data-done="{{ $r.copied }}" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 8l4-4a3 3 0 1 1 4 4l-4 4m-4-4L4 12a3 3 0 1 0 4 4l4-4M7 13l6-6"/></svg><span aria-live="polite">{{ $r.copy }}</span></button>
+        <input data-copy-fallback hidden readonly aria-label="{{ $r.copy }}" value="{{ .Permalink }}">
+      </div>
+    {{ end }}
   </div>
 </section>
 {{ if and $models (ne $p.id "foldable-crates") }}
@@ -87,7 +119,11 @@
 <div class="height-compare"><section class="wrap spec compareCrates"><div><h2>{{ $t.compareheight }}</h2><p>{{ $t.footprint }} · 550 × 350 mm</p></div><div><div class="heading35"><span>{{ $t.model }}</span><span>{{ $t.height }}</span></div>
 {{ range slice "28-BF" "31-BF" }}<button data-pick="{{ . }}"><span>{{ . }}</span><span>{{ index (split (index site.Data.model_sizes .) " × ") 2 }}</span></button>{{ end }}</div></section></div>
 {{ end }}
-{{ partial "store/context.html" (dict "page" . "p" $p "t" $t "copy" $copy "pallet" $isPallet) }}
+{{ if $review }}
+  {{ partial "store/fit-check.html" (dict "p" $p "t" $t "r" $r) }}
+{{ else }}
+  {{ partial "store/context.html" (dict "page" . "p" $p "t" $t "copy" $copy "pallet" $isPallet) }}
+{{ end }}
 {{ $intro := .Params.detail_intro | default (index $copy "detailsMarkdown") | default .Params.detail_description }}
 {{ if or $p.s $intro }}
 <div class="sheet33"><section class="wrap spec">
@@ -97,31 +133,42 @@
     {{ range $.Params.specs_order }}{{ if not (in $keys .) }}{{ $keys = $keys | append . }}{{ end }}{{ end }}
     {{ range $key,$val := . }}{{ if not (in $keys $key) }}{{ $keys = $keys | append $key }}{{ end }}{{ end }}
     {{ range $key := $keys }}{{ if in (slice "static_load" "dynamic_load" "racking_load") $key }}{{ continue }}{{ end }}{{ with index $p.s $key }}<div class="tablerow"><dt>{{ i18n (printf "spec.label.%s" $key) | default (humanize $key) }}</dt><dd>{{ . }}</dd></div>{{ end }}{{ end }}
-    </dl></div>
+    </dl>{{ if and $review $p.s.steel_pipes }}<p class="tube-note">{{ $r.steel }}</p>{{ end }}</div>
   {{ end }}
   {{ with $draw }}<div class="drawing">
     <div class="between"><h2>{{ i18n "spec.label.dimensions" }}</h2><a href="{{ partial "image-url.html" . }}" class="textlink" data-zoom>{{ $t.zoom }}</a></div>
-    <a href="{{ partial "image-url.html" . }}" data-zoom>{{ partial "responsive-image.html" (dict "src" . "alt" $p.title "sizes" "(max-width:767px) 90vw, 44vw") }}</a>
+    <a href="{{ partial "image-url.html" . }}" data-zoom>{{ partial "responsive-image.html" (dict "src" . "alt" (printf "%s · %s" $p.title $r.drawing) "sizes" "(max-width:767px) 90vw, 44vw") }}</a>
   </div>{{ end }}
+  {{ if eq $p.id "3-runner_1210" }}
+  <div class="fork-info">
+    <div><h3>{{ $r.entry }}</h3><span>{{ $r.wh }}</span></div>
+    {{ range $row := site.Data.runner_openings.entries }}
+      <div><span>{{ .edge }} mm {{ $r.side }}</span><strong>{{ .width }} × {{ .height }} mm</strong></div>
+    {{ end }}
+  </div>
+  {{ end }}
   {{ with $intro }}<details class="spec-notes"><summary>{{ $t.support }}</summary>{{ $.RenderString (dict "display" "block") . }}</details>{{ end }}
 </section></div>
 {{ end }}
 {{ if $compare }}
 <section class="wrap related sizes compare33" id="comparison">
   <div class="lead33"><h2>{{ $t.compare }}</h2>
-    {{ if and (gt (len $series) 1) (gt (len $same) 1) }}<div class="switch33"><button data-compare="series" aria-pressed="true">{{ $t.series }}</button><button data-compare="same" aria-pressed="false">{{ $t.same }}</button></div>{{ end }}
+    {{ if and (gt (len $series) 1) (gt (len $same) 1) }}<div class="switch33"><button {{ if $review }}data-compare="same" aria-pressed="true">{{ $t.same }}</button><button data-compare="series" aria-pressed="false">{{ $t.series }}</button>{{ else }}data-compare="series" aria-pressed="true">{{ $t.series }}</button><button data-compare="same" aria-pressed="false">{{ $t.same }}</button>{{ end }}</div>{{ end }}
     <a class="textlink" href="{{ "/products/pallets/" | relLangURL }}">{{ $t.pallets }}</a>
   </div>
   <div class="choices33">{{ range $i, $set := slice $series $same }}{{ if gt (len $set) 1 }}
     <div data-set="{{ if $i }}same{{ else }}series{{ end }}">
       <p class="context33">{{ if $i }}{{ $p.size }} mm{{ else }}{{ if and (eq $.Language.Lang "en") $p.series }}{{ $p.series }}{{ else }}{{ $t.series }}{{ end }}{{ end }} · {{ len $set }}</p>
-      {{ partial "store/matrix.html" (dict "items" $set "current" $p.id "t" $t "images" $i) }}
+      {{ partial "store/matrix.html" (dict "items" $set "current" $p.id "t" $t "images" $i "kilograms" $review) }}
     </div>
   {{ end }}{{ end }}</div>
 </section>
 {{ else }}
 {{ if not $isPallet }}{{ partial "store/related.html" $p }}{{ end }}
 <nav class="wrap collection-links"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.LinkTitle }}</a><a href="{{ "/products/" | relLangURL }}">{{ i18n "view_all_products" }}</a></nav>
+{{ end }}
+{{ if $review }}
+  {{ partial "store/pallet-sheet.html" (dict "p" $p "t" $t "r" $r "draw" $draw) }}
 {{ end }}
 <dialog id="viewer" class="large" aria-label="{{ i18n "product_gallery" }}"><button class="close" data-close aria-label="{{ $t.close }}">×</button><div class="zoom"><div class="lightTitle">{{ $p.title }}</div><div class="canvas"><button data-scale aria-label="{{ $t.zoom }}"><img alt="{{ $p.title }}"></button></div><div class="lightTools"><button data-prev>‹ {{ i18n "pagination_previous" }}</button><button data-scale>{{ $t.zoom }}</button><button data-next>{{ i18n "pagination_next" }} ›</button></div></div></dialog>
 {{ end }}

@@ -7,6 +7,7 @@
   {{- with index . 0 -}}{{- $defaultLang = .Language.Lang -}}{{- end -}}
 {{- end -}}
 {{- range .Data.Pages }}
+  {{- if partial "empty-resource-section.html" . -}}{{- continue -}}{{- end -}}
   {{- $robots := .Params.robots | default "" -}}
   {{- $excludedKind := in (slice "taxonomy" "term") .Kind -}}
   {{- if and (ne .Language.Lang "zh") (not $excludedKind) (not (in $robots "noindex")) }}
@@ -14,7 +15,7 @@
   {{- $xDefaultURL := .Permalink -}}
   {{- if $defaultLang -}}
     {{- range .AllTranslations -}}
-      {{- if eq .Language.Lang $defaultLang -}}{{- $xDefaultURL = .Permalink -}}{{- end -}}
+      {{- if and (eq .Language.Lang $defaultLang) (not (partial "empty-resource-section.html" .)) -}}{{- $xDefaultURL = .Permalink -}}{{- end -}}
     {{- end -}}
   {{- end -}}
   {{- $images := slice -}}
@@ -42,6 +43,7 @@
     {{- end }}
     <xhtml:link rel="alternate" hreflang="x-default" href="{{ $xDefaultURL }}"/>
     {{- range where .AllTranslations "Language.Lang" "ne" "zh" }}
+      {{- if partial "empty-resource-section.html" . }}{{ continue }}{{ end }}
       {{- $hreflang := .Language.Locale | default .Language.Lang }}
     <xhtml:link rel="alternate" hreflang="{{ $hreflang }}" href="{{ .Permalink }}"/>
     {{- end }}

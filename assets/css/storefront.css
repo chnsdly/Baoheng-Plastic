@@ -543,3 +543,12 @@ footer .leg:first-child{margin:0}
 @media(prefers-reduced-motion:reduce){
   #cards .tile figure img,.wa-fab .wa-fab__btn{transition:none;transform:none}
 }
+
+/* Direct access to common footprints without publishing duplicate landing pages. */
+.quick-sizes{display:flex;align-items:center;gap:12px 4%;flex-wrap:wrap;border-top:1px solid var(--rule);padding:20px 0 36px}
+.quick-sizes>span{margin-right:auto;color:#595e61;font-size:15px}
+.quick-sizes a{display:inline-flex;align-items:center;gap:18px;min-height:44px;font-size:17px;letter-spacing:-.02em}
+.quick-sizes .ic{width:18px;height:18px;color:var(--r)}
+.quick-sizes a:hover,.contact-details__value a:hover{color:var(--r)}
+.contact-details__value a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#949798}
+@media(max-width:767px){.quick-sizes{display:grid;grid-template-columns:1fr;gap:0;padding:18px 0 28px}.quick-sizes>span{margin-bottom:8px}.quick-sizes a{justify-content:space-between;border-bottom:1px solid var(--rule)}}

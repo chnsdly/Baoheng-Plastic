@@ -48,11 +48,11 @@
     <div class="container contact-details__grid">
       <article class="contact-details__card">
         <p class="contact-details__label">{{ i18n "email" }}</p>
-        <p class="contact-details__value">{{ .Site.Params.contact_email }}</p>
+        <p class="contact-details__value"><a href="mailto:{{ .Site.Params.contact_email }}">{{ .Site.Params.contact_email }}</a></p>
       </article>
       <article class="contact-details__card">
         <p class="contact-details__label">{{ i18n "phone_whatsapp" }}</p>
-        <p class="contact-details__value">{{ .Site.Params.contact_phone }}</p>
+        <p class="contact-details__value"><a href="tel:{{ replaceRE "[^+0-9]" "" .Site.Params.contact_phone }}">{{ .Site.Params.contact_phone }}</a>{{ with .Site.Params.whatsapp }}{{ if and .enabled .phone }}<br><a href="https://wa.me/{{ .phone }}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>{{ end }}{{ end }}</p>
       </article>
       <article class="contact-details__card">
         <p class="contact-details__label">{{ i18n "address_title" }}</p>

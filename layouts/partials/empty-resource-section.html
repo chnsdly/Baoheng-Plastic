@@ -1,0 +1,6 @@
+{{- /* Keep legacy resource URLs usable, but list and index a section only once it has published articles. */ -}}
+{{- $fallback := "" -}}
+{{- if and .IsSection (eq .Section "resources") (not .RegularPagesRecursive) -}}
+  {{- $fallback = cond (eq .Path "/resources/case-studies") "cases" "guides" -}}
+{{- end -}}
+{{- return $fallback -}}

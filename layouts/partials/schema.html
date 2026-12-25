@@ -119,6 +119,24 @@
 {{- if $pageImage }}{{- $page = merge $page (dict "primaryImageOfPage" (dict "@type" "ImageObject" "url" $pageImage)) -}}{{- end -}}
 {{- if not .IsHome }}{{- $page = merge $page (dict "breadcrumb" (dict "@id" (printf "%s#breadcrumb" .Permalink))) -}}{{- end -}}
 {{- if and .IsPage (eq .Section "resources") }}{{- $page = merge $page (dict "mainEntity" (dict "@id" (printf "%s#article" .Permalink))) -}}{{- end -}}
+{{- if and .IsPage (eq .Section "products") -}}
+  {{- $item := partialCached "store/item.html" . .RelPermalink -}}
+  {{- if or $item.variant (and (strings.HasPrefix .Path "/products/pallets/") (eq $item.size "1200 × 1000")) -}}
+    {{- $productID := printf "%s#product" .Permalink -}}
+    {{- $page = merge $page (dict "mainEntity" (dict "@id" $productID)) -}}
+    {{- $attrs := slice -}}
+    {{- $lang := index site.Data.storefront .Language.Lang -}}
+    {{- range $field := slice "static" "dynamic" "racking" -}}
+      {{- with index $item.s (printf "%s_load" $field) -}}
+        {{- $attrs = $attrs | append (dict "@type" "PropertyValue" "name" (index $lang $field) "value" (partial "store/load-kg.html" .) "unitText" "kg") -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $attrs = $attrs | append (dict "@type" "PropertyValue" "name" (i18n "spec.label.dimensions") "value" $item.s.dimensions) -}}
+    {{- $entity := dict "@type" "Product" "@id" $productID "name" $item.title "description" $desc "url" .Permalink "manufacturer" (dict "@id" $orgID) "image" (slice (partial "image-url.html" $item.cover)) "material" $item.s.material "additionalProperty" $attrs -}}
+    {{- with $item.code }}{{ $entity = merge $entity (dict "model" .) }}{{ end -}}
+    {{- $graph = $graph | append $entity -}}
+  {{- end -}}
+{{- end -}}
 {{- $graph = $graph | append $page -}}
 
 {{- if not .IsHome -}}

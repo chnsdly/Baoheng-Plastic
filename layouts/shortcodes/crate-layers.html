@@ -1,0 +1,47 @@
+{{- /* Plan view in millimetres. Both diagrams use the same scale. */ -}}
+{{- $perLayer := .Get "unit" -}}
+<figure class="crate-layers" style="margin:2rem 0;padding:1.3rem 0;border-block:1px solid var(--rule,#d8d9d7);color:var(--k,#222324)">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1.5rem 2rem">
+    {{- range $spec := slice (dict "model" "1208" "depth" 800 "last" 2 "color" "#454d56") (dict "model" "1210" "depth" 1000 "last" 3 "color" "#125488") }}
+      <div style="min-width:0">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:.25rem .75rem;flex-wrap:wrap">
+          <strong style="font-size:1.18rem">{{ $spec.model }}</strong>
+          <span style="font-size:.92rem;color:#505458">1200 × {{ $spec.depth }} mm</span>
+        </div>
+        <svg viewBox="-6 -6 1212 1012" aria-hidden="true" focusable="false" style="display:block;width:100%;height:auto;margin:.7rem 0">
+          <g transform="translate(0 {{ div (sub 1000 $spec.depth) 2 }})">
+            {{- range $row, $count := slice 2 $spec.last }}
+              {{- $width := div 1200 $count -}}
+              {{- $height := cond (eq $count 3) 600 400 -}}
+              {{- range $col := seq $count }}
+                {{- $x := add (mul (sub $col 1) $width) (div $width 2) -}}
+                {{- $y := add (mul $row 400) (div $height 2) -}}
+                <g transform="translate({{ $x }} {{ $y }})">
+                  <g{{ if eq $count 3 }} transform="rotate(90)"{{ end }}>
+                    <rect x="-300" y="-200" width="600" height="400" fill="{{ $spec.color }}" stroke="#fff" stroke-width="12"/>
+                    <rect x="-264" y="-164" width="528" height="328" rx="10" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="6"/>
+                    <path d="M-264 -47V47 M264 -47V47" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+                  </g>
+                  <text y="46" fill="#fff" font-family="Arial,sans-serif" font-size="132" font-weight="700" text-anchor="middle">{{ add (mul $row 2) $col }}</text>
+                </g>
+              {{- end }}
+            {{- end }}
+            <rect width="1200" height="{{ $spec.depth }}" fill="none" stroke="{{ $spec.color }}" stroke-width="6"/>
+          </g>
+        </svg>
+        <div style="display:flex;justify-content:center;gap:.2rem .6rem;align-items:baseline;flex-wrap:wrap;text-align:center">
+          <strong style="font-size:1.35rem;line-height:1.25;white-space:nowrap">2 + {{ $spec.last }} = {{ add 2 $spec.last }}</strong>
+          <span style="font-size:.9rem;color:#505458">{{ $perLayer }}</span>
+        </div>
+      </div>
+    {{- end }}
+  </div>
+  <figcaption style="margin-top:1.35rem;display:grid;grid-template-columns:1.55rem 1fr;gap:.65rem;align-items:start;text-align:left;font-size:1rem;line-height:1.55;color:inherit">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="var(--r,#c43222)" stroke-width="2">
+      <path d="M3 20v-5A9 9 0 0 1 12 6h8m-5-5 5 5-5 5"/>
+    </svg>
+    <div>{{ .Get "note" }}
+      <a href="{{ "/products/pallets/rackable-plastic-pallets/3-runner_1210/" | relLangURL }}" style="display:block;width:fit-content;margin-top:.55rem;color:var(--r,#c43222);font-weight:600;text-decoration:underline;text-underline-offset:.2em">{{ .Get "link" }}</a>
+    </div>
+  </figcaption>
+</figure>

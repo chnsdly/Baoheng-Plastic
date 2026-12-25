@@ -13,14 +13,13 @@ author: "Baoheng Plastic"
 
 Con cajas de plástico de 600 × 400 mm, un palé de 1200 × 800 mm admite cuatro cajas por capa en una distribución ideal. Uno de 1200 × 1000 mm admite cinco si se permiten ambas orientaciones. La [guía de dimensiones de Didak Injection](https://www.didak.eu/en/expertise/knowledge-base/the-euronorm-for-crates-en-4147-explained) muestra esa relación modular. Son cantidades geométricas con dimensiones exteriores exactas, sin huecos ni salientes.
 
-## Dibuje las dos distribuciones
+{{< crate-layers
+  unit="cajas por capa"
+  note="Para colocar cinco cajas en el palé 1210, gire 90° las tres de la segunda fila. Compruebe la superficie útil y la holgura con las cajas llenas."
+  link="Ver el palé 1210 de tres patines"
+>}}
 
-Tome el lado de 1200 mm del palé como el ancho de cada fila.
-
-- En 1200 × 800 mm, haga dos filas con dos cajas cada una, con el lado de 600 mm a lo largo de la fila. Cada fila ocupa 400 mm de fondo, por lo que 2 × 400 = 800 mm. Caben 4 cajas por capa.
-- En 1200 × 1000 mm, haga una fila de dos cajas con el lado de 600 mm a lo largo de la fila y otra de tres cajas con el lado de 400 mm a lo largo de la fila. Los fondos de ambas filas son 400 y 600 mm, que suman 1000 mm. Caben 5 cajas por capa.
-
-Si todas las cajas deben tener la misma orientación, la distribución de cinco deja de ser posible. En 1200 × 1000 mm, con el lado de 600 mm a lo largo de la fila se mantienen 4 cajas por capa. Confirme qué caras necesitan quedar accesibles para el escaneo, las asas y la preparación de pedidos.
+Si las etiquetas o las asas deben quedar orientadas hacia el mismo lado, coloque cuatro cajas por capa, con el lado de 600 mm paralelo al borde de 1200 mm.
 
 ## Calcule cuántos palés necesita
 

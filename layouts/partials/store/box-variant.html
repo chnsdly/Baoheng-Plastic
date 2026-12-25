@@ -1,0 +1,8 @@
+{{- $v := .variant -}}
+<p class="summary">
+  {{ $v.note }} {{ $v.check }}
+  {{ with site.GetPage (path.Join .page.Parent.Path $v.other) }}
+    {{ $peer := partialCached "store/item.html" . .RelPermalink }}
+    <br><a class="textlink" href="{{ .RelPermalink }}">{{ printf $v.view $peer.code }} · {{ $peer.variant.caption }}</a>
+  {{ end }}
+</p>

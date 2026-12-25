@@ -1,0 +1,96 @@
+{
+  "models": {
+    "fpbss80a":   { "other": "fpbss80b",   "photo": "bar",  "check": "solid" },
+    "fpbss80b":   { "other": "fpbss80a",   "photo": "feet", "check": "solid" },
+    "fpbssdd80a": { "other": "fpbssdd80b", "photo": "bar",  "check": "door" },
+    "fpbssdd80b": { "other": "fpbssdd80a", "photo": "feet", "check": "door" },
+    "fpbvs80a":   { "other": "fpbvs80b",   "photo": "bar",  "check": "vented" },
+    "fpbvs80b":   { "other": "fpbvs80a",   "photo": "feet", "check": "vented" }
+  },
+  "text": {
+    "en": {
+      "bar": {
+        "caption": "Bottom bar shown in photo",
+        "note": "The photo shows a bar connecting the feet below the fork openings."
+      },
+      "feet": {
+        "caption": "Separate feet shown in photo",
+        "note": "The photo shows separate feet with open space beneath the fork openings."
+      },
+      "solid": "Before ordering, ask for the base drawing and clear fork opening dimensions for this model.",
+      "door": "Ask for the base drawing and confirm which side the door is on and the clear opening size for this model.",
+      "vented": "Ask for the base drawing and check the vent slot width against the smallest item you pack.",
+      "view": "View %s"
+    },
+    "zh": {
+      "bar": {
+        "caption": "图示底脚间有连接条",
+        "note": "主图中，进叉口下方有横条连接底脚。"
+      },
+      "feet": {
+        "caption": "图示底脚分开",
+        "note": "主图中，进叉口下方的底脚彼此分开，中间留空。"
+      },
+      "solid": "订购前请按完整型号索取底座图，核对进叉口的净宽和净高。",
+      "door": "请按完整型号索取底座图，并确认侧门所在箱面及门洞净尺寸。",
+      "vented": "请按完整型号索取底座图，并用最小装载件的尺寸核对通风孔宽度。",
+      "view": "查看 %s"
+    },
+    "fr": {
+      "bar": {
+        "caption": "Barre de liaison visible sur la photo",
+        "note": "Sur la photo, une barre relie les pieds sous les passages de fourches."
+      },
+      "feet": {
+        "caption": "Pieds séparés sur la photo",
+        "note": "Sur la photo, les pieds sont séparés et l’espace sous les passages de fourches est libre."
+      },
+      "solid": "Avant de commander, demandez le plan de la base et les dimensions utiles des passages de fourches pour cette référence.",
+      "door": "Pour cette référence, demandez le plan de la base et vérifiez le côté de la porte ainsi que les dimensions utiles de l’ouverture.",
+      "vented": "Demandez le plan de la base et comparez la largeur des fentes d’aération aux dimensions de la plus petite pièce à transporter.",
+      "view": "Voir %s"
+    },
+    "es": {
+      "bar": {
+        "caption": "La foto muestra una barra de unión",
+        "note": "En la foto se ve una barra que une los pies por debajo de las entradas de las horquillas."
+      },
+      "feet": {
+        "caption": "La foto muestra pies separados",
+        "note": "En la foto se ven los pies separados y el espacio libre bajo las entradas de las horquillas."
+      },
+      "solid": "Antes de hacer el pedido, solicite el plano de la base y las medidas libres de las entradas de las horquillas para este modelo.",
+      "door": "Solicite el plano de la base y confirme en qué lado está la puerta y cuánto mide el hueco libre en este modelo.",
+      "vented": "Solicite el plano de la base y compare el ancho de las ranuras de ventilación con las dimensiones de la pieza más pequeña que transportará.",
+      "view": "Ver %s"
+    },
+    "ru": {
+      "bar": {
+        "caption": "На фото видна нижняя перемычка",
+        "note": "На фото под проёмами для вил видна перемычка, соединяющая опоры."
+      },
+      "feet": {
+        "caption": "На фото видны отдельные опоры",
+        "note": "На фото видны отдельные опоры и свободное пространство под проёмами для вил."
+      },
+      "solid": "Перед заказом запросите чертёж основания и размеры проёмов для вил в свету именно для этой модели.",
+      "door": "Запросите чертёж основания и уточните, на какой стенке расположена дверца и каковы размеры её проёма в свету.",
+      "vented": "Запросите чертёж основания и сравните ширину вентиляционных прорезей с размерами самой мелкой детали в партии.",
+      "view": "Открыть %s"
+    },
+    "ko": {
+      "bar": {
+        "caption": "사진에 보이는 하부 연결대",
+        "note": "사진에서 포크 삽입구 아래의 연결대가 받침발을 잇고 있습니다."
+      },
+      "feet": {
+        "caption": "사진에 보이는 분리된 받침발",
+        "note": "사진에서 포크 삽입구 아래의 받침발이 서로 떨어져 있고 그 사이가 비어 있습니다."
+      },
+      "solid": "주문 전에 해당 모델의 하부 도면을 요청하고 포크 삽입구의 유효 폭과 높이를 확인하세요.",
+      "door": "해당 모델의 하부 도면을 요청하고 어느 면에 문이 있는지, 문을 열었을 때 유효 폭과 높이가 얼마인지 확인하세요.",
+      "vented": "해당 모델의 하부 도면을 요청하고 통풍구 폭을 적재할 물품 중 가장 작은 물품의 치수와 비교하세요.",
+      "view": "%s 보기"
+    }
+  }
+}

@@ -48,6 +48,10 @@
   {{ end }}
   {{ $script := resources.Get "js/storefront.js" | minify | fingerprint }}
   <script src="{{ $script.RelPermalink }}" defer></script>
+  {{ if and .IsPage (eq .Section "products") (eq (partialCached "store/item.html" . .RelPermalink).size "1200 × 1000") (strings.HasPrefix .Path "/products/pallets/") }}
+    {{ $reviewJS := resources.Get "js/pallet-review.js" | minify | fingerprint }}
+    <script src="{{ $reviewJS.RelPermalink }}" defer></script>
+  {{ end }}
 </body>
 
 </html>

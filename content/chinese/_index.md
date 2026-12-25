@@ -1,5 +1,6 @@
 ---
 title: "Baoheng Plastic"
+seo_title: "塑料托盘与周转箱生产厂家 | 山东宝恒塑业 Baoheng"
 description: "宝恒塑业生产塑料托盘、围板箱、周转筐、大型容器和垃圾桶，适用于仓储、物流及工业搬运。"
 
 home_hero:

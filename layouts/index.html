@@ -30,6 +30,12 @@
     <div class="legend32"><span class="figure32">01 / 04</span><span class="caption32" aria-live="polite">{{ $t.pallets }}</span><div class="cycle">{{ range slice -1 1 }}<button data-step="{{ . }}" aria-label="{{ if lt . 0 }}{{ i18n "pagination_previous" }}{{ else }}{{ i18n "pagination_next" }}{{ end }}">{{ partial "store/icon.html" "next" }}</button>{{ end }}</div></div>
   </div>
 </section>
+<nav class="wrap quick-sizes" aria-label="{{ (index site.Data.pallet_review .Language.Lang).sizes }}">
+  <span>{{ (index site.Data.pallet_review .Language.Lang).sizes }} (mm)</span>
+  {{ range slice "1200 × 1000" "1200 × 800" "1100 × 1100" }}
+    <a href="{{ $pallets }}?footprint={{ . | urlquery }}">{{ . }} {{ partial "store/icon.html" "right" }}</a>
+  {{ end }}
+</nav>
 <section class="editor" id="industries"><div class="wrap">
   <div class="kicker">{{ $t.uses }}</div><div class="between morehome35"><h2>{{ $t.inuse }}</h2><a class="textlink" href="{{ "/industries/" | relLangURL }}">{{ $t.alluses }}</a></div>
   {{ $scenes := slice }}

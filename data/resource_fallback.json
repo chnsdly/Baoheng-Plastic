@@ -1,0 +1,38 @@
+{
+  "links": {
+    "guides": [
+      "/resources/insights/2605-plastic-pallet-rfq-specification-checklist",
+      "/resources/buying-guides/261222-600x400-crate-plastic-pallet-layout",
+      "/resources/buying-guides/261205-pallet-box-internal-dimensions-rigid-parts"
+    ],
+    "cases": [
+      "/industries",
+      "/resources/buying-guides/261204-1200x1000-plastic-pallet-3-runner-vs-perimeter-base",
+      "/manufacturing"
+    ]
+  },
+  "en": {
+    "guides": "For a quote, tell us the product, dimensions, quantity and destination. These guides cover pallet selection, crate layouts and pallet box sizing.",
+    "cases": "No customer case studies are public yet. Explore how to choose products for your industry, compare pallet bases and check our manufacturing process."
+  },
+  "fr": {
+    "guides": "Pour un devis, indiquez le produit, les dimensions, la quantité et la destination. Ces guides expliquent comment choisir une palette et dimensionner une caisse-palette.",
+    "cases": "Aucune étude de cas client n’est publiée pour le moment. Découvrez les applications par secteur, les types de palettes et nos contrôles qualité."
+  },
+  "es": {
+    "guides": "Para pedir presupuesto, indique el producto, las medidas, la cantidad y el destino. Estas guías le ayudarán a elegir palés y calcular el espacio para sus cajas.",
+    "cases": "Aún no hay casos de clientes publicados. Consulte las aplicaciones por sector, compare las bases de los palés y conozca nuestros controles de calidad."
+  },
+  "zh": {
+    "guides": "询价时请提供产品、尺寸、数量和收货地。以下指南介绍如何选托盘、计算每层能放多少筐，以及核对托盘箱内尺寸。",
+    "cases": "目前暂无公开的客户案例。您可以先查看行业应用、托盘底部结构对比和工厂质检流程。"
+  },
+  "ru": {
+    "guides": "Для расчёта цены укажите изделие, размеры, количество и место доставки. В руководствах ниже разбираем выбор поддона, раскладку ящиков и размеры контейнера.",
+    "cases": "Мы пока не публиковали примеры проектов клиентов. Ознакомьтесь с отраслевыми решениями, сравнением оснований поддонов и этапами контроля качества."
+  },
+  "ko": {
+    "guides": "견적을 요청하실 때 제품, 규격, 수량과 배송지를 알려 주세요. 아래에서 팔레트 선택 기준, 상자 배치 방법과 팔레트 박스 내부 치수 확인 방법을 살펴보세요.",
+    "cases": "현재 공개된 고객 사례는 없습니다. 산업별 활용 방법, 팔레트 하부 구조 비교와 공장 품질 관리 절차를 확인해 보세요."
+  }
+}

@@ -1,0 +1,33 @@
+{{ $p := .p }}{{ $r := .r }}{{ $t := .t }}
+<section class="fit-panel" id="fit-check" aria-labelledby="fit-heading">
+  <div class="wrap fit-grid">
+    <div class="fit-copy">
+      <div class="kicker">{{ $r.check }}</div>
+      <h2 id="fit-heading">{{ $r.use }}</h2>
+      <p data-case-note>{{ $r.liftHint }}</p>
+      <a class="textlink" href="#comparison">{{ $t.compare }} {{ partial "store/icon.html" "right" }}</a>
+    </div>
+    <div class="fit-fields" data-note="{{ $r.message }}" data-invalid="{{ $r.invalid }}" data-within="{{ $r.within }}" data-over="{{ $r.over }}" data-missing="{{ $r.noRack }}">
+      <div class="fit-options" role="group" aria-labelledby="fit-heading">
+        {{ range $case := slice (slice "dynamic" "lift") (slice "racking" "rack") (slice "static" "floor") }}
+          {{ $mode := index $case 0 }}{{ $key := index $case 1 }}
+          {{ $kg := partial "store/load-kg.html" (index $p.s (printf "%s_load" $mode)) }}
+          <button type="button" data-use-case="{{ $mode }}" data-hint="{{ index $r (printf "%sHint" $key) }}" data-limit="{{ if $kg }}{{ $kg }}{{ end }}" data-rating="{{ index $t $mode }}" aria-pressed="{{ eq $mode "dynamic" }}">{{ index $r $key }}</button>
+        {{ end }}
+      </div>
+      <div class="fit-measures">
+        <label>{{ $r.weight }}<span><input data-mass inputmode="numeric" type="text" maxlength="24" placeholder="{{ $r.optional }}" aria-label="{{ $r.weight }} (kg)" aria-describedby="fit-outcome">kg</span></label>
+        <label hidden>{{ $r.span }}<span><input data-span inputmode="numeric" type="text" maxlength="24" placeholder="{{ $r.optional }}" aria-label="{{ $r.span }} (mm)" aria-describedby="fit-outcome">mm</span></label>
+      </div>
+      <div class="fit-outcome" id="fit-outcome" aria-live="polite" aria-atomic="true">
+        <span>{{ $r.reference }}</span>
+        <strong data-fit-limit></strong>
+        <p data-fit-result data-state="empty"></p>
+      </div>
+      <div class="fit-send">
+        <a href="{{ "/selection-support/" | relLangURL }}?product={{ $p.title | urlquery }}" data-help data-request-fit class="btn">{{ $r.request }} {{ partial "store/icon.html" "right" }}</a>
+        <small>{{ $r.requestHint }}</small>
+      </div>
+    </div>
+  </div>
+</section>

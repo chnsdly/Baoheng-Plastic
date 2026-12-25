@@ -1,0 +1,10 @@
+{{- /* Only exact catalog ratings in metric tonnes are eligible for conversion. */ -}}
+{{- $kg := 0 -}}
+{{- if . -}}
+  {{- if not (findRE "^[0-9]+([.][0-9]{1,3})? t$" .) -}}
+    {{- errorf "Expected a single rating in tonnes, received %q" . -}}
+  {{- else -}}
+    {{- $kg = int (math.Round (mul (float (strings.TrimSuffix " t" .)) 1000)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $kg -}}

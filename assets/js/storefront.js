@@ -166,6 +166,7 @@
         if (options.length) page.searchParams.set("model", code);
         url.searchParams.set("text", [wa.dataset.waIntro, product, dimensions, page.href].filter(Boolean).join("\n"));
         chat.href = url.href;
+        all("[data-wa-product]", detail).forEach(a => a.href = url.href);
       }
       all("[data-help], [data-quote]").forEach(link => {
         const url = new URL(link.href);
@@ -174,6 +175,9 @@
         link.href = url;
       });
     }
+    clicks("[data-wa-product]", () => {
+      try { (window.dataLayer = window.dataLayer || []).push({event:"WhatsAppOpen", placement:"product"}); } catch (_) {}
+    });
     if (!options.length) setReference(detail.dataset.code, detail.dataset.dims);
     const cover = one("img", main);
     const firstSource = {src:cover.src, srcset:cover.getAttribute("srcset")};
@@ -202,6 +206,7 @@
         if (index || initial.has("model") || new URL(location.href).searchParams.has("model")) save({model});
         syncLanguages({model});
       } else {
+        image.alt = [product,el.dataset.picName || el.dataset.shared].filter(Boolean).join(" · ");
         mark("[data-pic]", el, "aria-current");
         if (caption) {
           caption.hidden = !el.dataset.shared;
@@ -218,6 +223,7 @@
     });
     const canvas = one(".canvas", viewer);
     function show(src, label = product) {
+      if (!options.length && choices[index]?.dataset.picName) label += " · " + choices[index].dataset.picName;
       if (!options.length && choices[index]?.dataset.shared) label += " · " + choices[index].dataset.shared;
       one("button", canvas).classList.remove("zoomed");
       one("img", canvas).src = src;

@@ -62,9 +62,17 @@
 {{- end -}}
 {{- $title := $name -}}
 {{- if $code }}{{ $title = printf "%s · %s" $name $code }}{{ end -}}
+{{- /* These three pairs share the same listed ratings. Describe only the visible
+      base in each model's own hero and dimension photos, never infer a rating. */ -}}
+{{- $variant := dict -}}
+{{- with index site.Data.box_variants.models $id -}}
+  {{- $text := index site.Data.box_variants.text $.Language.Lang -}}
+  {{- $variant = merge (index $text .photo) (dict "check" (index $text .check) "other" .other "view" $text.view) -}}
+  {{- $title = printf "%s · %s" $code $name -}}
+{{- end -}}
 {{- $uses := slice -}}
 {{- range $key,$tag := dict "food" "Food Grade" "pharma" "Pharmaceutical" "spill" "Spill Control" "print" "Printing & Packaging" "egg" "Egg Handling" "export" "Export Pallets" -}}
   {{- if in $tags $tag }}{{ $uses = $uses | append $key }}{{ end -}}
 {{- end -}}
 {{- $kind := $ref.Params.product_kind | default "model" -}}
-{{- return (dict "page" . "title" $title "code" $code "photos" $ref.Params.showcase_gallery "id" $id "cover" $cover "type" $type "kind" $kind "name" $name "label" $label "s" $s "raw" $raw "size" $size "height" $height "base" $base "handling" $handling "uses" $uses "method" $method "deck" $deck "series" $ref.Params.product_series "models" ($ref.Params.product_showcase.items | default slice)) -}}
+{{- return (dict "page" . "title" $title "code" $code "variant" $variant "photos" $ref.Params.showcase_gallery "id" $id "cover" $cover "type" $type "kind" $kind "name" $name "label" $label "s" $s "raw" $raw "size" $size "height" $height "base" $base "handling" $handling "uses" $uses "method" $method "deck" $deck "series" $ref.Params.product_series "models" ($ref.Params.product_showcase.items | default slice)) -}}

@@ -13,14 +13,13 @@ author: "Baoheng Plastic"
 
 For 600 × 400 mm plastic crates, a 1200 × 800 mm pallet can fit four crates per layer in an ideal layout. A 1200 × 1000 mm pallet can fit five when both crate orientations are permitted. [Didak Injection's crate sizing guide](https://www.didak.eu/en/expertise/knowledge-base/the-euronorm-for-crates-en-4147-explained) illustrates the same modular dimensions. These are geometric counts for exact outside dimensions with no gaps or overhang.
 
-## Draw the two layer patterns
+{{< crate-layers
+  unit="crates per layer"
+  note="To fit five on the 1210, rotate the three crates in the second row 90°. Check the usable deck area and clearance with filled crates."
+  link="View the 1210 three-runner pallet"
+>}}
 
-Measure along the 1200 mm side of the pallet as the row width.
-
-- On 1200 × 800 mm, use two rows, each containing two crates with their 600 mm sides along the row. Each row is 400 mm deep, so 2 × 400 = 800 mm. This gives 4 crates per layer.
-- On 1200 × 1000 mm, use one row of two crates with their 600 mm sides along the row and another row of three crates with their 400 mm sides along the row. The row depths are 400 and 600 mm, adding to 1000 mm. This gives 5 crates per layer.
-
-If all crates must face the same direction, the five-crate layout no longer works. On the 1200 × 1000 mm deck, the uniform orientation with the 600 mm side along the row gives 4 crates per layer. Confirm which sides need to be accessible for scanning, handles and picking before selecting the pattern.
+If labels or handles must all face the same way, plan for four crates per layer with the 600 mm sides along the 1200 mm edge.
 
 ## Compare the resulting pallet count
 

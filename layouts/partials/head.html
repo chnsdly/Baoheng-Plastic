@@ -40,7 +40,12 @@
   {{- $descriptionText = truncate 160 $descriptionText -}}
 {{- end -}}
 {{- $description := $descriptionText -}}
+{{- $emptyResource := partial "empty-resource-section.html" . -}}
+{{- if $emptyResource -}}
+  {{- $description = index .Site.Data.resource_fallback .Language.Lang $emptyResource -}}
+{{- end -}}
 {{- $pageTitle := $displayTitle | default .Site.Title | plainify -}}
+{{- if .IsHome -}}{{- $pageTitle = $title -}}{{- end -}}
 {{- $pageURL := .Permalink -}}
 {{- $resourcePageNumber := 1 -}}
 {{- $resourceOffset := 0 -}}
@@ -72,7 +77,7 @@
 {{- end -}}
 
 {{- $robots := .Params.robots | default (cond (in (slice "taxonomy" "term") .Kind) "noindex, follow" "index, follow") -}}
-{{- if eq .Language.Lang "zh" -}}
+{{- if or $emptyResource (eq .Language.Lang "zh") -}}
   {{- $robots = "noindex, follow" -}}
 {{- end -}}
 {{- if and (not (in $robots "noindex")) (not (in $robots "max-image-preview")) -}}
@@ -86,7 +91,11 @@
   {{- $support := resources.Get "scss/support.scss" | toCSS -}}
   {{- $style = slice $style $support | resources.Concat "css/content.css" -}}
 {{- end -}}
+{{- if and .IsPage (eq .Section "products") -}}
+  {{- $style = slice $style (resources.Get "css/storefront.css") (resources.Get "css/product-review.css") | resources.Concat "css/site-product.css" -}}
+{{- else -}}
 {{- $style = slice $style (resources.Get "css/storefront.css") | resources.Concat (cond $article "css/site-article.css" "css/site.css") -}}
+{{- end -}}
 {{- if hugo.IsProduction -}}
   {{- $style = $style | minify | fingerprint -}}
 {{- end -}}
@@ -105,6 +114,7 @@
 {{- end }}
 
 {{- /* hreflang */ -}}
+{{- if not $emptyResource -}}
 {{- $xDefaultURL := .Permalink -}}
 {{- $defaultLang := "" -}}
 {{- with .Site.Sites -}}
@@ -115,23 +125,27 @@
 {{- if and $defaultLang .IsTranslated -}}
   {{- with where .AllTranslations "Language.Lang" $defaultLang -}}
     {{- with index . 0 -}}
+      {{- if not (partial "empty-resource-section.html" .) -}}
       {{- $translationURL := .Permalink -}}
       {{- if and (gt $resourcePageNumber 1) (gt (len .RegularPagesRecursive) $resourceOffset) -}}
         {{- $translationURL = printf "%spage/%d/" .Permalink $resourcePageNumber -}}
       {{- end -}}
       {{- $xDefaultURL = $translationURL -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
 <link rel="alternate" hreflang="x-default" href="{{ $xDefaultURL }}">
 {{- range where .AllTranslations "Language.Lang" "ne" "zh" -}}
   {{- /* An alternate page must exist in that locale. */ -}}
+  {{- if partial "empty-resource-section.html" . -}}{{- continue -}}{{- end -}}
   {{- if and (gt $resourcePageNumber 1) (le (len .RegularPagesRecursive) $resourceOffset) -}}{{- continue -}}{{- end -}}
   {{- $translationURL := .Permalink -}}
   {{- if gt $resourcePageNumber 1 -}}
     {{- $translationURL = printf "%spage/%d/" .Permalink $resourcePageNumber -}}
   {{- end -}}
 <link rel="alternate" hreflang="{{ .Language.Locale | default .Language.Lang }}" href="{{ $translationURL }}">
+{{- end -}}
 {{- end -}}
 
 {{- if .IsHome }}
