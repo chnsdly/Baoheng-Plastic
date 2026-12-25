@@ -6,7 +6,7 @@ robots: "noindex, follow"
 ---
 
 Fecha efectiva: 2025-12-16
-Última actualización: 2026-08-12
+Última actualización: 2026-12-26
 
 Esta Política de privacidad explica cómo Baoheng Plastic recopila y procesa información personal enviada a través del sitio web, formularios en línea, formularios de clientes potenciales de Facebook/Meta y comunicaciones relacionadas.
 
@@ -62,11 +62,11 @@ Si envió información mediante Facebook/Meta Lead Ads y desea eliminar los dato
 
 ## 12. Contacto
 
-Empresa: Shandong Baoheng Plastic Co., Ltd.
+Empresa: {{< param legal_name >}}
 
 Correo electrónico: sales@baohengplastic.com
 
-Dirección: Xianghe Industrial Park, Linyi City, Shandong, China
+Dirección: {{< param contact_address >}}
 
 ## 13. Cambios
 

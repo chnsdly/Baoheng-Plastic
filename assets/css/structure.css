@@ -40,7 +40,17 @@
 .end-grid a:not(.btn):not(.wa-fab__btn):hover,.end-legal a:hover{color:white;text-decoration:underline;text-underline-offset:5px}
 .end-sales .btn{margin-top:16px;min-height:44px;padding:10px 18px;text-align:center}
 .end-legal{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#bfc2c5;font-size:12px;padding:20px 0 24px;border-top:1px solid #ffffff30}
-.end-legal a{padding:5px 0;color:inherit}
+.end-roles{display:grid;gap:5px;min-width:0;color:#d1d3d5;font-size:13px;line-height:1.55}
+.end-roles p{margin:0;overflow-wrap:anywhere;text-wrap:pretty}
+.end-roles span{color:#fff;font-weight:500}
+.end-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.end-legal a{padding:3px 0;color:inherit}
+@media(max-width:840px){
+ .end-legal{flex-direction:column;align-items:stretch}
+ .end-roles{gap:12px}
+ .end-roles span{display:block;margin-bottom:2px}
+ .end-meta{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 14px;padding-top:10px}
+}
 .wa-fab{position:fixed;z-index:12;bottom:max(18px,env(safe-area-inset-bottom))}
 .wa-fab[data-side=right]{right:max(18px,env(safe-area-inset-right))}
 .wa-fab[data-side=left]{left:max(18px,env(safe-area-inset-left))}

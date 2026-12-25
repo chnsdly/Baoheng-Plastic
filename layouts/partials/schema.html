@@ -71,7 +71,7 @@
   "url" .Site.BaseURL
   "logo" $orgLogo
 -}}
-{{- with $orgParams.legalName }}{{- $org = merge $org (dict "legalName" .) -}}{{- end -}}
+{{- with .Site.Params.legal_name }}{{- $org = merge $org (dict "legalName" .) -}}{{- end -}}
 {{- with $orgParams.foundingDate }}{{- $org = merge $org (dict "foundingDate" .) -}}{{- end -}}
 {{- with ($orgParams.telephone | default .Site.Params.contact_phone) }}{{- $org = merge $org (dict "telephone" .) -}}{{- end -}}
 {{- with ($orgParams.email | default .Site.Params.contact_email) }}{{- $org = merge $org (dict "email" .) -}}{{- end -}}

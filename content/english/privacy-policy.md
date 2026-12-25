@@ -6,8 +6,8 @@ robots: "noindex, follow"
 ---
 
 Effective Date: 2025-12-16
-Last Updated: 2026-08-12
-This Privacy Policy explains how Shandong Baoheng Plastic Co., Ltd. (“we”, “us”, “our”) collects and processes personal information via our website, online forms, Facebook/Meta Lead Ads (Instant Forms), and related communications.
+Last Updated: 2026-12-26
+This Privacy Policy explains how {{< param legal_name >}} (“we”, “us”, “our”) collects and processes personal information via our website, online forms, Facebook/Meta Lead Ads (Instant Forms), and related communications.
 
 1. Information We Collect
 
@@ -153,11 +153,11 @@ We will verify your identity and process your request within a reasonable timefr
 
 For questions or requests regarding this Policy:
 
-Company: Shandong Baoheng Plastic Co., Ltd.
+Company: {{< param legal_name >}}
 
 Email: sales@baohengplastic.com
 
-Address: Xianghe Industrial Park, Linyi City, Shandong, China
+Address: {{< param contact_address >}}
 
 13. Changes to This Policy
 

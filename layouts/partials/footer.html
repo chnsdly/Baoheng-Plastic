@@ -4,7 +4,7 @@
     <div class="end-grid">
       <div class="end-identity">
         <a class="end-logo" href="{{ site.Home.RelPermalink }}"><img width="342" height="73" loading="lazy" alt="Baoheng Plastic" src="{{ (resources.Get "images/brand/logo.png").RelPermalink }}"></a>
-        <address>{{ site.Params.contact_address }}</address>
+        <address lang="en">{{ site.Params.contact_address }}</address>
         <a class="end-action" href="{{ "/manufacturing/" | relLangURL }}">{{ $t.factory }} {{ partial "store/icon.html" "right" }}</a>
       </div>
       <nav aria-label="{{ i18n "products" }}">
@@ -29,8 +29,14 @@
       </div>
     </div>
     <div class="end-legal">
-      <span>© {{ now.Year }} {{ site.Params.legal_name }}</span>
-      <a href="{{ "/privacy-policy/" | relLangURL }}">{{ i18n "privacy_policy" }}</a>
+      <div class="end-roles">
+        <p><span>{{ $t.manufacturingRole }}</span> <bdi lang="en">{{ site.Params.legal_name }}</bdi></p>
+        <p><span>{{ $t.exportRole }}</span> <bdi lang="en">{{ site.Params.export_legal_name }}</bdi></p>
+      </div>
+      <div class="end-meta">
+        <span>© {{ now.Year }} {{ site.Params.company_name }}</span>
+        <a href="{{ "/privacy-policy/" | relLangURL }}">{{ i18n "privacy_policy" }}</a>
+      </div>
     </div>
   </div>
 </footer>

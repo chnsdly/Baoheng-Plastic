@@ -6,9 +6,9 @@ robots: "noindex, follow"
 ---
 
 生效日期：2025-12-16
-最后更新：2026-08-12
+最后更新：2026-12-26
 
-本隐私政策说明 Shandong Baoheng Plastic Co., Ltd.（以下简称“我们”）如何通过网站、在线表单、Facebook/Meta Lead Ads 表单以及相关沟通收集和处理个人信息。
+本隐私政策说明 {{< param legal_name >}}（以下简称“我们”）如何通过网站、在线表单、Facebook/Meta Lead Ads 表单以及相关沟通收集和处理个人信息。
 
 ## 1. 我们收集的信息
 
@@ -62,11 +62,11 @@ robots: "noindex, follow"
 
 ## 12. 联系我们
 
-公司：Shandong Baoheng Plastic Co., Ltd.
+公司：{{< param legal_name >}}
 
 邮箱：sales@baohengplastic.com
 
-地址：Xianghe Industrial Park, Linyi City, Shandong, China
+地址：{{< param contact_address >}}
 
 ## 13. 政策更新
 
