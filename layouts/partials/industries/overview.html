@@ -12,7 +12,7 @@
     {{ range $i, $item := .Params.items }}
       <a class="sector-card" href="{{ partial "menu-url.html" (dict "url" .url) }}">
         <div class="sector-scene">
-          {{ partial "responsive-image.html" (dict "src" .image "alt" "" "widths" (slice 320 480 640 880) "sizes" "(max-width:550px) 34vw, (max-width:1020px) 45vw, 23vw" "loading" (cond (lt $i 4) "eager" "lazy")) }}
+          {{ partial "responsive-image.html" (dict "photo" true "src" .image "alt" "" "widths" (slice 240 360 480 640 880) "sizes" "(max-width:550px) 34vw, (max-width:1020px) 45vw, 23vw" "loading" (cond (lt $i 4) "eager" "lazy")) }}
         </div>
         <div>
           <h2>{{ .title }}{{ partial "store/icon.html" "right" }}</h2>

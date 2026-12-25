@@ -247,9 +247,14 @@ body form.lead-form :is(input,textarea):focus-visible{box-shadow:0 1px var(--r);
 #results[data-cat="3"] #cards .tile figure{padding:5%}
 #results[data-cat="3"] #cards .tile .data{min-height:36px}
 
-#cards [data-key="food_white_1210"] figure,.mainproduct[data-model="food_white_1210"] .galmain{background:#eceff1}
-#cards [data-key="food_white_1210"] figure img,.mainproduct[data-model="food_white_1210"] .galmain img{mix-blend-mode:normal;filter:drop-shadow(0 5px 5px #1a304119)}
-#cards [data-key="660l-waste"] figure img,.mainproduct[data-model="660l-waste"] .galmain img{mix-blend-mode:normal}
+/* Full-bleed photographs and annotated originals need no inner matte. */
+.mainproduct:is([data-model^="1210-fpb"],[data-model="30l-waste"],[data-model="50l-waste"],[data-model="660l-waste"],[data-model="food_white_1210"]) .galmain{
+  padding:0;overflow:hidden
+}
+.mainproduct:is([data-model^="1210-fpb"],[data-model="30l-waste"],[data-model="50l-waste"],[data-model="660l-waste"],[data-model="food_white_1210"]) .galmain img{
+  display:block;aspect-ratio:4/3;max-height:none;height:auto;filter:none;mix-blend-mode:normal;transform:none
+}
+.series35:is([data-model="drying-trays"],[data-model="rectangular-container"]) .galmain{background:#070707}
 .variants65 :is(button,.heading35){display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .variants65 :is(button,.heading35) span:last-child{text-align:right}
 .variants65 button{font-size:14px;line-height:1.5}
@@ -391,7 +396,7 @@ body form.lead-form :is(input,textarea):focus-visible{box-shadow:0 1px var(--r);
  .family-banner{right:-6%;height:auto;max-width:none;width:57%;inset-block:50% auto;transform:translateY(-50%)}
 }
 .plant32:has(.steps32 button:first-child[aria-pressed="true"]) .factoryphoto img{
- transform:scale(2.16);transform-origin:57% 15%;object-position:50% 28%;filter:saturate(.7) contrast(1.09)
+ transform:scale(1.32);transform-origin:53% 10%;object-position:50% 19%;filter:saturate(.91) contrast(1.03)
 }
 .factoryphoto img{filter:saturate(.83) contrast(1.04)}
 @media (prefers-reduced-motion:reduce){.product-art .family-photo{transition:none}}

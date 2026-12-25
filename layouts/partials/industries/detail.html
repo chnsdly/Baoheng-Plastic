@@ -12,7 +12,7 @@
           <a class="textlink" href="{{ $contactURL }}">{{ i18n "product_selection_support" }}</a>
         </div>
       </div>
-      {{ partial "responsive-image.html" (dict "src" .image "alt" "" "widths" (slice 480 768 1024) "sizes" "(max-width:780px) 94vw, 44vw" "loading" "eager" "fetch" "high") }}
+      {{ partial "responsive-image.html" (dict "photo" true "src" .image "alt" "" "widths" (slice 480 768 1024 1366 1600) "sizes" "(max-width:780px) 94vw, 44vw" "loading" "eager" "fetch" "high") }}
     </header>
   {{ end }}
   <section id="industry-products">
@@ -20,8 +20,9 @@
     <div class="sector-products">
       {{ range .Params.recommended_products }}
         <a class="sector-card" href="{{ partial "menu-url.html" (dict "url" .url) }}">
-          <div class="sector-sample{{ if in .image "/crate-box/" }} sector-sample--dark{{ else if in .image "1210-white-hero" }} sector-sample--grey{{ end }}">
-            {{ partial "responsive-image.html" (dict "src" .image "alt" "" "widths" (slice 320 480 640 880) "sizes" "(max-width:680px) 35vw, 28vw") }}
+          {{ $frame := partialCached "store/catalog-frame.html" .image .image }}
+          <div class="sector-sample{{ if in .image "/crate-box/" }} sector-sample--dark{{ end }}{{ if $frame }} sector-sample--framed{{ end }}" {{ with $frame }}style="{{ . | safeCSS }}"{{ end }}>
+            {{ partial "responsive-image.html" (dict "photo" true "src" .image "alt" "" "widths" (slice 240 360 480 640 880) "sizes" "(max-width:680px) 35vw, 28vw") }}
           </div>
           <div>
             <h3>{{ .title }}{{ partial "store/icon.html" "right" }}</h3>

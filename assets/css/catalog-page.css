@@ -45,10 +45,17 @@
 #cards .tile .data{border-color:var(--rule);gap:2px;font-size:14px;color:var(--k);line-height:1.5}
 #cards .tile .data em{font-size:.96em;color:var(--m)}
 #cards .tile .data .matched-load{font-weight:600;color:var(--r)}
-#results #cards figure.photo-card{padding:0}
-#results #cards figure.photo-card img{object-fit:cover}
-#results[data-cat="2"] #cards figure{background:#202225}
-#results[data-cat="2"] #cards figure img{mix-blend-mode:screen}
+/* Catalogue crops never affect the source image or the technical drawing. */
+#results #cards .tile figure.photo-card{padding:0;background:#f5f6f6;isolation:isolate}
+#results #cards .tile figure.photo-card img{
+  object-fit:contain;clip-path:var(--frame);translate:var(--offset);scale:var(--fit);filter:none
+}
+#results #cards :is([data-key="100l-waste"],[data-key="120l-waste"],[data-key="240l-waste"],[data-key="1100l-waste"]) figure.photo-card img{mix-blend-mode:multiply}
+#cards [data-key="nine-leg_1008"] figure img{scale:1.1;translate:1.8% -1%}
+#cards [data-key="nine-leg_1111"] figure img{scale:1.15;translate:-2% -1%}
+#cards [data-key="nine-leg_1311"] figure img{scale:.89}
+#results[data-cat="2"] #cards figure{background:#1f2123;isolation:isolate}
+#results[data-cat="2"] #cards figure img{mix-blend-mode:lighten}
 
 /* Tables retain the same emphasis and number alignment as the grid. */
 #results :is(.catalog-table,#model-list table){font-size:15px;font-variant-numeric:tabular-nums}

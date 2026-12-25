@@ -43,3 +43,19 @@ disableKinds = ['rss']
     direction = 'ltr'
     weight = 10
     contentDir = 'content/korean'
+
+# Opt in to Hugo's responsive pipeline without moving the public originals.
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static/images"
+  target = "assets/photo-source"
+  files = [
+    "visuals-11.jpg",
+    "products/waste/1100l-waste-hero.jpg",
+    "resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp",
+    "resources/2639-spill-containment-pallet-selection-checks.webp",
+    "resources/260821-produce-crate-precooling-ventilation.jpg",
+    "resources/260731-reefer-pallet-airflow-release.webp"
+  ]

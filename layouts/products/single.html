@@ -23,7 +23,7 @@
   <div class="media">
     {{ with $gallery }}
       <a class="galmain" data-zoom href="{{ partial "image-url.html" (index . 0) }}" aria-label="{{ $t.zoom }}">
-        {{ partial "responsive-image.html" (dict "src" (index . 0) "alt" $p.title "sizes" "(max-width:767px) 93vw, 48vw" "loading" "eager" "fetch" "high") }}
+        {{ partial "responsive-image.html" (dict "photo" true "widths" (slice 360 480 640 768 1024) "src" (index . 0) "alt" $p.title "sizes" "(max-width:767px) 93vw, (min-width:1600px) 700px, 45vw" "loading" "eager" "fetch" "high") }}
         <span>{{ partial "store/icon.html" "zoom" }}</span>
       </a>
       {{ if and (not $models) (gt (len .) 1) }}
@@ -126,7 +126,7 @@
   {{ end }}
   {{ with $draw }}<div class="drawing">
     <div class="between"><h2>{{ i18n "spec.label.dimensions" }}</h2><a href="{{ partial "image-url.html" . }}" class="textlink" data-zoom>{{ $t.zoom }}</a></div>
-    <a href="{{ partial "image-url.html" . }}" data-zoom>{{ partial "responsive-image.html" (dict "src" . "alt" (printf "%s · %s" $p.title $r.drawing) "sizes" "(max-width:767px) 90vw, 44vw") }}</a>
+    <a href="{{ partial "image-url.html" . }}" data-zoom>{{ partial "responsive-image.html" (dict "photo" true "widths" (slice 360 480 640 768 1024) "src" . "alt" (printf "%s · %s" $p.title $r.drawing) "sizes" "(max-width:767px) 90vw, 44vw") }}</a>
   </div>{{ end }}
   {{ if eq $p.id "3-runner_1210" }}
   <div class="fork-info">

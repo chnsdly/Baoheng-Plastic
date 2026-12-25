@@ -14,10 +14,10 @@
         </div>
       </div>
       <div>
-        {{ partial "responsive-image.html" (dict
+        {{ partial "responsive-image.html" (dict "photo" true
           "src" .Params.featured_image "alt" $profile.alt "class" "works-press"
           "sizes" "(min-width: 1540px) 665px, (min-width: 901px) 44vw, 92vw"
-          "widths" (slice 480 768 1024 1320) "loading" "eager" "fetch" "high") }}
+          "widths" (slice 480 768 1024 1320 1600) "loading" "eager" "fetch" "high") }}
         <nav class="works-index" aria-label="{{ $t.factory }}">
           <a href="#molding"><span>01</span>{{ $t.molding }}</a>
           <a href="#checks"><span>02</span>{{ $t.checks }}</a>
@@ -37,7 +37,7 @@
       <div class="works-methods">
         {{ range .Params.processes.items }}
           <div>
-            {{ partial "responsive-image.html" (dict
+            {{ partial "responsive-image.html" (dict "photo" true
               "src" .image "alt" .alt
               "sizes" "(min-width: 1540px) 422px, (min-width: 761px) 28vw, 92vw"
               "widths" (slice 420 640 860)) }}
@@ -76,7 +76,7 @@
             {{ range .points }}<li>{{ . }}</li>{{ end }}
           </ul>
         </div>
-        {{ partial "responsive-image.html" (dict
+        {{ partial "responsive-image.html" (dict "photo" true
           "src" "/images/visuals-311.jpg" "alt" .alt
           "sizes" "(min-width: 1540px) 665px, (min-width: 901px) 44vw, 92vw"
           "widths" (slice 480 760 960 1200)) }}

@@ -52,7 +52,7 @@
   {{ if and (not $pallets) (or (gt (len $items) 1) (eq $cat 2)) }}
     {{ partial "store/compare-models.html" (dict "items" $items "t" $t "title" $title "cat" $cat) }}
   {{ end }}
-  <div class="list" id="cards">{{ range $items }}{{ partial "store/card.html" . }}{{ end }}</div>
+  <div class="list" id="cards">{{ range $index, $item := $items }}{{ partial "store/card.html" (merge $item (dict "early" (lt $index 2))) }}{{ end }}</div>
   {{ if $pallets }}
     <div id="spec-view" hidden>
       {{ $standard := slice }}{{ $special := slice }}

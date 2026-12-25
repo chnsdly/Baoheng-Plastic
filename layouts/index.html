@@ -75,22 +75,22 @@
       </dl>
       <p class="model-rating-note">{{ if eq $item.raw.steel_pipes "Supported" }}{{ $r.steelIntro }}{{ else if $item.s.racking_load }}{{ $r.rackNote }}{{ else }}{{ $r.noRack }}{{ end }}</p>
       <a class="textlink" href="{{ .RelPermalink }}">{{ $t.see }}</a></div>
-      <a class="object" href="{{ .RelPermalink }}">{{ partial "responsive-image.html" (dict "src" .Params.featured_image "alt" .Title "sizes" "(max-width:767px) 92vw, 48vw") }}</a>
+      <a class="object" href="{{ .RelPermalink }}">{{ partial "responsive-image.html" (dict "photo" true "src" .Params.featured_image "alt" .Title "sizes" "(max-width:767px) 92vw, 48vw") }}</a>
     </div>
   {{ end }}{{ end }}
 </section>
 <section class="plant32" id="manufacturing">
   {{ $processImages := slice }}
   {{ $processAlts := slice $works.profile.alt (index $works.quality.steps 0).title $works.shipping.alt }}
-  {{ range $i, $path := slice "images/brand/plant.webp" "images/brand/resin.webp" "images/visuals-311.jpg" }}
+  {{ range $i, $path := slice "photo-source/visuals-11.jpg" "images/brand/resin.webp" "images/visuals-311.jpg" }}
     {{ $photo := resources.Get $path }}
     {{ $variants := slice }}
     {{ $fallback := "" }}
-    {{ range slice 480 768 1024 1320 }}
+    {{ range slice 480 768 1024 1320 1600 2048 }}
       {{ if le . $photo.Width }}
-        {{ $variant := $photo.Resize (printf "%dx webp q82" .) }}
-        {{ $fallback = $variant.RelPermalink }}
-        {{ $variants = $variants | append (printf "%s %dw" $fallback .) }}
+        {{ $variant := $photo.Resize (printf "%dx webp q87" .) }}
+        {{ if le . 1320 }}{{ $fallback = $variant.RelPermalink }}{{ end }}
+        {{ $variants = $variants | append (printf "%s %dw" $variant.RelPermalink .) }}
       {{ end }}
     {{ end }}
     {{ if lt $photo.Width 768 }}
@@ -100,7 +100,7 @@
     {{ $processImages = $processImages | append (dict "src" $fallback "set" (delimit $variants ", ") "alt" (index $processAlts $i)) }}
   {{ end }}
   <div class="factoryphoto">
-    {{ with index $processImages 0 }}<img loading="lazy" decoding="async" src="{{ .src }}" srcset="{{ .set }}" sizes="(max-width:767px) 100vw, 55vw" alt="{{ .alt }}">{{ end }}
+    {{ with index $processImages 0 }}<img loading="lazy" decoding="async" src="{{ .src }}" srcset="{{ .set }}" sizes="(max-width:767px) 125vw, (min-width:1600px) 1100px, 69vw" alt="{{ .alt }}">{{ end }}
     <div class="credit32">{{ $works.profile.location }}</div>
   </div>
   <div class="plantbody"><div class="kicker">{{ $t.factory }}</div><h2>{{ $t.inside }}</h2>

@@ -1,0 +1,23 @@
+{{- /* Frame only the matching original, never a replacement with the same name.
+       Coordinates are in source pixels. Keep dimensioned galleries intact. */ -}}
+{{- $style := "" -}}
+{{- $image := partial "image-resource.html" (dict "src" .) -}}
+{{- with index site.Data.catalog_framing $image.path -}}
+  {{- $frame := . -}}
+  {{- $original := $image.resource -}}
+  {{- if not $original -}}
+    {{- $original = resources.Get (replace $image.path "images/" "photo-source/" 1) -}}
+  {{- end -}}
+  {{- with $original -}}
+    {{- if eq (crypto.SHA256 .Content) $frame.sha256 -}}
+      {{- $points := slice -}}
+      {{- range $frame.frame -}}
+        {{- $x := div (mul 100.0 (index . 0)) $original.Width -}}
+        {{- $y := div (mul 100.0 (index . 1)) $original.Height -}}
+        {{- $points = $points | append (printf "%.2f%% %.2f%%" $x $y) -}}
+      {{- end -}}
+      {{- $style = printf "--frame:polygon(%s);--fit:%v;--offset:%v%% %v%%" (delimit $points ",") $frame.scale $frame.x $frame.y -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $style -}}

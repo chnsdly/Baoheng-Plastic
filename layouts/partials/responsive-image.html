@@ -13,7 +13,19 @@
 {{- $imageData := partial "image-resource.html" (dict "src" $src) -}}
 {{- $orig := $imageData.resource -}}
 
+{{- $photo := .photo | default false -}}
+{{- if and $photo (not $imageData.isRemote) -}}
+  {{- if eq $imageData.path "images/brand/plant.webp" -}}
+    {{- $orig = resources.Get "photo-source/visuals-11.jpg" -}}
+  {{- else if and (not $orig) (strings.HasPrefix $imageData.path "images/") -}}
+    {{- $orig = resources.Get (replace $imageData.path "images/" "photo-source/" 1) -}}
+  {{- end -}}
+{{- end -}}
+
 {{- if $orig -}}
+  {{- if and $photo (le $orig.Width 1200) -}}
+    {{- $widths = $widths | append $orig.Width -}}
+  {{- end -}}
   {{- $widths = sort (uniq $widths) -}}
   {{- $finalWidths := slice -}}
   {{- range $widths -}}
@@ -30,8 +42,8 @@
   {{- $largest := $orig -}}
   {{- range $finalWidths -}}
     {{- $img := $orig -}}
-    {{- if not (and (eq . $orig.Width) (eq $orig.MediaType.SubType "webp") (strings.HasPrefix $imageData.path "images/brand/")) -}}
-      {{- $img = $orig.Resize (printf "%dx webp q82" .) -}}
+    {{- if not (and (eq . $orig.Width) (eq $orig.MediaType.SubType "webp") (or $photo (strings.HasPrefix $imageData.path "images/brand/"))) -}}
+      {{- $img = $orig.Resize (printf "%dx webp q%d" . (cond $photo 87 82)) -}}
     {{- end -}}
     {{- $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
     {{- $largest = $img -}}
