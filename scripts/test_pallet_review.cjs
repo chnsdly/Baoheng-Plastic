@@ -180,6 +180,24 @@ async function checkDraft(page, product) {
   await page.locator("#fit-check [data-span]").fill("950");
   assert.equal(await fit(), draft);
   await close();
+
+  // A tube preference requests a quote. It is not evidence of a rated load.
+  const group = page.locator("#fit-check .fit-steel");
+  const pick = choice => group.locator('input[value="' + choice + '"]');
+  assert.ok(await pick("advise").isChecked());
+  const rating = await page.locator("[data-fit-limit]").textContent();
+  const label = choice => group.locator('input[value="' + choice + '"] + span').innerText();
+  for (const choice of ["noTubes", "tubes", "advise"]) {
+    await pick(choice).check();
+    const visible = await label(choice);
+    assert.equal(await page.locator("[data-fit-limit]").textContent(), rating);
+    assert.ok((await page.locator("[data-print-use] p").textContent()).includes(visible));
+    const current = await fit();
+    assert.equal(current, draft.replace(await label("advise"), visible));
+    assert.ok(current.includes(visible));
+    await close();
+  }
+  await pick("tubes").check();
 }
 
 async function checkPrint(page, product) {
@@ -240,10 +258,11 @@ async function checkLanguage(browser, lang) {
     assert.equal(await detail.getAttribute("data-model"), missingRack);
     await checkRatings(detail.locator(".reference-loads dd"), [2000,700,null], "nine-leg");
     await checkRatings(page.locator(".pallet-print .print-stats b"), [2000,700,null], "nine-leg print");
+    assert.equal(await page.locator(".fit-steel").count(), 0);
     await checkFit(page, true);
     await checkWidths(page, "missing rack rating");
     assert.deepEqual(errors, []);
-    console.log(lang + " · load boundaries, missing rack data, 8 same-size models, fork openings, inquiry drafts, print and 390/1440px · OK");
+    console.log(lang + " · load boundaries, missing rack data, 8 same-size models, fork openings, tube requests, inquiry drafts, print and 390/1440px · OK");
   } catch (error) {
     console.error(lang, page.url(), errors);
     throw error;

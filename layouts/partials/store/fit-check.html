@@ -19,6 +19,17 @@
         <label>{{ $r.weight }}<span><input data-mass inputmode="numeric" type="text" maxlength="24" placeholder="{{ $r.optional }}" aria-label="{{ $r.weight }} (kg)" aria-describedby="fit-outcome">kg</span></label>
         <label hidden>{{ $r.span }}<span><input data-span inputmode="numeric" type="text" maxlength="24" placeholder="{{ $r.optional }}" aria-label="{{ $r.span }} (mm)" aria-describedby="fit-outcome">mm</span></label>
       </div>
+      {{ if eq $p.raw.steel_pipes "Supported" }}
+        <fieldset class="fit-steel" aria-describedby="steel-hint">
+          <legend>{{ $r.steelChoice }}</legend>
+          <div>
+            {{ range $choice := slice "advise" "noTubes" "tubes" }}
+              <label><input type="radio" name="steel" value="{{ $choice }}" {{ if eq $choice "advise" }}checked{{ end }}><span>{{ index $r $choice }}</span></label>
+            {{ end }}
+          </div>
+          <small id="steel-hint">{{ $r.steelHint }}</small>
+        </fieldset>
+      {{ end }}
       <div class="fit-outcome" id="fit-outcome" aria-live="polite" aria-atomic="true">
         <span>{{ $r.reference }}</span>
         <strong data-fit-limit></strong>

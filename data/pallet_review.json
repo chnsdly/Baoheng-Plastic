@@ -28,7 +28,7 @@
     "entry": "Fork openings shown in the drawing",
     "side": "side",
     "wh": "Width × height",
-    "steel": "Steel tubes are optional. Confirm the tube layout and pallet weight for the quoted configuration.",
+    "steel": "Steel tubes are optional. Pallet weight and load ratings depend on the number and position of the tubes. Confirm both for the quoted configuration.",
     "quote": "What to include in your request",
     "terms": "Send quantity, destination and required delivery date. Ask us to confirm minimum order, sample availability and lead time for your configuration.",
     "proof": "Need evidence for approval? Request an underside photo, measured dimensions or a load test record for the exact configuration.",
@@ -39,7 +39,13 @@
     "note": "Catalog data for selection. Confirm the exact pallet, loading conditions and test evidence before ordering.",
     "view": "View product",
     "destination": "Destination",
-    "orderDetails": "Order details"
+    "orderDetails": "Order details",
+    "steelChoice": "Steel tube preference",
+    "advise": "Please advise",
+    "noTubes": "Without tubes",
+    "tubes": "With tubes",
+    "steelIntro": "Steel tubes are optional. The figures above are catalog values. Confirm capacity for your configuration and rack span.",
+    "steelHint": "Changing this preference does not recalculate the catalog ratings."
   },
   "zh": {
     "sizes": "托盘尺寸",
@@ -57,8 +63,8 @@
     "span": "支撑净跨",
     "optional": "选填",
     "reference": "目录参考值",
-    "over": "已超出该工况的目录载荷，请联系选型人员核对其他配置。",
-    "within": "未超过该项目录载荷，实际配置和工况仍需确认。",
+    "over": "货重已超过目录参考值，请提交工况，由我们核对其他配置。",
+    "within": "货重未超过目录参考值，仍需核对具体配置和使用条件。",
     "invalid": "请填写正整数。",
     "liftHint": "请核对货叉间距、进叉高度，并说明货物如何分布和固定。",
     "rackHint": "这里只对照货重。支撑净跨、摆放方向、载荷分布、上架时长和温度须另行核对。",
@@ -70,7 +76,7 @@
     "entry": "图示进叉口尺寸",
     "side": "侧",
     "wh": "宽 × 高",
-    "steel": "钢管可选配。实际钢管布置和托盘自重以报价所列配置为准。",
+    "steel": "钢管可选配。数量和位置会影响托盘自重与承载能力，请按报价配置核实各项参数。",
     "quote": "询价前准备哪些资料？",
     "terms": "请提供采购数量、目的地和期望到货时间。起订量、样品和交期按所选配置确认。",
     "proof": "内部审批需要佐证时，可询问对应配置的底面照片、实测尺寸或载荷试验记录。",
@@ -81,7 +87,13 @@
     "note": "本单用于初步选型。订购前请核实具体配置、载荷工况及对应试验依据。",
     "view": "查看产品",
     "destination": "交货地",
-    "orderDetails": "采购信息"
+    "orderDetails": "采购信息",
+    "steelChoice": "钢管配置偏好",
+    "advise": "请推荐",
+    "noTubes": "不加钢管",
+    "tubes": "加钢管",
+    "steelIntro": "可选配钢管。以上载荷为目录参考值，实际承载能力需结合配置和货架跨度核实。",
+    "steelHint": "选择用于询价，目录参考值不会随选项自动换算。"
   },
   "fr": {
     "sizes": "Format de palette",
@@ -112,7 +124,7 @@
     "entry": "Passages de fourches sur le plan",
     "side": "de côté",
     "wh": "Largeur × hauteur",
-    "steel": "Les tubes en acier sont en option. Confirmez leur disposition et le poids de la palette selon le devis.",
+    "steel": "Les tubes en acier sont en option. Leur nombre et leur position influent sur le poids et les charges admissibles. Vérifiez ces valeurs pour la configuration du devis.",
     "quote": "Éléments à préciser pour un devis",
     "terms": "Indiquez quantité, destination et date souhaitée. Demandez la quantité minimale, la disponibilité des échantillons et le délai selon la configuration.",
     "proof": "Pour valider la commande, demandez une photo du dessous, les dimensions mesurées ou un relevé d’essai pour cette configuration.",
@@ -123,7 +135,13 @@
     "note": "Données de présélection. Confirmez la configuration, les conditions de charge et les justificatifs d’essai avant commande.",
     "view": "Voir la palette",
     "destination": "Destination",
-    "orderDetails": "Détails de commande"
+    "orderDetails": "Détails de commande",
+    "steelChoice": "Renforts en acier souhaités",
+    "advise": "À définir ensemble",
+    "noTubes": "Sans tubes",
+    "tubes": "Avec tubes",
+    "steelIntro": "Tubes en acier en option. Les charges sont indicatives. Vérifiez la capacité selon la configuration et la portée entre appuis.",
+    "steelHint": "Le choix des renforts ne modifie pas les valeurs du catalogue."
   },
   "es": {
     "sizes": "Medidas del palé",
@@ -154,7 +172,7 @@
     "entry": "Entradas de horquilla en el plano",
     "side": "de lado",
     "wh": "Ancho × alto",
-    "steel": "Los tubos de acero son opcionales. Confirme su disposición y el peso del palé para la configuración cotizada.",
+    "steel": "Los tubos de acero son opcionales. Su cantidad y posición influyen en el peso y las cargas admisibles. Confirme estos datos para la configuración cotizada.",
     "quote": "Qué incluir en la solicitud",
     "terms": "Indique cantidad, destino y fecha de entrega deseada. Consulte el pedido mínimo, las muestras y el plazo para su configuración.",
     "proof": "Para la aprobación, solicite una foto de la base, medidas reales o un registro de ensayo de la configuración elegida.",
@@ -165,7 +183,13 @@
     "note": "Datos de preselección. Antes de comprar, confirme la configuración, las condiciones de carga y los ensayos.",
     "view": "Ver el producto",
     "destination": "Destino",
-    "orderDetails": "Datos del pedido"
+    "orderDetails": "Datos del pedido",
+    "steelChoice": "Preferencia de refuerzo",
+    "advise": "Pedir consejo",
+    "noTubes": "Sin tubos",
+    "tubes": "Con tubos de acero",
+    "steelIntro": "Los tubos de acero son opcionales. Las cargas son orientativas. Verifique la capacidad según la configuración y la distancia entre apoyos.",
+    "steelHint": "La opción elegida no modifica las cargas de referencia."
   },
   "ru": {
     "sizes": "Размер поддона",
@@ -196,7 +220,7 @@
     "entry": "Входы для вил по чертежу",
     "side": "сторона",
     "wh": "Ширина × высота",
-    "steel": "Стальные трубы доступны по запросу. Уточните их расположение и вес поддона для выбранной комплектации.",
+    "steel": "Дополнительно можно установить стальные трубы. Их количество и расположение влияют на массу поддона и допустимые нагрузки. Уточните значения для выбранной комплектации.",
     "quote": "Что указать в запросе",
     "terms": "Укажите количество, место и желаемую дату доставки. Уточните минимальную партию, доступность образцов и срок для выбранной комплектации.",
     "proof": "Для согласования запросите фото основания, результаты замеров или протокол испытаний выбранной комплектации.",
@@ -207,7 +231,13 @@
     "note": "Данные для подбора. До заказа уточните комплектацию, условия нагрузки и результаты испытаний.",
     "view": "Открыть страницу",
     "destination": "Место доставки",
-    "orderDetails": "Сведения о заказе"
+    "orderDetails": "Сведения о заказе",
+    "steelChoice": "Стальные трубы для усиления",
+    "advise": "Нужна рекомендация",
+    "noTubes": "Без труб",
+    "tubes": "С трубами",
+    "steelIntro": "Возможно усиление стальными трубами. Нагрузки указаны для справки. Уточните их для выбранной комплектации и пролёта между опорами.",
+    "steelHint": "Выбор усиления не меняет справочные значения нагрузок."
   },
   "ko": {
     "sizes": "팔레트 규격",
@@ -238,7 +268,7 @@
     "entry": "도면의 포크 삽입구",
     "side": "측면",
     "wh": "폭 × 높이",
-    "steel": "강관은 선택 사양입니다. 견적 사양에 맞는 강관 배치와 팔레트 무게를 확인하세요.",
+    "steel": "강관은 선택 사항입니다. 강관 수와 배치에 따라 팔레트 무게와 허용 하중이 달라집니다. 견적 사양에 맞는 수치를 확인하세요.",
     "quote": "견적 요청 시 필요한 정보",
     "terms": "수량, 도착지, 희망 납품일을 알려 주세요. 최소 주문 수량, 샘플 제공 여부와 납기는 사양에 따라 확인합니다.",
     "proof": "내부 검토에 필요한 해당 사양의 밑면 사진, 실측 치수 또는 하중 시험 기록을 요청하세요.",
@@ -249,6 +279,12 @@
     "note": "선정용 카탈로그 수치입니다. 주문 전 실제 사양, 하중 조건, 해당 시험 자료를 확인하세요.",
     "view": "제품 보기",
     "destination": "도착지",
-    "orderDetails": "구매 정보"
+    "orderDetails": "구매 정보",
+    "steelChoice": "강관 보강 방식",
+    "advise": "추천 요청",
+    "noTubes": "강관 미포함",
+    "tubes": "강관 포함",
+    "steelIntro": "강관 보강은 선택 사항입니다. 위 하중은 카탈로그 참고값입니다. 사양과 지지대 간격에 따른 허용 하중을 확인하세요.",
+    "steelHint": "보강 방식을 선택해도 카탈로그의 참고 하중은 바뀌지 않습니다."
   }
 }

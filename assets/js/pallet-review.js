@@ -6,6 +6,7 @@
   const modes = Array.from(panel.querySelectorAll("[data-use-case]"));
   const data = one(".fit-fields").dataset;
   const mass = one("[data-mass]"), span = one("[data-span]");
+  const steel = one(".fit-steel");
   const request = one("[data-request-fit]");
   const result = one("[data-fit-result]");
   const printable = document.querySelector("[data-print-use]");
@@ -39,11 +40,14 @@
     const details = [current.textContent.trim()];
     if (load) details.push(mass.closest("label").firstChild.textContent.trim() + " " + load + " kg");
     if (spacing) details.push(span.closest("label").firstChild.textContent.trim() + " " + spacing + " mm");
+    const preference = steel?.querySelector("input:checked");
+    if (preference) details.push(steel.querySelector("legend").textContent + " – " + preference.nextElementSibling.textContent);
     note = details.join(" · ");
-    printable.hidden = invalid || (!load && !spacing);
+    printable.hidden = invalid || (!load && !spacing && (!preference || preference.defaultChecked));
     printable.querySelector("p").textContent = note + (result.textContent ? " — " + result.textContent : "");
   }
   modes.forEach(btn => btn.addEventListener("click", () => { current = btn; refresh(); }));
+  steel?.addEventListener("change", refresh);
   for (const el of [mass,span]) el.addEventListener("input", refresh);
   refresh();
   request.addEventListener("click", event => {

@@ -17,7 +17,7 @@
   </div>
 </section>
 <section class="pallet-print" aria-label="{{ $r.title }}">
-  <div class="print-brand"><img alt="Baoheng Plastic" src="{{ (resources.Get "images/brand/logo.png").RelPermalink }}"><span>{{ $r.title }} · {{ $r.version }} 01</span></div>
+  <div class="print-brand"><img alt="Baoheng Plastic" src="{{ (resources.Get "images/brand/logo.png").RelPermalink }}"><span>{{ $r.title }} · {{ $r.version }} {{ if eq $p.raw.steel_pipes "Supported" }}02{{ else }}01{{ end }}</span></div>
   <h2>{{ $p.title }}</h2>
   <p>{{ $p.s.dimensions }} · {{ $p.s.material }} · {{ $p.s.process }} · {{ $p.s.weight }}</p>
   <div class="print-images">
@@ -28,7 +28,7 @@
     {{ $value := partial "store/load-kg.html" (index $p.s (printf "%s_load" $mode)) }}
     <div>{{ index $t $mode }}<b>{{ if $value }}{{ lang.FormatNumber 0 $value }} kg{{ else }}—{{ end }}</b></div>
   {{ end }}</div>
-  <p>{{ if $p.s.racking_load }}{{ $r.rackNote }}{{ else }}{{ $r.noRack }}{{ end }} {{ if $p.s.steel_pipes }}{{ $r.steel }}{{ end }}</p>
+  <p>{{ if $p.s.racking_load }}{{ $r.rackNote }}{{ else }}{{ $r.noRack }}{{ end }} {{ if eq $p.raw.steel_pipes "Supported" }}{{ $r.steel }}{{ end }}</p>
   {{ if eq $p.id "3-runner_1210" }}
     <h3>{{ $r.entry }} · {{ $r.wh }}</h3>
     <div class="print-clearance">{{ range site.Data.runner_openings.entries }}<span>{{ .edge }} mm {{ $r.side }} &nbsp; <b>{{ .width }} × {{ .height }} mm</b></span>{{ end }}</div>

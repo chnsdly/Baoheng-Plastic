@@ -82,7 +82,7 @@
     {{ end }}
     {{ if $p.variant }}{{ partial "store/box-variant.html" $p }}
     {{ else if $review }}
-      <p class="summary">{{ if $p.s.racking_load }}{{ $r.rackNote }}{{ else }}{{ $r.noRack }}{{ end }}</p>
+      <p class="summary">{{ if eq $p.raw.steel_pipes "Supported" }}{{ $r.steelIntro }}{{ else if $p.s.racking_load }}{{ $r.rackNote }}{{ else }}{{ $r.noRack }}{{ end }}</p>
     {{ else }}<p class="summary">{{ .Description | default (index $copy "hero") }}</p>{{ end }}
     <div class="actions product-actions">
       {{ partial "store/quote.html" . }}
@@ -133,7 +133,7 @@
     {{ range $.Params.specs_order }}{{ if not (in $keys .) }}{{ $keys = $keys | append . }}{{ end }}{{ end }}
     {{ range $key,$val := . }}{{ if not (in $keys $key) }}{{ $keys = $keys | append $key }}{{ end }}{{ end }}
     {{ range $key := $keys }}{{ if in (slice "static_load" "dynamic_load" "racking_load") $key }}{{ continue }}{{ end }}{{ with index $p.s $key }}<div class="tablerow"><dt>{{ i18n (printf "spec.label.%s" $key) | default (humanize $key) }}</dt><dd>{{ . }}</dd></div>{{ end }}{{ end }}
-    </dl>{{ if and $review $p.s.steel_pipes }}<p class="tube-note">{{ $r.steel }}</p>{{ end }}</div>
+    </dl>{{ if and $review (eq $p.raw.steel_pipes "Supported") }}<p class="tube-note">{{ $r.steel }}</p>{{ end }}</div>
   {{ end }}
   {{ with $draw }}<div class="drawing">
     <div class="between"><h2>{{ i18n "spec.label.dimensions" }}</h2><a href="{{ partial "image-url.html" . }}" class="textlink" data-zoom>{{ $t.zoom }}</a></div>
