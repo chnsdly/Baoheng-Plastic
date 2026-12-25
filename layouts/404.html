@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <section class="lost wrap">
+    <div>
+      <div class="kicker">404 &nbsp; / &nbsp; Baoheng Plastic</div>
+      <h1>{{ partial "missing-page-title.html" . }}</h1>
+      <div class="actions">
+        <a class="btn" href="{{ "/products/" | relLangURL }}">{{ i18n "products" }} {{ partial "store/icon.html" "right" }}</a>
+        <a class="textlink" href="{{ "/contact/" | relLangURL }}">{{ i18n "contact_us" }}</a>
+      </div>
+    </div>
+    <div>{{ partial "store/groups-nav.html" . }}</div>
+  </section>
+{{ end }}

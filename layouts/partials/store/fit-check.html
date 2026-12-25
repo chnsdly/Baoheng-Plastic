@@ -5,7 +5,7 @@
       <div class="kicker">{{ $r.check }}</div>
       <h2 id="fit-heading">{{ $r.use }}</h2>
       <p data-case-note>{{ $r.liftHint }}</p>
-      <a class="textlink" href="#comparison">{{ $t.compare }} {{ partial "store/icon.html" "right" }}</a>
+      {{ if .compare }}<a class="textlink" href="#comparison">{{ $t.compare }} {{ partial "store/icon.html" "right" }}</a>{{ end }}
     </div>
     <div class="fit-fields" data-note="{{ $r.message }}" data-invalid="{{ $r.invalid }}" data-within="{{ $r.within }}" data-over="{{ $r.over }}" data-missing="{{ $r.noRack }}">
       <div class="fit-options" role="group" aria-labelledby="fit-heading">
@@ -34,6 +34,8 @@
         <span>{{ $r.reference }}</span>
         <strong data-fit-limit></strong>
         <p data-fit-result data-state="empty"></p>
+        {{ $limits := partialCached "store/load-options.html" . $p.page.Language.Lang }}
+        <a class="fit-alternatives" data-label="{{ $r.alternatives }}" hidden href="{{ "/products/pallets/" | relLangURL }}" data-ratings="{{ $limits | jsonify }}" data-footprint="{{ $p.size }}"><span></span>{{ partial "store/icon.html" "right" }}</a>
       </div>
       <div class="fit-send">
         <a href="{{ "/selection-support/" | relLangURL }}?product={{ $p.title | urlquery }}" data-help data-request-fit class="btn">{{ $r.request }} {{ partial "store/icon.html" "right" }}</a>

@@ -2,12 +2,9 @@
 {{ $guideKey := index (dict "3-runner" "260925" "nine-leg" "260824" "perimeter-base" "261204-1200" "double-faced" "260826" "food" "261020" "spill" "261215" "print" "261105" "egg-tray-pallet-system" "260914" "blow-molding" "260807" "rectangular-tank" "261011" "drying-trays" "261117") $p.type }}
 {{ if eq $p.id "3-runner_1210" }}{{ $guideKey = "261204-1200" }}{{ end }}
 {{ if not $guideKey }}{{ $guideKey = cond (eq $p.kind "series") "260913" (cond (strings.HasPrefix .page.Path "/products/waste-bins") "261103" "261205") }}{{ end }}
-{{ with .page.Params.industry_gallery }}
-  {{ $scene := index . 0 }}
-  {{ if and (eq $p.base "runner") (ge (len .) 3) }}{{ $scene = index . 2 }}{{ end }}
-  {{ if eq $p.type "spill" }}{{ with $.page.Params.showcase_gallery }}{{ if gt (len .) 1 }}{{ $scene = index . 1 }}{{ end }}{{ end }}{{ end }}
+{{ with .scene }}
   <section class="wrap context35 {{ if not $.pallet }}seriesScene35{{ end }}">
-    <figure>{{ with $scene.image }}{{ partial "responsive-image.html" (dict "src" . "alt" $scene.alt "sizes" "(max-width:767px) 90vw, 45vw") }}{{ end }}<figcaption>{{ $t.reference }}</figcaption></figure>
+    <figure>{{ partial "responsive-image.html" (dict "src" . "alt" (printf "%s · %s" $p.page.Parent.LinkTitle $t.reference) "sizes" "(max-width:767px) 90vw, 45vw") }}<figcaption>{{ $t.reference }}</figcaption></figure>
     <div><div class="kicker">{{ $t.context }}</div><h2>{{ index (dict "runner" $t.rack "leg" $t.return "double" $t.stack "perimeter" $t.stackable) $p.base | default (index (dict "spill" $t.spill "food" $t.food "print" $t.print "blow-molding" $t.nest "foldable-crates" $t.fold) $p.type) | default $t.before }}</h2>
       <p>{{ index $.copy "form" | default $t.requirements }}</p>
       <div class="links35">{{ with site.GetPage "/resources/buying-guides" }}

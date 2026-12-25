@@ -147,6 +147,11 @@
   all("dialog").forEach(el => el.addEventListener("click", e => {
     if (e.target === el) el.close();
   }));
+  clicks("[data-wa] a, .sales-contact a[href^='https://wa.me/']", link => {
+    const placement = link.closest("[data-wa]") ? "fab" : "contact";
+    try { (window.dataLayer = window.dataLayer || []).push({event:"WhatsAppOpen", placement}); } catch (_) {}
+    try { if (window.fbq) window.fbq("trackCustom", "WhatsAppOpen", {placement}); } catch (_) {}
+  });
   const detail = one(".mainproduct"), main = one(".galmain");
   let product = detail?.dataset.product || "";
   if (main) {
@@ -208,6 +213,11 @@
       } else {
         image.alt = [product,el.dataset.picName || el.dataset.shared].filter(Boolean).join(" · ");
         mark("[data-pic]", el, "aria-current");
+        // Reveal the thumbnail without moving the page behind the open viewer.
+        const strip = el.parentElement;
+        const bounds = strip.getBoundingClientRect(), thumb = el.getBoundingClientRect();
+        if (thumb.left < bounds.left) strip.scrollLeft += thumb.left - bounds.left;
+        else if (thumb.right > bounds.right) strip.scrollLeft += thumb.right - bounds.right;
         if (caption) {
           caption.hidden = !el.dataset.shared;
           caption.textContent = el.dataset.shared || "";
@@ -222,10 +232,15 @@
       if (el) { choose(el); el.focus({preventScroll:true}); detail.scrollIntoView(); }
     });
     const canvas = one(".canvas", viewer);
+    const surface = one("button", canvas);
+    const swipeAction = "pan-y pinch-zoom";
+    let shown = 0;
     function show(src, label = product) {
-      if (!options.length && choices[index]?.dataset.picName) label += " · " + choices[index].dataset.picName;
-      if (!options.length && choices[index]?.dataset.shared) label += " · " + choices[index].dataset.shared;
-      one("button", canvas).classList.remove("zoomed");
+      if (!options.length && choices[shown]?.dataset.picName) label += " · " + choices[shown].dataset.picName;
+      if (!options.length && choices[shown]?.dataset.shared) label += " · " + choices[shown].dataset.shared;
+      surface.classList.remove("zoomed");
+      surface.style.touchAction = choices.length > 1 && shown >= 0 ? swipeAction : "";
+      all("[data-next],[data-prev]", viewer).forEach(b => b.hidden = choices.length < 2 || shown < 0);
       one("img", canvas).src = src;
       one("img", canvas).alt = label;
       one(".lightTitle", viewer).textContent = label;
@@ -233,26 +248,56 @@
     }
     clicks("[data-zoom]", (b,e) => {
       e.preventDefault();
-      const n = choices.findIndex(el => el.href === b.href);
-      if (n >= 0) index = n;
+      shown = b === main ? index : choices.findIndex(el => el.href === b.href);
       show(b.href);
     });
     clicks("[data-scale]", () => {
-      const zoomed = one("button", canvas).classList.toggle("zoomed");
+      const zoomed = surface.classList.toggle("zoomed");
+      surface.style.touchAction = !zoomed && choices.length > 1 && shown >= 0 ? swipeAction : "";
       canvas.scrollTo(zoomed ? (canvas.scrollWidth - canvas.clientWidth)/2 : 0, zoomed ? (canvas.scrollHeight - canvas.clientHeight)/2 : 0);
     });
     function advance(step) {
-      if (choices.length < 2) return;
+      if (choices.length < 2 || shown < 0) return;
       // Browsing a series in the lightbox must never commit a new order model.
-      index = (index + step + choices.length) % choices.length;
-      const next = choices[index];
+      shown = (shown + step + choices.length) % choices.length;
+      const next = choices[shown];
       if (options.length) show(next.href, original + " · " + next.dataset.option);
       else {
         choose(next);
         show(main.href);
       }
     }
-    all("[data-next],[data-prev]").forEach(b => b.hidden = choices.length < 2);
+    // Only a decisive one-finger horizontal swipe changes pictures. Leave
+    // vertical scrolling, pinch gestures and panning a zoomed photo native.
+    function swipe(el, move) {
+      let start;
+      el.addEventListener("touchstart", e => {
+        start = e.touches.length === 1 && !el.classList.contains("zoomed") ? e.touches[0] : null;
+      }, {passive:true});
+      el.addEventListener("touchmove", e => {
+        if (e.touches.length !== 1) start = null;
+        if (!start || !e.cancelable) return;
+        // Suppress horizontal flings that would consume the next tap.
+        const dx = Math.abs(e.touches[0].clientX - start.clientX);
+        const dy = Math.abs(e.touches[0].clientY - start.clientY);
+        if (dx > 10 && dx > dy * 1.5) e.preventDefault();
+      }, {passive:false});
+      el.addEventListener("touchcancel", () => { start = null; });
+      el.addEventListener("touchend", e => {
+        const from = start, to = e.changedTouches[0];
+        start = null;
+        if (!from || e.touches.length || from.identifier !== to.identifier) return;
+        const dx = to.clientX - from.clientX, dy = to.clientY - from.clientY;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        if (e.cancelable) e.preventDefault();
+        move(dx < 0 ? 1 : -1);
+      }, {passive:false});
+    }
+    if (choices.length > 1) swipe(surface, advance);
+    if (photos.length > 1 && !options.length) {
+      main.style.touchAction = swipeAction;
+      swipe(main, step => choose(photos[(index + step + photos.length) % photos.length]));
+    }
     clicks("[data-next]", () => advance(1));
     clicks("[data-prev]", () => advance(-1));
     viewer.addEventListener("keydown", e => {
@@ -279,11 +324,25 @@
     const drafts = new Map();
     const orderFields = ["qty", "application", "message"].filter(name => fields[name]);
     let draftKey = "", returnTarget;
-    function selectDraft(key) {
+    // Apply a search only when the buyer asks for help from an empty result.
+    // Keep each search draft in memory, including edits or a cleared message.
+    function searchNote(link) {
+      if (!link.closest(".catalog-empty")) return "";
+      const search = one("#filters [name=q], [name=catalogQuery]");
+      const parts = [one("main h1")?.textContent.trim()];
+      if (search?.value.trim()) {
+        parts.push(search.closest("label").firstChild.textContent.trim() + " · " + search.value.trim().slice(0, 300));
+      }
+      for (const field of all("#filters select")) {
+        if (field.value) parts.push(field.parentElement.firstChild.textContent.trim() + " " + field.selectedOptions[0].text);
+      }
+      return parts.filter(Boolean).join(" · ");
+    }
+    function selectDraft(key, note) {
       if (draftKey === key) return;
       if (draftKey) drafts.set(draftKey, orderFields.map(name => fields[name].value));
       const saved = drafts.get(key);
-      orderFields.forEach((name,i) => { fields[name].value = saved?.[i] ?? ""; });
+      orderFields.forEach((name,i) => { fields[name].value = saved?.[i] ?? (name === "message" ? note : ""); });
       const extra = one(".lead-extra",form);
       if (extra) extra.open = Boolean(fields.application?.value);
       draftKey = key;
@@ -296,7 +355,8 @@
       e.preventDefault();
       hideMenu();
       const help = link.hasAttribute("data-help");
-      selectDraft(JSON.stringify([product, help]));
+      const note = help ? searchNote(link) : "";
+      selectDraft(JSON.stringify([product, help, note]), note);
       fields.form_type.value = help ? "selection-support" : type;
       fields.intent.value = help ? "selection-support" : intent;
       if (product) {
@@ -396,6 +456,11 @@
   if (one("#model-list")) {
     const table = one("#model-list"), cards = one("#cards"), toggle = one("[data-display]");
     const q = one("[name=catalogQuery]"), rows = all("[data-family]", table);
+    const count = one("[data-match-count]");
+    const families = all(".tile", cards).map(card => {
+      const image = one("img", card), tag = one(".tag", card);
+      return {card, image, tag, href:card.href, src:image?.src, srcset:image?.getAttribute("srcset"), label:tag?.textContent};
+    });
     q.value = initial.get("q") || "";
     let compare = initial.get("view") === "table";
     function refresh() {
@@ -405,16 +470,31 @@
       let matchCount = 0;
       rows.forEach(row => {
         row.hidden = capacity ? row.dataset.family !== capacity[1] + "l-waste" : !matches(row.dataset);
-        if (!row.hidden) matchCount++;
-        if (!row.hidden && !found.has(row.dataset.family)) found.set(row.dataset.family, one("a",row).href);
+        if (row.hidden) return;
+        matchCount++;
+        const key = row.dataset.family;
+        if (!found.has(key)) found.set(key, []);
+        found.get(key).push(row);
       });
-      all(".tile", cards).forEach(card => {
-        if (!card.dataset.original) card.dataset.original = card.href;
-        card.hidden = !found.has(card.dataset.key);
-        card.href = (q.value.trim() && found.get(card.dataset.key)) || card.dataset.original;
+      families.forEach(({card, image, tag, href, src, srcset, label}) => {
+        const group = found.get(card.dataset.key);
+        card.hidden = !group;
+        const row = q.value.trim() && group?.[0];
+        const model = row?.dataset?.modelCode;
+        const match = model && group.length === 1 ? row.dataset : null;
+        card.href = match ? one("a", row).href : href;
+        if (tag) tag.textContent = match ? model + " · " + match.dims :
+          model ? count.dataset.label + " · " + group.length : label;
+        if (!image) return;
+        if (match?.previewSrc) {
+          image.removeAttribute("srcset");
+          if (image.src !== match.previewSrc) image.src = match.previewSrc;
+        } else {
+          if (srcset && !image.hasAttribute("srcset")) image.setAttribute("srcset", srcset);
+          if (image.src !== src) image.src = src;
+        }
       });
       one(".model-empty").hidden = !!found.size;
-      const count = one("[data-match-count]");
       count.textContent = q.value.trim() ? count.dataset.label + " · " + matchCount : "";
       table.hidden = !compare || !found.size;
       cards.hidden = compare || !found.size;

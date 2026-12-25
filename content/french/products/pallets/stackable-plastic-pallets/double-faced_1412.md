@@ -23,8 +23,6 @@ showcase_gallery:
     alt: "Palette en plastique double face – 1412 – photo du produit 2"
   - image: "/images/products/pallet/double-faced/showcase-2.jpg"
     alt: "Palette en plastique double face – 1412 – photo du produit 3"
-  - image: "/images/products/pallet/double-faced/showcase-3.jpg"
-    alt: "Palette en plastique double face – 1412 – photo du produit 4"
 
 specs:
   dimensions: "1400 × 1200 × 150 mm"

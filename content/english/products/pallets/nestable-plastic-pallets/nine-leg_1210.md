@@ -25,8 +25,6 @@ showcase_gallery:
     alt: "1210 open deck 9-leg plastic pallet showcase 2"
   - image: "/images/products/pallet/nine-leg/showcase-2.jpg"
     alt: "1210 open deck 9-leg plastic pallet showcase 3"
-  - image: "/images/products/pallet/nine-leg/showcase-3.jpg"
-    alt: "1210 open deck 9-leg plastic pallet showcase 3"
 
 
 specs:

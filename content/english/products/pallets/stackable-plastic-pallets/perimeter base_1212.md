@@ -23,8 +23,6 @@ showcase_gallery:
     alt: "1212 open deck perimeter-base plastic pallet showcase 2"
   - image: "/images/products/pallet/perimeter-base/showcase-2.jpg"
     alt: "1212 open deck perimeter-base plastic pallet showcase 3"
-  - image: "/images/products/pallet/perimeter-base/showcase-3.jpg"
-    alt: "1212 open deck perimeter-base plastic pallet showcase 4"
 
 specs:
   dimensions: "1200 × 1200 × 150 mm"

@@ -23,8 +23,6 @@ showcase_gallery:
     alt: "1212-BP-OD3R15 showcase 2"
   - image: "/images/products/pallet/double-faced/showcase-2.jpg"
     alt: "1212-BP-OD3R15 showcase 3"
-  - image: "/images/products/pallet/double-faced/showcase-3.jpg"
-    alt: "1212-BP-OD3R15 showcase 3"
 
 specs:
   dimensions: "1200 × 1200 × 150 mm"

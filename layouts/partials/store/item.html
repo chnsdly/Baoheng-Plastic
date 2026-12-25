@@ -75,4 +75,6 @@
   {{- if in $tags $tag }}{{ $uses = $uses | append $key }}{{ end -}}
 {{- end -}}
 {{- $kind := $ref.Params.product_kind | default "model" -}}
-{{- return (dict "page" . "title" $title "code" $code "variant" $variant "photos" $ref.Params.showcase_gallery "id" $id "cover" $cover "type" $type "kind" $kind "name" $name "label" $label "s" $s "raw" $raw "size" $size "height" $height "base" $base "handling" $handling "uses" $uses "method" $method "deck" $deck "series" $ref.Params.product_series "models" ($ref.Params.product_showcase.items | default slice)) -}}
+{{- /* A load check needs both handling and floor ratings. A missing rack rating remains unknown. */ -}}
+{{- $rated := and (strings.HasPrefix .Path "/products/pallets/") $raw.static_load $raw.dynamic_load true -}}
+{{- return (dict "rated" $rated "page" . "title" $title "code" $code "variant" $variant "photos" $ref.Params.showcase_gallery "id" $id "cover" $cover "type" $type "kind" $kind "name" $name "label" $label "s" $s "raw" $raw "size" $size "height" $height "base" $base "handling" $handling "uses" $uses "method" $method "deck" $deck "series" $ref.Params.product_series "models" ($ref.Params.product_showcase.items | default slice)) -}}

@@ -43,8 +43,6 @@ showcase_gallery:
     alt: "1008-网格九脚型塑料托盘 展示2"
   - image: "/images/products/pallet/nine-leg/showcase-2.jpg"
     alt: "1008-网格九脚型塑料托盘 展示3"
-  - image: "/images/products/pallet/nine-leg/showcase-3.jpg"
-    alt: "1008-网格九脚型塑料托盘 展示3"
 
 industry_gallery:
   - image: "/images/products/pallet/nine-leg/industry-1.jpg"

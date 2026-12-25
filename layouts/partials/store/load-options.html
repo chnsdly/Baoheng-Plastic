@@ -1,0 +1,12 @@
+{{- /* Same source as the catalogue filters. Only publish dimensions and ratings. */ -}}
+{{- $rows := slice -}}
+{{- range (site.GetPage "/products/pallets").RegularPagesRecursive -}}
+  {{- $item := partialCached "store/item.html" . .RelPermalink -}}
+  {{- if not $item.rated }}{{ continue }}{{ end -}}
+  {{- $values := dict "size" $item.size -}}
+  {{- range $mode := slice "dynamic" "racking" "static" -}}
+    {{- $values = merge $values (dict $mode (partial "store/load-kg.html" (index $item.s (printf "%s_load" $mode)))) -}}
+  {{- end -}}
+  {{- $rows = $rows | append $values -}}
+{{- end -}}
+{{- return $rows -}}

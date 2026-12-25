@@ -2,13 +2,13 @@
 {{ $pallets := "/products/pallets/" | relLangURL }}
 <header class="dark mast">
   <div class="header wrap">
-    <a class="brand" href="{{ .Site.Home.RelPermalink }}"><img alt="Baoheng Plastic" src="{{ (resources.Get "images/brand/logo.png").RelPermalink }}"></a>
+    <a class="brand" href="{{ .Site.Home.RelPermalink }}"><img alt="Baoheng Plastic" width="342" height="73" src="{{ (resources.Get "images/brand/logo.png").RelPermalink }}"></a>
     <nav class="nav" aria-label="{{ i18n "primary_navigation" }}">
-      <button data-drop="families" aria-controls="families" aria-expanded="false">{{ i18n "products" }}<span class="caret"></span></button>
-      <button data-drop="industry35" aria-controls="industry35" aria-expanded="false">{{ $t.industries }}<span class="caret"></span></button>
-      <a href="{{ "/manufacturing/" | relLangURL }}">{{ $t.factory }}</a>
-      <a href="{{ "/resources/" | relLangURL }}">{{ i18n "resources" }}</a>
-      <a href="{{ "/about/" | relLangURL }}">{{ $t.about }}</a>
+      <button data-drop="families"{{ if eq .Section "products" }} aria-current="location"{{ end }} aria-controls="families" aria-expanded="false">{{ i18n "products" }}<span class="caret"></span></button>
+      <button data-drop="industry35"{{ if eq .Section "industries" }} aria-current="location"{{ end }} aria-controls="industry35" aria-expanded="false">{{ $t.industries }}<span class="caret"></span></button>
+      <a href="{{ "/manufacturing/" | relLangURL }}"{{ if eq .Path "/manufacturing" }} aria-current="page"{{ end }}>{{ $t.factory }}</a>
+      <a href="{{ "/resources/" | relLangURL }}"{{ if eq .Section "resources" }} aria-current="{{ if eq .Path "/resources" }}page{{ else }}location{{ end }}"{{ end }}>{{ i18n "resources" }}</a>
+      <a href="{{ "/contact/" | relLangURL }}"{{ if eq .Path "/contact" }} aria-current="page"{{ end }}>{{ i18n "contact_us" }}</a>
     </nav>
     <div class="chooser">
       <button data-drop="langs" aria-label="{{ i18n "language" }}" aria-controls="langs" aria-expanded="false">{{ partial "store/icon.html" "world" }} {{ upper .Language.Lang }}</button>
@@ -36,18 +36,25 @@
         <a lang="{{ $lang.Lang }}" href="{{ $to }}" {{ if eq $lang.Lang $.Language.Lang }}aria-current="page"{{ end }}>{{ $lang.Label }}{{ if eq $lang.Lang $.Language.Lang }} ✓{{ end }}</a>
       {{ end }}
     </div>
-    <nav class="drop navmob35" hidden id="drawer">
-      <a href="{{ "/products/" | relLangURL }}"><strong>{{ i18n "products" }}</strong></a>
-      {{ partial "store/groups-nav.html" . }}
-      <a href="{{ $pallets }}?view=table">{{ partial "store/selection-icon.html" "compare" }}{{ $t.compare }}</a>
+    <nav class="drop navmob35" hidden id="drawer" aria-label="{{ i18n "menu" }}">
+      <details><summary>{{ i18n "products" }}</summary>
+        <a href="{{ "/products/" | relLangURL }}">{{ $t.range }} {{ partial "store/icon.html" "right" }}</a>
+        {{ partial "store/groups-nav.html" . }}
+        <a href="{{ $pallets }}?view=table">{{ partial "store/selection-icon.html" "compare" }}{{ $t.compare }}</a>
+      </details>
       <details><summary>{{ $t.industries }}</summary>{{ partial "store/sectors.html" . }}</details>
-      <a href="{{ "/resources/buying-guides/" | relLangURL }}">{{ $t.guides }}</a>
-      <a href="{{ "/resources/" | relLangURL }}">{{ i18n "resources" }}</a>
-      <a href="{{ "/manufacturing/" | relLangURL }}">{{ $t.factory }}</a>
-      <a href="{{ "/about/" | relLangURL }}">{{ $t.about }}</a>
-      <a href="{{ "/selection-support/" | relLangURL }}">{{ $t.support }}</a>
+      <a href="{{ "/manufacturing/" | relLangURL }}"{{ if eq .Path "/manufacturing" }} aria-current="page"{{ end }}>{{ $t.factory }}</a>
+      <a href="{{ "/resources/" | relLangURL }}"{{ if eq .Section "resources" }} aria-current="location"{{ end }}>{{ i18n "resources" }}</a>
+      <a href="{{ "/contact/" | relLangURL }}"{{ if eq .Path "/contact" }} aria-current="page"{{ end }}>{{ i18n "contact_us" }}</a>
+      <a class="drawer-assist" href="{{ "/selection-support/" | relLangURL }}">{{ partial "store/selection-icon.html" "support" }}{{ $t.support }}</a>
       {{ partial "store/quote.html" . }}
     </nav>
   </div>
-  <noscript><nav class="wrap fallback">{{ partial "store/groups-nav.html" . }}<a href="{{ "/industries/" | relLangURL }}">{{ $t.industries }}</a> <a href="{{ "/resources/" | relLangURL }}">{{ i18n "resources" }}</a></nav></noscript>
+  <noscript><nav class="wrap fallback">
+    <a href="{{ "/products/" | relLangURL }}">{{ i18n "products" }}</a>
+    <a href="{{ "/industries/" | relLangURL }}">{{ $t.industries }}</a>
+    <a href="{{ "/manufacturing/" | relLangURL }}">{{ $t.factory }}</a>
+    <a href="{{ "/resources/" | relLangURL }}">{{ i18n "resources" }}</a>
+    <a href="{{ "/contact/" | relLangURL }}">{{ i18n "contact_us" }}</a>
+  </nav></noscript>
 </header>

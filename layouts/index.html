@@ -71,7 +71,7 @@
   {{ end }}{{ end }}
 </section>
 <section class="plant32" id="manufacturing">
-  <div class="factoryphoto"><img loading="lazy" src="{{ partial "store/art.html" "plant" }}" alt="{{ $t.factory }}"><div class="credit32">Linyi &nbsp; / &nbsp; Shandong, China</div></div>
+  <div class="factoryphoto"><img loading="lazy" src="{{ partial "store/art.html" "plant" }}" alt="{{ $t.factory }}"><div class="credit32">{{ (site.GetPage "/manufacturing").Params.profile.location }}</div></div>
   <div class="plantbody"><div class="kicker">{{ $t.factory }}</div><h2>{{ $t.inside }}</h2>
     <div class="facts32"><strong>20,000 <i>m²</i></strong><span>{{ $t.area }}</span></div>
     <div class="process32"><div class="steps32" role="group" aria-label="{{ $t.factory }}">{{ range $i,$name := slice $t.molding $t.checks $t.dispatch }}

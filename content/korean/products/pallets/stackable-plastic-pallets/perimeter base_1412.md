@@ -23,8 +23,6 @@ showcase_gallery:
     alt: "1412 개방형 데크 주변기반 플라스틱 팔레트 쇼케이스 2"
   - image: "/images/products/pallet/perimeter-base/showcase-2.jpg"
     alt: "1412 오픈 데크 주변 베이스 플라스틱 팔레트 쇼케이스 3"
-  - image: "/images/products/pallet/perimeter-base/showcase-3.jpg"
-    alt: "1412 오픈 데크 주변-기반 플라스틱 팔레트 쇼케이스 4"
 
 specs:
   dimensions: "1400 × 1200 × 150 mm"

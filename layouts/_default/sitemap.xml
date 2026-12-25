@@ -19,20 +19,28 @@
     {{- end -}}
   {{- end -}}
   {{- $images := slice -}}
-  {{- with .Params.images -}}
-    {{- range . -}}{{- $images = $images | append . -}}{{- end -}}
-  {{- end -}}
-  {{- with .Params.featured_image }}{{- $images = $images | append . -}}{{- end -}}
-  {{- with .Params.cover_image }}{{- $images = $images | append . -}}{{- end -}}
-  {{- with .Params.showcase_gallery -}}
-    {{- range . -}}{{- with .image }}{{- $images = $images | append . -}}{{- end -}}{{- end -}}
-  {{- end -}}
-  {{- with .Params.industry_gallery -}}
-    {{- range . -}}{{- with .image }}{{- $images = $images | append . -}}{{- end -}}{{- end -}}
-  {{- end -}}
-  {{- with .Params.product_showcase.items -}}
-    {{- range . -}}
-      {{- with (or .image .imag) }}{{- $images = $images | append . -}}{{- end -}}
+  {{- if and .IsPage (eq .Section "products") -}}
+    {{- $item := partialCached "store/item.html" . .RelPermalink -}}
+    {{- $media := partialCached "store/gallery.html" $item .RelPermalink -}}
+    {{- $images = $media.photos -}}
+    {{- with $media.scene }}{{ $images = $images | append . }}{{ end -}}
+    {{- with $item.cover }}{{ $images = $images | append . }}{{ end -}}
+  {{- else -}}
+    {{- with .Params.images -}}
+      {{- range . -}}{{- $images = $images | append . -}}{{- end -}}
+    {{- end -}}
+    {{- with .Params.featured_image }}{{- $images = $images | append . -}}{{- end -}}
+    {{- with .Params.cover_image }}{{- $images = $images | append . -}}{{- end -}}
+    {{- with .Params.showcase_gallery -}}
+      {{- range . -}}{{- with .image }}{{- $images = $images | append . -}}{{- end -}}{{- end -}}
+    {{- end -}}
+    {{- with .Params.industry_gallery -}}
+      {{- range . -}}{{- with .image }}{{- $images = $images | append . -}}{{- end -}}{{- end -}}
+    {{- end -}}
+    {{- with .Params.product_showcase.items -}}
+      {{- range . -}}
+        {{- with (or .image .imag) }}{{- $images = $images | append . -}}{{- end -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
   {{- $images = uniq $images -}}

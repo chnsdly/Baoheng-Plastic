@@ -20,12 +20,12 @@ pallet_category:
 contact_cta_label: "견적 요청"
 contact_cta_link: "/contact"
 detail_intro: |-
-  Before choosing a crate for food, produce, or cold-chain work, classify the contact. Handling packaged goods or moving products through a warehouse is different from direct contact with unpackaged food or a use where transfer to food is reasonably foreseeable.
+  식품이나 농산물의 보관·저온 유통에 사용할 상자는 먼저 식품과의 접촉 방식을 확인하세요. 포장된 제품의 운반과, 포장하지 않은 식품이 상자에 직접 닿거나 상자 성분이 식품으로 옮겨갈 가능성이 있는 용도는 구분해야 합니다.
 
-  - **Define the use:** state the product, whether it touches the crate base or walls, contact time and temperature, ventilation or drainage needs, wash chemicals, and reuse cycle.
-  - **Match documents to the exact model and market:** a resin name, new material, color, or catalogue category does not by itself demonstrate that a finished crate meets food-contact rules. For direct or foreseeable contact, identify the applicable market and request the written declaration and supporting evidence required for that exact crate, material, and use condition.
-  - **Keep the current supply boundary clear:** Baoheng can review new-material options for non-direct food-company warehousing, circulation, and logistics. Do not assume direct-food-contact suitability from the page or product images; that use needs separate model- and market-specific confirmation.
-  - **Then check crate fit:** confirm usable dimensions, fill weight, ventilation, stack and nest behavior, handling route, cleaning method, temperature, quantity, and destination before standardizing a model.
+  - **사용 조건** — 담을 제품, 상자 바닥이나 벽면과의 접촉 여부, 접촉 시간과 온도, 통풍·배수 요건, 세척제와 재사용 주기를 알려 주세요.
+  - **모델과 판매 지역별 서류** — 수지의 종류, 신재 사용 여부, 색상이나 카탈로그 분류만으로 완제품의 식품 접촉 적합성을 판단할 수 없습니다. 직접 접촉하거나 접촉이 예상된다면 해당 시장에서 그 모델과 소재, 사용 조건에 요구하는 서면 확인서와 근거 자료를 요청하세요.
+  - **공급 범위** — Baoheng은 식품과 직접 닿지 않는 창고 보관·유통·물류 용도로 신재 사양을 검토할 수 있습니다. 식품과 직접 접촉하는 용도는 제품 사진이나 소개만으로 판단하지 말고 모델과 판매 지역에 따라 별도로 확인하세요.
+  - **규격과 작업 환경** — 모델을 확정하기 전에 실제 내부 치수, 내용물 중량, 통풍, 적재 및 빈 상자 포개기 방식, 운반 경로, 세척 방법, 온도, 수량과 도착지를 확인하세요.
 product_showcase:
   enable: true
   title: "제품 목록"

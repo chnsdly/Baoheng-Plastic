@@ -45,8 +45,6 @@ showcase_gallery:
     alt: "1210-食品与医用塑料托盘 展示2"
   - image: "/images/products/pallet/food/showcase-blue-2.jpg"
     alt: "1210-食品与医用塑料托盘 展示3"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "1210-食品与医用塑料托盘 展示3"
 industry_gallery-false:
   - image: "/images/products/pallet/food/industry-1.jpg"
     alt: "1210-食品与医用塑料托盘 行业场景1"

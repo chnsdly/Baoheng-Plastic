@@ -25,8 +25,6 @@ showcase_gallery:
     alt: "1210 오픈 데크 9다리 플라스틱 팔레트 쇼케이스 2"
   - image: "/images/products/pallet/nine-leg/showcase-2.jpg"
     alt: "1210 오픈 데크 9-레그 플라스틱 팔레트 쇼케이스 3"
-  - image: "/images/products/pallet/nine-leg/showcase-3.jpg"
-    alt: "1210 오픈 데크 9-레그 플라스틱 팔레트 쇼케이스 3"
 
 
 specs:

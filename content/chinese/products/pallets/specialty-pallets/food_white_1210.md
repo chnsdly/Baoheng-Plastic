@@ -42,17 +42,11 @@ showcase_gallery:
     alt: "1210-食品与医用塑料托盘 展示1"
   - image: "/images/products/pallet/food/1210-white-hero.jpg"
     alt: "1210-食品与医用塑料托盘 展示2"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "1210-食品与医用塑料托盘 展示3"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "1210-食品与医用塑料托盘 展示3"
 industry_gallery-false:
   - image: "/images/products/pallet/food/industry-1.jpg"
     alt: "1210-食品与医用塑料托盘 行业场景1"
   - image: "/images/products/pallet/food/1210-white-showcase.jpg"
     alt: "1210-食品与医用塑料托盘 行业场景2"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "1210-食品与医用塑料托盘 行业场景1"
 form_title: "告诉我们您的载荷与周转需求"
 ---
 

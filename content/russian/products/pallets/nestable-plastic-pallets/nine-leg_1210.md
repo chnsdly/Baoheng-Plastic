@@ -25,8 +25,6 @@ showcase_gallery:
     alt: "1210 витрина для пластиковых поддонов с открытым настилом на 9 опорах 2"
   - image: "/images/products/pallet/nine-leg/showcase-2.jpg"
     alt: "1210 витрина для пластиковых поддонов с открытым настилом на 9 опорах 3"
-  - image: "/images/products/pallet/nine-leg/showcase-3.jpg"
-    alt: "1210 витрина для пластиковых поддонов с открытым настилом на 9 опорах 3"
 
 
 specs:

@@ -23,8 +23,6 @@ showcase_gallery:
     alt: "Palet de plástico de doble cara – 1210 – foto del producto 2"
   - image: "/images/products/pallet/double-faced/showcase-2.jpg"
     alt: "Palet de plástico de doble cara – 1210 – foto del producto 3"
-  - image: "/images/products/pallet/double-faced/showcase-3.jpg"
-    alt: "Palet de plástico de doble cara – 1210 – foto del producto 4"
 
 specs:
   dimensions: "1200 × 1000 × 150 mm"

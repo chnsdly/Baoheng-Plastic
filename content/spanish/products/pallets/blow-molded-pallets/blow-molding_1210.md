@@ -22,8 +22,6 @@ showcase_gallery:
     alt: "Palet de plástico soplado de nueve patas – 1210 – foto del producto 2"
   - image: "/images/products/blow-molded/showcase-2.jpg"
     alt: "Palet de plástico soplado de nueve patas – 1210 – foto del producto 3"
-  - image: "/images/products/blow-molded/showcase-3.jpg"
-    alt: "Palet de plástico soplado de nueve patas – 1210 – foto del producto 4"
 
 specs:
   dimensions: "1200 × 1000 × 140 mm"

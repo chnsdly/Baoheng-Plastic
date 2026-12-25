@@ -25,8 +25,6 @@ showcase_gallery:
     alt: "1210 open deck 3-runner plastic pallet showcase 2"
   - image: "/images/products/pallet/3-runner/showcase-2.jpg"
     alt: "1210 open deck 3-runner plastic pallet showcase 3"
-  - image: "/images/products/pallet/3-runner/showcase-3.jpg"
-    alt: "1210 open deck 3-runner plastic pallet showcase 3"
 
 specs:
   dimensions: "1200 × 1000 × 150 mm"

@@ -10,6 +10,9 @@
   const request = one("[data-request-fit]");
   const result = one("[data-fit-result]");
   const printable = document.querySelector("[data-print-use]");
+  const alternatives = one(".fit-alternatives");
+  const catalogue = alternatives.href;
+  const ratings = JSON.parse(alternatives.dataset.ratings);
   const number = new Intl.NumberFormat(document.documentElement.lang);
   let current = modes[0], note = "";
   // Accept whole quantities, with the local thousands separator or spaces.
@@ -37,6 +40,27 @@
     result.dataset.state = state;
     result.textContent = data[state] || "";
     one("[data-fit-limit]").textContent = current.dataset.rating + " · " + (limit ? number.format(limit) + " kg" : "—");
+    // If this model falls short, show a live catalogue link only when there
+    // are matches. Prefer the requested footprint. Do not include the span or notes.
+    alternatives.hidden = true;
+    if (state === "over" || state === "missing") {
+      const kind = current.dataset.useCase;
+      const minimum = load || 1;
+      const options = ratings.filter(row => row[kind] >= minimum);
+      if (options.length) {
+        const same = options.filter(row => row.size === alternatives.dataset.footprint);
+        const url = new URL(catalogue);
+        if (same.length) url.searchParams.set("footprint", alternatives.dataset.footprint);
+        if (load) url.searchParams.set("q", kind + " " + load + " kg");
+        else url.searchParams.set("handling", "rated");
+        const parts = [alternatives.dataset.label + " (" + (same.length || options.length) + ")"];
+        if (same.length) parts.push(alternatives.dataset.footprint + " mm");
+        if (load) parts.push(current.dataset.rating + " ≥ " + number.format(load) + " kg");
+        alternatives.querySelector("span").textContent = parts.join(" · ");
+        alternatives.href = url.href;
+        alternatives.hidden = false;
+      }
+    }
     const details = [current.textContent.trim()];
     if (load) details.push(mass.closest("label").firstChild.textContent.trim() + " " + load + " kg");
     if (spacing) details.push(span.closest("label").firstChild.textContent.trim() + " " + spacing + " mm");

@@ -1,12 +1,36 @@
-{{ $t := index site.Data.storefront .Language.Lang }}
-<footer><section class="contact dark"><div class="wrap">
-  {{ if not (.Store.Get "inlineLead") }}
-  <div class="footbody">
-    <div><h2>{{ $t.talk }}</h2><a class="textlink" href="{{ "/selection-support/" | relLangURL }}">{{ $t.support }}</a></div>
-    <div><div class="tag">{{ $t.sales }}</div><a href="mailto:{{ site.Params.contact_email }}">{{ site.Params.contact_email }}</a><a href="tel:{{ replace site.Params.contact_phone " " "" }}">{{ site.Params.contact_phone }}</a></div>
-    <div><div class="tag">{{ $t.address }}</div><p>{{ site.Params.contact_address }}</p></div>
-    {{ partial "store/quote.html" . }}
+{{- $t := index site.Data.storefront .Language.Lang -}}
+<footer class="site-end dark">
+  <div class="wrap">
+    <div class="end-grid">
+      <div class="end-identity">
+        <a class="end-logo" href="{{ site.Home.RelPermalink }}"><img width="342" height="73" loading="lazy" alt="Baoheng Plastic" src="{{ (resources.Get "images/brand/logo.png").RelPermalink }}"></a>
+        <address>{{ site.Params.contact_address }}</address>
+        <a class="end-action" href="{{ "/manufacturing/" | relLangURL }}">{{ $t.factory }} {{ partial "store/icon.html" "right" }}</a>
+      </div>
+      <nav aria-label="{{ i18n "products" }}">
+        <a class="end-title" href="{{ "/products/" | relLangURL }}">{{ i18n "products" }}</a>
+        {{ range partial "store/groups.html" . }}
+          <a href="{{ printf "/products/%s/" (index . 0) | relLangURL }}">{{ index . 1 }}</a>
+        {{ end }}
+      </nav>
+      <nav aria-label="{{ i18n "resources" }}">
+        <a class="end-title" href="{{ "/resources/" | relLangURL }}">{{ i18n "resources" }}</a>
+        <a href="{{ "/industries/" | relLangURL }}">{{ $t.industries }}</a>
+        <a href="{{ "/resources/buying-guides/" | relLangURL }}">{{ $t.guides }}</a>
+        <a href="{{ "/selection-support/" | relLangURL }}">{{ $t.support }}</a>
+        <a href="{{ "/products/pallets/" | relLangURL }}?view=table">{{ $t.compare }}</a>
+      </nav>
+      <div class="end-sales">
+        <a class="end-title" href="{{ "/contact/" | relLangURL }}">{{ i18n "contact_us" }} {{ partial "store/icon.html" "out" }}</a>
+        <a href="mailto:{{ site.Params.contact_email }}">{{ site.Params.contact_email }}</a>
+        <a href="tel:{{ replaceRE "[^+0-9]" "" site.Params.contact_phone }}">{{ site.Params.contact_phone }}</a>
+        {{ partial "whatsapp.html" . }}
+        {{ if not (.Store.Get "inlineLead") }}{{ partial "store/quote.html" . }}{{ end }}
+      </div>
+    </div>
+    <div class="end-legal">
+      <span>© {{ now.Year }} {{ site.Params.legal_name }}</span>
+      <a href="{{ "/privacy-policy/" | relLangURL }}">{{ i18n "privacy_policy" }}</a>
+    </div>
   </div>
-  {{ end }}
-  <div class="leg"><span>© {{ now.Year }} {{ site.Params.legal_name }}</span><small><a href="{{ "/contact/" | relLangURL }}">{{ i18n "contact_us" }}</a> · <a href="{{ "/privacy-policy/" | relLangURL }}">{{ i18n "privacy_policy" }}</a></small></div>
-</div></section></footer>
+</footer>

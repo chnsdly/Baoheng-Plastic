@@ -119,12 +119,6 @@ weight = 40
   weight = 44
 
 [[main]]
-name = "회사 소개"
-url = "/about/"
-identifier = "about"
-weight = 50
-
-[[main]]
 name = "문의하기"
 url = "/contact/"
 identifier = "contact"

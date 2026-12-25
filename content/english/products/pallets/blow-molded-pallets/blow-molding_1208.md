@@ -23,8 +23,6 @@ showcase_gallery:
     alt: "1208-BP-CD9L15B showcase 2"
   - image: "/images/products/blow-molded/showcase-2.jpg"
     alt: "1208-BP-CD9L15B showcase 3"
-  - image: "/images/products/blow-molded/showcase-3.jpg"
-    alt: "1208-BP-CD9L15B showcase 4"
 
 specs:
   dimensions: "1200 × 800 × 140 mm"

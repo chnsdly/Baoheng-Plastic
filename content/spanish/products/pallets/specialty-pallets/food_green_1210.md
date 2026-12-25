@@ -22,8 +22,6 @@ showcase_gallery:
     alt: "Palet higiénico verde de plástico – 1210 – foto del producto 2"
   - image: "/images/products/pallet/food/showcase-green-2.jpg"
     alt: "Palet higiénico verde de plástico – 1210 – foto del producto 3"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "Palet higiénico verde de plástico – 1210 – foto del producto 4"
 
 specs:
   dimensions: "1200 × 1000 × 150 mm"

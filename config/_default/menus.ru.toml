@@ -119,12 +119,6 @@ weight = 40
   weight = 44
 
 [[main]]
-name = 'О компании'
-url = '/about/'
-identifier = 'about'
-weight = 50
-
-[[main]]
 name = 'Контакты'
 url = '/contact/'
 identifier = 'contact'

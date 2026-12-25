@@ -22,8 +22,6 @@ showcase_gallery:
     alt: "Palette en plastique soufflé à neuf pieds – 1208 – photo du produit 2"
   - image: "/images/products/blow-molded/showcase-2.jpg"
     alt: "Palette en plastique soufflé à neuf pieds – 1208 – photo du produit 3"
-  - image: "/images/products/blow-molded/showcase-3.jpg"
-    alt: "Palette en plastique soufflé à neuf pieds – 1208 – photo du produit 4"
 
 specs:
   dimensions: "1200 × 800 × 140 mm"

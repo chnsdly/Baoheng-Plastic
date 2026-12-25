@@ -39,7 +39,7 @@ async function test() {
       const base = origin + prefix;
       next = base + "/thanks/";
       await page.goto(base + "/selection-support/");
-      await page.locator('a[href="#selection-support-form"]').first().click();
+      await page.locator('main a[href="#selection-support-form"]').click();
       await page.waitForFunction(() => {
         const el = document.getElementById("selection-support-form");
         return el && scrollY > 0 && el.getBoundingClientRect().top < innerHeight;

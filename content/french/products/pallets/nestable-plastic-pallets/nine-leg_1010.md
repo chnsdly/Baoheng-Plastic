@@ -23,8 +23,6 @@ showcase_gallery:
     alt: "Palette en plastique emboîtable à neuf pieds – 1010 – photo du produit 2"
   - image: "/images/products/pallet/nine-leg/showcase-2.jpg"
     alt: "Palette en plastique emboîtable à neuf pieds – 1010 – photo du produit 3"
-  - image: "/images/products/pallet/nine-leg/showcase-3.jpg"
-    alt: "Palette en plastique emboîtable à neuf pieds – 1010 – photo du produit 4"
 
 
 specs:

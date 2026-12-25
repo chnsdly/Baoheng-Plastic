@@ -1,4 +1,5 @@
 {{- $url := "/contact/" | relLangURL -}}
 {{- if and .IsPage (eq .Section "products") }}{{ $url = printf "%s?product=%s" $url ((partialCached "store/item.html" . .RelPermalink).title | urlquery) }}{{ end -}}
 {{- if eq .Path "/contact" }}{{ $url = "#contact-inquiry" }}{{ end -}}
+{{- if eq .Path "/selection-support" }}{{ $url = "#selection-support-form" }}{{ end -}}
 <a class="btn" data-quote href="{{ $url }}">{{ i18n "request_quote" }}</a>

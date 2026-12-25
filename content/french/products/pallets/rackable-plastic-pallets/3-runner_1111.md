@@ -24,8 +24,6 @@ showcase_gallery:
     alt: "Palette en plastique ajourée à trois semelles – 1111 – photo du produit 2"
   - image: "/images/products/pallet/3-runner/showcase-2.jpg"
     alt: "Palette en plastique ajourée à trois semelles – 1111 – photo du produit 3"
-  - image: "/images/products/pallet/3-runner/showcase-3.jpg"
-    alt: "Palette en plastique ajourée à trois semelles – 1111 – photo du produit 4"
 
 specs:
   dimensions: "1100 × 1100 × 150 mm"

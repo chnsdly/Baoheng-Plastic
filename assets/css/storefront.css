@@ -3,7 +3,6 @@
 :root{--brand:var(--r);--brand-strong:var(--k);--brand-soft:#e6e7e6;--brand-tint:#f6f6f5;--accent:var(--r);--accent-strong:#a2271a;--accent-soft:#f7ecea;--button-primary-bg:var(--r);--button-primary-bg-hover:var(--k);--button-primary-text:white;--on-brand:white;--surface:#fff;--surface-alt:#f5f5f5;--surface-strong:#e5e6e7;--card:#fff;--on-surface:var(--k);--secondary:#434549;--muted:#616366;--line:var(--rule);--line-strong:#c2c3c4;--shadow-lg:none;--z-header:15}
 .skip-link:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 .skip-link:focus{position:fixed;z-index:1000;background:white;padding:10px}
-.wa-fab{--wa-size-desktop:44px!important;--wa-size-mobile:40px!important;--wa-offset-mobile:14px!important}
 .header .drop{max-height:calc(100dvh - 78px);overflow:auto}
 .header #drawer,.header #langs{inset:100% 0 auto auto;max-width:100%;margin:0}
 .header #langs{width:175px}
@@ -95,16 +94,11 @@ body .lead-form button:disabled{opacity:.65;cursor:wait}
  body .lead-form button[type=submit]{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-body.editorial .header .nav [data-drop="families"]:not(:hover,:focus-visible,[aria-expanded=true]):after{transform:scaleX(0)}
 .header #drawer a.btn{color:white;justify-content:center}
 body.editorial main header{position:static;z-index:auto}
-.editorial .contact-hero,.editorial .contact-hero__intro{background:#f5f5f4}
-.editorial .contact-form-card,.editorial .selection-hero__media,.editorial .manufacturing-hero__media,.editorial .industry-detail__media{box-shadow:none}
-.editorial .contact-details__card{background:#292a2b}
-.editorial .contact-details__label{color:#efefef}
-.editorial .selection-hero__proof li{background:transparent;box-shadow:none;border:0;border-top:1px solid var(--rule);padding:12px 0;font-weight:400}
-.editorial main :is(.page-eyebrow,.contact-panel__eyebrow,.contact-hero__eyebrow){font:500 12px/1.45 Arial,sans-serif;letter-spacing:.09em;color:var(--r);text-transform:uppercase}
-.editorial main :is(.selection-hero__title,.contact-hero__headline,.manufacturing-hero__title,.basic-page__title,.about h1,.industry-detail h1,.industry-overview h1,.section-head h2){font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.12}
+.editorial .industry-detail__media{box-shadow:none}
+.editorial main .page-eyebrow{font:500 12px/1.45 Arial,sans-serif;letter-spacing:.09em;color:var(--r);text-transform:uppercase}
+.editorial main :is(.basic-page__title,.industry-detail h1,.industry-overview h1,.section-head h2){font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.12}
 .editorial main .button{font-weight:400;border-radius:0;box-shadow:none}
 .basic-page,.container--narrow{padding-block:clamp(24px,4vw,75px)}
 .editorial .container--narrow{max-width:850px}
@@ -113,10 +107,6 @@ body.editorial main header{position:static;z-index:auto}
 .editorial .banner35{overflow:hidden}
 .editorial main .banner35 img{height:100%}
 @media(max-width:760px){
- body .wa-fab[data-wa]{position:static;margin:0;background:var(--k);padding:0 var(--pad) 22px;height:auto;width:auto}
- body .wa-fab[data-wa] .wa-fab__btn{width:max-content;gap:8px;color:white;box-shadow:none;background:none}
- body .wa-fab[data-wa] .wa-fab__btn:after{content:"WhatsApp";font-size:14px}
- .editorial .contact-hero__intro{padding-block:20px}
  .editorial main .section-head h2{font-size:30px}
 }
 
@@ -247,52 +237,9 @@ body form.lead-form :is(input,textarea):focus-visible{box-shadow:0 1px var(--r);
  .reading .read:not(:first-child) img{aspect-ratio:1.14}
 }
 
-/* Factory evidence and editorial pages */
-.editorial .about__hero,.editorial .manufacturing-hero,.editorial .selection-hero{background:white}
-.editorial .about .about__hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:1fr auto auto 1fr;gap:0 7%;max-width:none;align-items:start}
-.about .about__hero-badge{align-self:end}
-.about .about__hero-cta{align-self:start}
-.about .about__evidence{grid-area:1/2/5/3;align-self:center;min-width:0}
-.about .about__evidence img,.editorial .manufacturing-hero__media>img{display:block;width:100%;aspect-ratio:1.52;height:auto;object-fit:cover}
-.about .about__evidence .about__hero-proof,.editorial .manufacturing-hero__facts{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;padding:17px 0 0;margin:0;border:0;background:none}
-.about .about__evidence .chip,.editorial .manufacturing-fact{display:block;padding:0;border:0;box-shadow:none;color:#44474a;background:none;line-height:1.48;font-size:14px;overflow-wrap:anywhere}
-.about .about__evidence .chip svg{display:none}
-.about .about__evidence .chip:before{display:block;content:"";width:22px;height:2px;background:var(--r);margin-bottom:9px}
-.editorial .manufacturing-hero__media{height:auto;min-height:0;align-self:center;display:block;aspect-ratio:auto;padding:0;background:none;border:none}
-.editorial .manufacturing-fact strong{display:block;color:var(--k);font:400 clamp(23px,2vw,32px)/1.2 var(--serif);margin-bottom:4px}
-.editorial .manufacturing-fact span{font-size:14px;line-height:1.4}
-.editorial .about .visual{background:white;align-items:center;border:0;gap:5%;grid-template-columns:repeat(2,minmax(0,1fr))}
-.editorial .about .visual__body{padding:20px 0;background:none}
-.editorial .about .visuals{gap:clamp(32px,5vw,80px)}
-.editorial .about .visual__image img{width:100%;height:auto;aspect-ratio:1.65;object-fit:cover}
-.editorial .about .visual__body h3,.editorial main .selection-form__copy h2{font:400 clamp(26px,2.45vw,38px)/1.14 var(--serif);margin:0 0 15px}
-.editorial .about .visual__body p{font-size:16px;line-height:1.65;color:#515457}
-.editorial .about .visual__body ul{padding-left:18px;line-height:1.65}
-.editorial main .selection-form__card{padding:clamp(18px,3vw,44px);background:#fff;color:var(--k);box-shadow:none}
-.editorial main .selection-form__copy .page-eyebrow{color:#ddd}
-.editorial main .selection-form__copy ul{padding-left:18px}
-.editorial main .contact-form-card{border:1px solid var(--rule)}
-.editorial .contact-details__card{border:0;background:none}
-.editorial .contact-details__value{overflow-wrap:anywhere}
-footer .contact:not(:has(.footbody)){padding-top:0}
-footer .leg:first-child{margin:0}
 @media(min-width:761px){
  body .wa-fab .wa-fab__btn{background:#292c2d;box-shadow:0 2px 10px #0002;border:1px solid #ffffff70}
  body .wa-fab .wa-fab__btn:hover,body .wa-fab .wa-fab__btn:focus-visible{background:#167447}
-}
-@media(max-width:920px){
- .editorial .about .about__hero-inner{display:flex;flex-direction:column;align-items:stretch}
- .about .about__hero-badge,.about .about__hero-cta{align-self:flex-start}
- .about .about__evidence{order:5;margin-top:32px;width:100%}
- .editorial .manufacturing-hero__facts,.about .about__evidence .about__hero-proof{gap:11px}
- .editorial .manufacturing-fact span,.about .about__evidence .chip{font-size:13px;white-space:normal}
-}
-@media(max-width:767px){
- .editorial .about .visual{display:flex;flex-direction:column;align-items:stretch;gap:0}
- .editorial .about .visual--reverse .visual__image{order:0}
- .editorial .about .visual--reverse .visual__body{order:1}
- .editorial .about .visual__body{padding-bottom:0}
- .editorial .about .about__hero{padding-block:28px 45px}
 }
 
 /* Catalogue and enquiry review, 6.5 */
@@ -338,15 +285,7 @@ footer .leg:first-child{margin:0}
  :is(html:lang(fr),html:lang(ru),html:lang(es)) #filters .lookup label:not(.query33){grid-template-columns:1fr;gap:0}
 }
 
-.factory-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.factory-steps a{border-top:1px solid #cbd0d0;display:flex;align-items:baseline;gap:9px;min-height:44px;padding:11px 0 0;font-size:15px;line-height:1.4;color:#242727;text-decoration:none;overflow-wrap:anywhere}
-.factory-steps a span{font:12px/1.4 Arial,sans-serif;color:var(--r)}
-.factory-steps a:is(:hover,:focus-visible){border-color:var(--r);color:var(--r)}
-.manufacturing-page :is(#molding,#checks,#dispatch){scroll-margin-top:30px}
-@media(max-width:640px){
- .factory-steps a{display:block;font-size:14px}
- .factory-steps a span{display:block;margin-bottom:4px}
-}
+
 
 /* Reserve controls while the deferred script initializes. */
 .enhanced[inert]{visibility:hidden}
@@ -459,15 +398,10 @@ footer .leg:first-child{margin:0}
 @media(max-width:767px){
  .family-banner{right:-6%;height:auto;max-width:none;width:57%;inset-block:50% auto;transform:translateY(-50%)}
 }
-.editorial .about .stock-view,.editorial .press-view,.process-view{overflow:hidden;width:100%;aspect-ratio:1.52}
-.editorial .about .stock-view img{width:100%;height:100%;object-fit:cover;object-position:left top;transform-origin:0 0;transform:scale(1.12);filter:saturate(.78) contrast(1.04)}
-.editorial .press-view img{width:100%;height:100%;object-fit:cover;transform-origin:45% 76%;transform:scale(1.85);filter:saturate(.81) contrast(1.04)}
-.process-view{aspect-ratio:3/2}
-.manufacturing-process-card:first-child .process-view img,.plant32:has(.steps32 button:first-child[aria-pressed="true"]) .factoryphoto img{
+.plant32:has(.steps32 button:first-child[aria-pressed="true"]) .factoryphoto img{
  transform:scale(2.16);transform-origin:57% 15%;object-position:50% 28%;filter:saturate(.7) contrast(1.09)
 }
-.manufacturing-process-card:nth-child(2) .process-view img{transform:scale(1.68);transform-origin:68% 51%;filter:saturate(.8) brightness(.85)}
-.editorial .about .visual__image img,.factoryphoto img{filter:saturate(.83) contrast(1.04)}
+.factoryphoto img{filter:saturate(.83) contrast(1.04)}
 @media (prefers-reduced-motion:reduce){.product-art .family-photo{transition:none}}
 
 
@@ -549,6 +483,6 @@ footer .leg:first-child{margin:0}
 .quick-sizes>span{margin-right:auto;color:#595e61;font-size:15px}
 .quick-sizes a{display:inline-flex;align-items:center;gap:18px;min-height:44px;font-size:17px;letter-spacing:-.02em}
 .quick-sizes .ic{width:18px;height:18px;color:var(--r)}
-.quick-sizes a:hover,.contact-details__value a:hover{color:var(--r)}
-.contact-details__value a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#949798}
+.quick-sizes a:hover{color:var(--r)}
 @media(max-width:767px){.quick-sizes{display:grid;grid-template-columns:1fr;gap:0;padding:18px 0 28px}.quick-sizes>span{margin-bottom:8px}.quick-sizes a{justify-content:space-between;border-bottom:1px solid var(--rule)}}
+.tile h3 .catalog-word{white-space:nowrap}

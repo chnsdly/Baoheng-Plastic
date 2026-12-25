@@ -23,8 +23,6 @@ showcase_gallery:
     alt: "1311-BP-OD3R15 전시 2"
   - image: "/images/products/pallet/double-faced/showcase-2.jpg"
     alt: "1311-BP-OD3R15 전시 3"
-  - image: "/images/products/pallet/double-faced/showcase-3.jpg"
-    alt: "1311-BP-OD3R15 전시 3"
 
 specs:
   dimensions: "1300 × 1100 × 150 mm"

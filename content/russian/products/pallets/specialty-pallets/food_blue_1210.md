@@ -24,8 +24,6 @@ showcase_gallery:
     alt: "1210 Витрина для пищевых и медицинских пластиковых поддонов 2"
   - image: "/images/products/pallet/food/showcase-blue-2.jpg"
     alt: "1210 Витрина для пищевых и медицинских пластиковых поддонов 3"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "1210 Витрина для пищевых и медицинских пластиковых поддонов 3"
 
 specs:
   dimensions: "1200 × 1000 × 150 mm"

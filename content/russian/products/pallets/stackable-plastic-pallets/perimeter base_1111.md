@@ -23,8 +23,6 @@ showcase_gallery:
     alt: "1111 витрина для пластиковых поддонов с открытым настилом по периметру 2"
   - image: "/images/products/pallet/perimeter-base/showcase-2.jpg"
     alt: "1111 витрина для пластиковых поддонов с открытым настилом по периметру 3"
-  - image: "/images/products/pallet/perimeter-base/showcase-3.jpg"
-    alt: "1111 витрина для пластиковых поддонов с открытым настилом по периметру 4"
 
 specs:
   dimensions: "1100 × 1100 × 150 mm"

@@ -1,0 +1,43 @@
+{{- /* A single gallery feeds the product page, zoom viewer and image sitemap.
+      Decide by asset identity, never by the photo's position in a translated list. */ -}}
+{{- $p := . -}}
+{{- $rules := site.Data.gallery -}}
+{{- $gallery := slice -}}{{- $draw := "" -}}{{- $shared := slice -}}{{- $names := dict -}}
+{{- $lang := $p.page.Language.Lang -}}{{- $labels := index $rules.labels $lang -}}
+{{- $isPallet := strings.HasPrefix $p.page.Path "/products/pallets/" -}}
+{{- $compact := and $isPallet (eq $p.size "1200 × 1000") -}}
+{{- if $p.models -}}
+  {{- range $p.models -}}
+    {{- with or .image .imag }}{{ $gallery = $gallery | append . }}{{ end -}}
+  {{- end -}}
+{{- else -}}
+  {{- with $p.cover }}{{ $gallery = $gallery | append . }}{{ end -}}
+  {{- range $p.photos -}}
+    {{- $src := .image -}}
+    {{- if or (not $src) (in $gallery $src) }}{{ continue }}{{ end -}}
+    {{- $asset := lower (replaceRE "\\.[^./]+$" "" (strings.TrimPrefix "images/products/" (strings.TrimPrefix "/" $src))) -}}
+    {{- if in $rules.excluded $asset }}{{ continue }}{{ end -}}
+    {{- $name := "" -}}
+    {{- if strings.HasSuffix $asset "-showcase" -}}
+      {{- $draw = $src -}}
+      {{- $name = (index site.Data.pallet_review $lang).drawing -}}
+    {{- else if index $rules.series $asset -}}
+      {{- if eq $p.id "nine-leg_1311" }}{{ continue }}{{ end -}}
+      {{- $shared = $shared | append $src -}}
+      {{- $name = index $labels (index $rules.series $asset) -}}
+    {{- else if index $rules.components $asset -}}
+      {{- $name = index $labels (index $rules.components $asset) -}}
+    {{- end -}}
+    {{- if $name }}{{ $names = merge $names (dict $src $name) }}{{ end -}}
+    {{- $gallery = $gallery | append $src -}}
+  {{- end -}}
+{{- end -}}
+{{- $scene := "" -}}
+{{- if and $p.cover (not $compact) -}}
+  {{- $dir := path.Dir (strings.TrimPrefix "/images/products/" $p.cover) -}}
+  {{- $key := cond (eq $dir "crate-box") $p.id $dir -}}
+  {{- with index $rules.scenes $key -}}
+    {{- $scene = printf "/images/products/%s/%s.jpg" $dir . -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "photos" $gallery "drawing" $draw "shared" $shared "names" $names "scene" $scene) -}}

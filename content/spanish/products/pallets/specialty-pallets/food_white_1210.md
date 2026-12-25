@@ -20,10 +20,6 @@ showcase_gallery:
     alt: "Palet higiénico blanco de plástico – 1210 – foto del producto 1"
   - image: "/images/products/pallet/food/1210-white-hero.jpg"
     alt: "Palet higiénico blanco de plástico – 1210 – foto del producto 2"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "Palet higiénico blanco de plástico – 1210 – foto del producto 3"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "Palet higiénico blanco de plástico – 1210 – foto del producto 4"
 
 specs:
   dimensions: "1200 × 1000 × 150 mm"
@@ -51,8 +47,6 @@ industry_gallery:
     alt: "Palet higiénico blanco de plástico – 1210 – ejemplo de uso 1"
   - image: "/images/products/pallet/food/1210-white-showcase.jpg"
     alt: "Palet higiénico blanco de plástico – 1210 – ejemplo de uso 2"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "Palet higiénico blanco de plástico – 1210 – ejemplo de uso 3"
 form_title: "Cuéntenos sus requisitos de carga"
 ---
 

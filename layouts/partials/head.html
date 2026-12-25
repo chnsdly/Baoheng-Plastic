@@ -1,5 +1,6 @@
 {{- /* Page metadata */ -}}
 {{- $displayTitle := .Title -}}
+{{- if eq .Kind "404" }}{{ $displayTitle = printf "404 · %s" (partial "missing-page-title.html" .) }}{{ end -}}
 {{- $productCopy := dict -}}
 {{- if and .IsPage (eq .Section "products") -}}
   {{- $displayTitle = (partialCached "store/item.html" . .RelPermalink).title -}}
@@ -77,44 +78,51 @@
 {{- end -}}
 
 {{- $robots := .Params.robots | default (cond (in (slice "taxonomy" "term") .Kind) "noindex, follow" "index, follow") -}}
-{{- if or $emptyResource (eq .Language.Lang "zh") -}}
+{{- if or $emptyResource (eq .Language.Lang "zh") (eq .Kind "404") -}}
   {{- $robots = "noindex, follow" -}}
 {{- end -}}
 {{- if and (not (in $robots "noindex")) (not (in $robots "max-image-preview")) -}}
   {{- $robots = printf "%s, max-image-preview:large" $robots -}}
 {{- end -}}
 
-{{- /* Hugo Pipes: SCSS -> CSS; production: minify + fingerprint (+SRI) */ -}}
-{{- $style := resources.Get "css/showroom.css" -}}
-{{- $article := and (not .IsHome) (ne .Section "products") (not (and .IsSection (eq .Section "resources"))) -}}
-{{- if $article -}}
-  {{- $support := resources.Get "scss/support.scss" | toCSS -}}
-  {{- $style = slice $style $support | resources.Concat "css/content.css" -}}
+{{- /* Load page-specific styles only on the routes that need them. */ -}}
+{{- $bundle := "site" -}}
+{{- $files := slice (resources.Get "css/showroom.css") -}}
+{{- if and (not .IsHome) (ne .Section "products") (ne .Kind "404") (not (in (slice "/contact" "/manufacturing" "/selection-support") .Path)) (not (and .IsSection (eq .Section "resources"))) -}}
+  {{- $files = $files | append (resources.Get "scss/support.scss" | toCSS) -}}
+  {{- $bundle = "site-article" -}}
 {{- end -}}
+{{- $files = $files | append (resources.Get "css/storefront.css") (resources.Get "css/structure.css") -}}
 {{- if and .IsPage (eq .Section "products") -}}
-  {{- $style = slice $style (resources.Get "css/storefront.css") (resources.Get "css/product-review.css") | resources.Concat "css/site-product.css" -}}
-{{- else -}}
-{{- $style = slice $style (resources.Get "css/storefront.css") | resources.Concat (cond $article "css/site-article.css" "css/site.css") -}}
+  {{- $files = $files | append (resources.Get "css/product-review.css") -}}
+  {{- $bundle = "site-product" -}}
+{{- else if in (slice "/contact" "/manufacturing" "/selection-support") .Path -}}
+  {{- $bundle = printf "site-%s" .File.ContentBaseName -}}
+  {{- if eq .Path "/selection-support" }}{{ $files = $files | append (resources.Get "css/contact-page.css") }}{{ end -}}
+  {{- $files = $files | append (resources.Get (printf "css/%s-page.css" .File.ContentBaseName)) -}}
 {{- end -}}
+{{- $style := $files | resources.Concat (printf "css/%s.css" $bundle) -}}
 {{- if hugo.IsProduction -}}
   {{- $style = $style | minify | fingerprint -}}
 {{- end -}}
 
 <meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="{{ "brand-mark.svg" | relURL }}">
+<meta name="theme-color" content="#222324">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
 <meta name="author" content="{{ .Site.Params.company_name | default .Site.Title }}">
 <meta name="robots" content="{{ $robots }}">
 
-<link rel="canonical" href="{{ $pageURL }}">
+{{ if ne .Kind "404" }}<link rel="canonical" href="{{ $pageURL }}">{{ end }}
 
 {{- with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} RSS" href="{{ .Permalink }}">
 {{- end }}
 
 {{- /* hreflang */ -}}
-{{- if not $emptyResource -}}
+{{- if and (not $emptyResource) (ne .Kind "404") -}}
 {{- $xDefaultURL := .Permalink -}}
 {{- $defaultLang := "" -}}
 {{- with .Site.Sites -}}
@@ -157,7 +165,7 @@
 <meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $pageURL }}">
-<meta property="og:type" content="{{ if and .IsPage (eq .Section "products") }}product{{ else if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "products") }}product{{ else if and .IsPage (eq .Section "resources") }}article{{ else }}website{{ end }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:locale" content="{{ replace (.Site.Language.Locale | default .Site.Language.Lang) "-" "_" }}">
 {{- range .Translations }}
@@ -181,4 +189,4 @@
 <meta name="twitter:image:alt" content="{{ $pageTitle }}">
 {{- end -}}
 
-{{ partial "schema.html" . }}
+{{ if ne .Kind "404" }}{{ partial "schema.html" . }}{{ end }}

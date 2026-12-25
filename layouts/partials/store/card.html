@@ -5,7 +5,7 @@
     <h3>{{ .name }} <br><bdi class="catalog-code">{{ .code }}</bdi></h3>
     <div class="tag">{{ .variant.caption }}</div>
   {{ else }}
-    <h3>{{ .name }}</h3>
+    <h3>{{ if and .rated (eq .page.Language.Lang "en") }}{{ range $i,$word := split .name " " }}{{ if $i }} {{ end }}{{ if in $word "-" }}<span class="catalog-word">{{ $word }}</span>{{ else }}{{ $word }}{{ end }}{{ end }}{{ else }}{{ .name }}{{ end }}</h3>
     {{ if or .models .code .label }}<div class="tag">{{ if .models }}{{ if eq .page.Language.Lang "ru" }}{{ $t.model }} · {{ len .models }}{{ else }}{{ len .models }} {{ $t.models }}{{ end }}{{ else if .code }}<bdi class="catalog-code">{{ .code }}</bdi>{{ else }}{{ .label }}{{ end }}</div>{{ end }}
   {{ end }}
   {{ if and (eq .kind "model") (not .s.dimensions) }}<div class="data">{{ $t.confirm }}</div>{{ else if or .s.dimensions .s.dynamic_load }}<div class="data"><span>{{ .s.dimensions }}</span>{{ with .s.dynamic_load }}<em data-stat data-dynamic="{{ $t.dynamic }} {{ . }}" data-static="{{ $t.static }} {{ $.s.static_load }}" data-racking="{{ $t.racking }} {{ $.s.racking_load }}">{{ $t.dynamic }} {{ . }}</em>{{ else }}{{ with .s.weight }}<em>{{ i18n "spec.label.weight" }} {{ . }}</em>{{ end }}{{ end }}</div>{{ end }}

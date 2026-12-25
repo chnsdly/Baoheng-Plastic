@@ -1,148 +1,95 @@
-﻿{{ define "main" }}
-  {{ $hero := .Params.hero }}
+{{ define "main" }}
   {{ $t := index site.Data.storefront .Language.Lang }}
-  <article class="manufacturing-page">
-    <section class="manufacturing-hero">
-      <div class="container manufacturing-hero__grid">
-        <div class="manufacturing-hero__copy">
-          {{ with $hero.eyebrow }}<p class="page-eyebrow">{{ . }}</p>{{ end }}
-          <h1 class="manufacturing-hero__title">{{ $hero.title | default .Title }}</h1>
-          {{ with $hero.text }}<p class="manufacturing-hero__text">{{ . }}</p>{{ end }}
-          <div class="manufacturing-hero__actions">
-            {{ with $hero.cta_url }}<a class="button" href="{{ partial "menu-url.html" (dict "url" .) }}">{{ $hero.cta_label }}</a>{{ end }}
-            {{ with $hero.secondary_url }}<a class="button button--secondary" href="{{ partial "menu-url.html" (dict "url" .) }}">{{ $hero.secondary_label }}</a>{{ end }}
+  {{ $contact := partial "menu-url.html" (dict "url" "/contact/?intent=manufacturing-support") }}
+  {{ $profile := .Params.profile }}
+  <article class="works">
+    <section class="wrap works-intro" aria-labelledby="works-title">
+      <div class="works-intro-copy">
+        <p class="works-eyebrow">{{ $profile.location }}</p>
+        <h1 id="works-title">{{ $profile.title }}</h1>
+        <p class="works-deck">{{ $profile.text }}</p>
+        <div class="works-actions">
+          <a class="btn" href="{{ $contact }}">{{ $profile.contact }}</a>
+          <a class="textlink" href="{{ "/products/" | relLangURL }}">{{ $profile.browse }}</a>
+        </div>
+      </div>
+      <div>
+        {{ partial "responsive-image.html" (dict
+          "src" .Params.featured_image "alt" $profile.alt "class" "works-press"
+          "sizes" "(min-width: 1540px) 665px, (min-width: 901px) 44vw, 92vw"
+          "widths" (slice 480 768 1024 1320) "loading" "eager" "fetch" "high") }}
+        <nav class="works-index" aria-label="{{ $t.factory }}">
+          <a href="#molding"><span>01</span>{{ $t.molding }}</a>
+          <a href="#checks"><span>02</span>{{ $t.checks }}</a>
+          <a href="#dispatch"><span>03</span>{{ $t.dispatch }}</a>
+        </nav>
+      </div>
+    </section>
+    <dl class="wrap works-facts">
+      {{ range $profile.facts }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+    </dl>
+
+    <section class="wrap works-process" id="molding">
+      <div id="capabilities" class="works-heading">
+        <div><p class="works-eyebrow">01 &nbsp; {{ $t.molding }}</p><h2>{{ .Params.processes.title }}</h2></div>
+        <p class="works-deck">{{ .Params.processes.text }}</p>
+      </div>
+      <div class="works-methods">
+        {{ range .Params.processes.items }}
+          <div>
+            {{ partial "responsive-image.html" (dict
+              "src" .image "alt" .alt
+              "sizes" "(min-width: 1540px) 422px, (min-width: 761px) 28vw, 92vw"
+              "widths" (slice 420 640 860)) }}
+            <h3>{{ .title }}</h3>
+            <p>{{ .text }}</p>
           </div>
-        </div>
-        <div class="manufacturing-hero__media">
-          <div class="press-view">{{ with $hero.image }}{{ partial "responsive-image.html" (dict
-            "src" .
-            "alt" ($hero.title | default $.Title)
-            "sizes" "(min-width: 48rem) 42vw, 92vw"
-            "widths" (slice 480 768 960 1200)
-            "loading" "eager"
-            "fetch" "high"
-          ) }}{{ end }}</div>
-          <nav class="factory-steps" aria-label="{{ $t.factory }}">
-            <a href="#molding"><span>01</span>{{ $t.molding }}</a>
-            <a href="#checks"><span>02</span>{{ $t.checks }}</a>
-            <a href="#dispatch"><span>03</span>{{ $t.dispatch }}</a>
-          </nav>
-        </div>
+        {{ end }}
       </div>
     </section>
 
-    {{ with .Params.processes }}
-      <section id="molding" class="manufacturing-section manufacturing-section--processes">
-        <div class="container">
-          <header class="section-head section-head--split">
-            <div>
-              {{ with .eyebrow }}<p class="page-eyebrow">{{ . }}</p>{{ end }}
-              {{ with .title }}<h2>{{ . }}</h2>{{ end }}
-            </div>
-            {{ with .description }}<p>{{ . }}</p>{{ end }}
-          </header>
-          <div class="manufacturing-process-grid">
-            {{ range .items }}
-              <article class="manufacturing-process-card">
-                <div class="process-view">{{ $title := .title }}{{ with .image }}{{ partial "responsive-image.html" (dict
-                  "src" .
-                  "alt" $title
-                  "sizes" "(min-width: 48rem) 28vw, 92vw"
-                  "widths" (slice 640 760 1024 1580)
-                ) }}{{ end }}</div>
-                <div class="manufacturing-process-card__body">
-                  {{ with .title }}<h3>{{ . }}</h3>{{ end }}
-                  {{ with .text }}<p>{{ . }}</p>{{ end }}
-                  {{ with .bullets }}
-                    <ul class="check-list" role="list">
-                      {{ range . }}<li>{{ . }}</li>{{ end }}
-                    </ul>
-                  {{ end }}
-                </div>
-              </article>
-            {{ end }}
+    <section class="works-quality" id="checks">
+      <div class="wrap works-split">
+        {{ with .Params.quality }}
+          <div>
+            <p class="works-eyebrow">02 &nbsp; {{ $t.checks }}</p>
+            <h2>{{ .title }}</h2>
+            <p class="works-deck">{{ .text }}</p>
+            <a class="textlink" href="{{ "/products/pallets/rackable-plastic-pallets/3-runner_1210/" | relLangURL }}#fit-check">{{ .example }}</a>
           </div>
-        </div>
-      </section>
-    {{ end }}
-
-    {{ with .Params.materials }}
-      <section class="manufacturing-section manufacturing-section--materials">
-        <div class="container">
-          <header class="section-head">
-            {{ with .eyebrow }}<p class="page-eyebrow">{{ . }}</p>{{ end }}
-            {{ with .title }}<h2>{{ . }}</h2>{{ end }}
-          </header>
-          <div class="industrial-card-grid">
-            {{ range .cards }}
-              <article class="industrial-card">
-                {{ with .title }}<h3>{{ . }}</h3>{{ end }}
-                {{ with .text }}<p>{{ . }}</p>{{ end }}
-              </article>
-            {{ end }}
-          </div>
-        </div>
-      </section>
-    {{ end }}
-
-    {{ with .Params.quality }}
-      <section id="checks" class="manufacturing-section manufacturing-section--quality">
-        <div class="container manufacturing-quality__grid">
-          <header class="section-head section-head--left">
-            {{ with .eyebrow }}<p class="page-eyebrow">{{ . }}</p>{{ end }}
-            {{ with .title }}<h2>{{ . }}</h2>{{ end }}
-            {{ with .description }}<p>{{ . }}</p>{{ end }}
-          </header>
-          <ol class="process-steps" role="list">
+          <ol role="list">
             {{ range .steps }}
-              <li>
-                {{ with .title }}<h3>{{ . }}</h3>{{ end }}
-                {{ with .text }}<p>{{ . }}</p>{{ end }}
-              </li>
+              <li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
             {{ end }}
           </ol>
-        </div>
-      </section>
-    {{ end }}
-
-    <section class="manufacturing-section manufacturing-section--split-blocks">
-      <div class="container manufacturing-split">
-        {{ with .Params.customization }}
-          <article class="industrial-panel">
-            {{ with .eyebrow }}<p class="page-eyebrow">{{ . }}</p>{{ end }}
-            {{ with .title }}<h2>{{ . }}</h2>{{ end }}
-            {{ with .items }}
-              <ul class="check-list" role="list">
-                {{ range . }}<li>{{ . }}</li>{{ end }}
-              </ul>
-            {{ end }}
-          </article>
-        {{ end }}
-        {{ with .Params.export }}
-          <article id="dispatch" class="industrial-panel industrial-panel--dark">
-            {{ with .eyebrow }}<p class="page-eyebrow">{{ . }}</p>{{ end }}
-            {{ with .title }}<h2>{{ . }}</h2>{{ end }}
-            {{ with .text }}<p>{{ . }}</p>{{ end }}
-            {{ with .highlights }}
-              <ul class="check-list" role="list">
-                {{ range . }}<li>{{ . }}</li>{{ end }}
-              </ul>
-            {{ end }}
-          </article>
         {{ end }}
       </div>
     </section>
 
-    {{ with .Params.rfq }}
-      <section class="manufacturing-rfq">
-        <div class="container manufacturing-rfq__inner">
-          <div>
-            {{ with .title }}<h2>{{ . }}</h2>{{ end }}
-            {{ with .text }}<p>{{ . }}</p>{{ end }}
-          </div>
-          {{ with .url }}<a class="button" href="{{ partial "menu-url.html" (dict "url" .) }}">{{ $.Params.rfq.label }}</a>{{ end }}
+    <section class="wrap works-split works-logistics" id="dispatch">
+      {{ with .Params.shipping }}
+        <div>
+          <p class="works-eyebrow">03 &nbsp; {{ $t.dispatch }}</p>
+          <h2>{{ .title }}</h2>
+          <p class="works-deck">{{ .text }}</p>
+          <ul role="list">
+            {{ range .points }}<li>{{ . }}</li>{{ end }}
+          </ul>
         </div>
-      </section>
-    {{ end }}
+        {{ partial "responsive-image.html" (dict
+          "src" "/images/visuals-311.jpg" "alt" .alt
+          "sizes" "(min-width: 1540px) 665px, (min-width: 901px) 44vw, 92vw"
+          "widths" (slice 480 760 960 1200)) }}
+      {{ end }}
+    </section>
+
+    <section class="works-rfq">
+      <div class="wrap">
+        {{ with .Params.rfq }}
+          <div><h2>{{ .title }}</h2><p class="works-deck">{{ .text }}</p></div>
+          <a class="btn" href="{{ $contact }}">{{ .label }}</a>
+        {{ end }}
+      </div>
+    </section>
   </article>
 {{ end }}

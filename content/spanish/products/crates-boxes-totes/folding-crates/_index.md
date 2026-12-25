@@ -1,5 +1,5 @@
 ---
-title: "Cajas plegables de plástico"
+title: "Gama de cajas plegables"
 description: "Cajas plegables de plástico para logística retornable, productos frescos, piezas industriales y retornos en vacío con menos volumen."
 weight: 40
 product_family: "Plastic Crates & Boxes"

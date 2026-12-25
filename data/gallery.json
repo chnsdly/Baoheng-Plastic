@@ -1,0 +1,129 @@
+{
+  "excluded": [
+    "blow-molded/showcase-3",
+    "pallet/3-runner/showcase-3",
+    "pallet/double-faced/showcase-3",
+    "pallet/food/showcase-3",
+    "pallet/nine-leg/showcase-3",
+    "pallet/perimeter-base/showcase-3",
+    "pallet/print/showcase-3",
+    "blow-molded/showcase-1",
+    "pallet/double-faced/showcase-1",
+    "pallet/nine-leg/1311-showcase",
+    "fold/smdd98a-showcase",
+    "fold/showcase-1",
+    "fold/showcase-2",
+    "fold/showcase-3",
+    "pallet/spill/showcase-1"
+  ],
+  "series": {
+    "blow-molded/showcase-2": "stow",
+    "pallet/3-runner/showcase-1": "steel",
+    "pallet/3-runner/showcase-2": "stow",
+    "pallet/double-faced/showcase-2": "stow",
+    "pallet/food/showcase-blue-1": "bottom",
+    "pallet/food/showcase-blue-2": "front",
+    "pallet/food/showcase-green-1": "bottom",
+    "pallet/food/showcase-green-2": "front",
+    "pallet/nine-leg/showcase-1": "bottom",
+    "pallet/nine-leg/showcase-2": "stow",
+    "pallet/perimeter-base/showcase-1": "bottom",
+    "pallet/perimeter-base/showcase-2": "stow",
+    "pallet/print/showcase-1-1": "bottom",
+    "pallet/print/showcase-1-2": "bottom",
+    "pallet/print/showcase-2": "stow",
+    "pallet/spill/showcase-2": "stow",
+    "pallet/spill/showcase-3": "handling"
+  },
+  "scenes": {
+    "foldable-crates": "foldable-crates-industry-3",
+    "drying-trays": "drying-trays-industry-2",
+    "rectangular-tank": "rectangular-tank-industry-2",
+    "nestable-crates": "nestable-crates-industry-3",
+    "fold": "industry-2",
+    "l-container": "industry-1",
+    "blow-molded": "industry-2",
+    "pallet/nine-leg": "industry-3",
+    "pallet/3-runner": "industry-3",
+    "pallet/egg-tray-system": "egg-tray-pallet-system-industry-1",
+    "pallet/print": "industry-2",
+    "pallet/spill": "showcase-1",
+    "pallet/double-faced": "industry-1",
+    "pallet/perimeter-base": "industry-3",
+    "waste": "industry-1"
+  },
+  "components": {
+    "pallet/egg-tray-system/egg-tray-pallet-system-showcase-1": "deck",
+    "pallet/egg-tray-system/egg-tray-pallet-system-showcase-2": "underside",
+    "pallet/egg-tray-system/egg-tray-pallet-system-showcase-3": "separator",
+    "pallet/egg-tray-system/egg-tray-pallet-system-showcase-4": "tray"
+  },
+  "labels": {
+    "en": {
+      "stow": "Stacked pallets",
+      "steel": "Steel tube layout",
+      "bottom": "Base detail",
+      "front": "Deck detail",
+      "handling": "Handling example",
+      "underside": "Underside",
+      "deck": "Upper deck",
+      "tray": "Egg tray",
+      "separator": "Separator"
+    },
+    "zh": {
+      "stow": "堆叠示意",
+      "steel": "钢管布置示意",
+      "bottom": "底部结构",
+      "front": "面板细节",
+      "handling": "搬运示例",
+      "underside": "底面",
+      "deck": "上面板",
+      "tray": "蛋托",
+      "separator": "隔板"
+    },
+    "fr": {
+      "stow": "Palettes empilées",
+      "steel": "Disposition des tubes en acier",
+      "bottom": "Détail de la base",
+      "front": "Détail du plateau",
+      "handling": "Exemple de manutention",
+      "underside": "Vue de dessous",
+      "deck": "Plateau supérieur",
+      "tray": "Plateau à œufs",
+      "separator": "Intercalaire"
+    },
+    "es": {
+      "stow": "Palés apilados",
+      "steel": "Disposición de los tubos de acero",
+      "bottom": "Detalle de la base",
+      "front": "Detalle de la superficie",
+      "handling": "Ejemplo de manipulación",
+      "underside": "Vista inferior",
+      "deck": "Cubierta superior",
+      "tray": "Bandeja para huevos",
+      "separator": "Separador"
+    },
+    "ru": {
+      "stow": "Штабель поддонов",
+      "steel": "Размещение стальных труб",
+      "bottom": "Конструкция основания",
+      "front": "Детали настила",
+      "handling": "Пример перемещения",
+      "underside": "Вид снизу",
+      "deck": "Верхний настил",
+      "tray": "Лоток для яиц",
+      "separator": "Разделитель"
+    },
+    "ko": {
+      "stow": "팔레트 적재 예시",
+      "steel": "강관 배치 예시",
+      "bottom": "하부 구조",
+      "front": "상판 상세",
+      "handling": "운반 예시",
+      "underside": "바닥면",
+      "deck": "상판",
+      "tray": "계란 트레이",
+      "separator": "간지"
+    }
+  }
+}

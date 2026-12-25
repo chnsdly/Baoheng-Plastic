@@ -29,12 +29,11 @@
   <!-- End Google Tag Manager (noscript) -->{{ end }}
   {{ partial "header.html" . }}
   <main id="main-content" tabindex="-1">
-    {{ if and (not .IsHome) (ne .Section "products") (not (and .IsSection (eq .Section "resources"))) }}{{ partial "store/crumb.html" . }}{{ end }}
+    {{ if and (not .IsHome) (ne .Kind "404") (ne .Section "products") (not (and .IsSection (eq .Section "resources"))) }}{{ partial "store/crumb.html" . }}{{ end }}
     {{ block "main" . }}{{ end }}
   </main>
 
   {{ partial "footer.html" . }}
-  {{ partial "whatsapp.html" . }}
   {{ if not (.Store.Get "inlineLead") }}
     {{ $t := index site.Data.storefront .Language.Lang }}
     <dialog id="inquiry" aria-labelledby="lead-title">
@@ -48,7 +47,7 @@
   {{ end }}
   {{ $script := resources.Get "js/storefront.js" | minify | fingerprint }}
   <script src="{{ $script.RelPermalink }}" defer></script>
-  {{ if and .IsPage (eq .Section "products") (eq (partialCached "store/item.html" . .RelPermalink).size "1200 × 1000") (strings.HasPrefix .Path "/products/pallets/") }}
+  {{ if and .IsPage (eq .Section "products") (partialCached "store/item.html" . .RelPermalink).rated }}
     {{ $reviewJS := resources.Get "js/pallet-review.js" | minify | fingerprint }}
     <script src="{{ $reviewJS.RelPermalink }}" defer></script>
   {{ end }}

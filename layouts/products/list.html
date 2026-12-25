@@ -35,7 +35,7 @@
   <div class="sortbox" id="sort34"><label>{{ $t.show }}<select name="per"><option>12</option><option>24</option><option value="all">{{ $t.all }}</option></select></label>
     <label>{{ $t.sort }}<select name="sort"><option value="rank">{{ $t.featured }}</option><option value="name">A–Z</option><option value="size">{{ $t.areasort }}</option></select></label>
   </div></div>
-  {{ else }}<div class="sub35"><span>{{ len $items }} · {{ $title }}{{ if eq $cat 2 }}{{ $count := 0 }}{{ range $items }}{{ $count = add $count (len .models) }}{{ end }} · {{ $t.model }} × {{ $count }}{{ end }}</span><a class="textlink" href="{{ "/resources/buying-guides/" | relLangURL }}?group={{ $cat }}">{{ $t.guides }}</a></div>{{ end }}
+  {{ else }}<div class="sub35"><span>{{ $count := len $items }}{{ if eq $cat 2 }}{{ $count = 0 }}{{ range $items }}{{ $count = add $count (len .models) }}{{ end }}{{ end }}{{ if eq .Language.Lang "ru" }}{{ $t.model }} · {{ $count }}{{ else if eq .Language.Lang "zh" }}{{ $count }} 个型号{{ else }}{{ $count }} {{ $t.models }}{{ end }}</span><a class="textlink" href="{{ "/resources/buying-guides/" | relLangURL }}?group={{ $cat }}">{{ $t.guides }}</a></div>{{ end }}
   {{ if and (not $pallets) (or (gt (len $items) 1) (eq $cat 2)) }}
     {{ partial "store/compare-models.html" (dict "items" $items "t" $t "title" $title "cat" $cat) }}
   {{ end }}

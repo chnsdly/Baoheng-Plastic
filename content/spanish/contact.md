@@ -1,20 +1,14 @@
 ---
 title: "Contacto"
 layout: "contact"
-description: "Contacte con Baoheng Plastic para cotizaciones, recomendación de palets, personalización y soporte de exportación."
-
-hero:
-  title: "Contacte con nuestro equipo de productos"
-  text: "Indique el tipo de producto, la cantidad, la carga, las dimensiones, el uso y el destino. Confirmaremos los modelos adecuados y prepararemos una cotización."
-  steps_label: "Pasos de la solicitud"
-  steps:
-    - "Envíe los datos del producto y su uso"
-    - "Confirmamos las características adecuadas"
-    - "Recibe una cotización y las condiciones de entrega"
+seo_title: "Contactar con Baoheng Plastic | Cotizaciones y asesoría"
+description: "Contacte con Baoheng Plastic para solicitar precios de palets, cajas y contenedores de plástico o elegir un modelo. Puede enviar planos por WhatsApp."
+intro: "Si ya sabe qué modelo necesita, indique la referencia para solicitar una cotización. Si necesita ayuda para elegir, cuéntenos qué va a transportar o almacenar."
+photo_hint: "Enviar una foto o un plano"
+weekdays: "Lun–sáb"
 form:
-  eyebrow: "Formulario de consulta"
-  title: "Contacte con nuestro equipo"
-  note: "Normalmente respondemos en un día laborable."
-  message_placeholder: "Indique el modelo, la cantidad, la aplicación, la carga o los requisitos de tamaño."
+  title: "Envíe su consulta"
+  required: "* Campos obligatorios"
+  message_placeholder: "Por ejemplo, palets de 1200 × 1000 mm, 800 kg por palet y entrega en Manila."
+  offline: "La verificación del formulario requiere JavaScript. También puede escribirnos por correo electrónico."
 ---
-Indique el tipo de producto, la carga, las dimensiones, la cantidad, el uso y el destino. Le propondremos modelos adecuados, confirmaremos los datos pendientes y normalmente responderemos en un día laborable.

@@ -43,8 +43,6 @@ showcase_gallery:
     alt: "1412-BP-OD3R15 展示2"
   - image: "/images/products/pallet/double-faced/showcase-2.jpg"
     alt: "1412-BP-OD3R15 展示3"
-  - image: "/images/products/pallet/double-faced/showcase-3.jpg"
-    alt: "1412-BP-OD3R15 展示3"
 industry_gallery:
   - image: "/images/products/pallet/double-faced/industry-1.jpg"
     alt: "1412-BP-OD3R15 行业场景1"

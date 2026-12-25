@@ -42,8 +42,6 @@ showcase_gallery:
     alt: "1311-网格田字型塑料托盘 展示2"
   - image: "/images/products/pallet/perimeter-base/showcase-2.jpg"
     alt: "1311-网格田字型塑料托盘 展示3"
-  - image: "/images/products/pallet/perimeter-base/showcase-3.jpg"
-    alt: "1311-网格田字型塑料托盘 展示4"
 industry_gallery:
   - image: "/images/products/pallet/perimeter-base/industry-1.jpg"
     alt: "1311-网格田字型塑料托盘 行业场景1"

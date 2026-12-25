@@ -24,8 +24,6 @@ showcase_gallery:
     alt: "1208 витрина для пластиковых поддонов с открытым настилом и 3 направляющими 2"
   - image: "/images/products/pallet/3-runner/showcase-2.jpg"
     alt: "1208 открытый настил, пластиковая витрина для трехполозных поддонов 3"
-  - image: "/images/products/pallet/3-runner/showcase-3.jpg"
-    alt: "1208 открытый настил, пластиковая витрина для трехполозных поддонов 3"
 
 specs:
   dimensions: "1200 × 800 × 150 mm"

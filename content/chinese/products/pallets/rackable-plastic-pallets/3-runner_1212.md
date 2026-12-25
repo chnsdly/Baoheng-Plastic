@@ -45,8 +45,6 @@ showcase_gallery:
     alt: "1212-网格川字型塑料托盘 展示2"
   - image: "/images/products/pallet/3-runner/showcase-2.jpg"
     alt: "1212-网格川字型塑料托盘 展示3"
-  - image: "/images/products/pallet/3-runner/showcase-3.jpg"
-    alt: "1212-网格川字型塑料托盘 展示3"
 industry_gallery:
   - image: "/images/products/pallet/3-runner/industry-1.jpg"
     alt: "1212-网格川字型塑料托盘 行业场景1"

@@ -1,20 +1,14 @@
 ---
 title: "Contact"
 layout: "contact"
-description: "Contactez Baoheng Plastic pour des devis, recommandations de palettes, demandes de personnalisation et support export."
-
-hero:
-  title: "Contactez notre équipe produits"
-  text: "Indiquez le type de produit, la quantité, la charge, les dimensions, l’utilisation et la destination. Nous confirmerons les modèles adaptés et préparerons un devis."
-  steps_label: "Étapes de la demande"
-  steps:
-    - "Envoyez les informations sur le produit et son utilisation"
-    - "Nous confirmons les caractéristiques adaptées"
-    - "Vous recevez un devis et les conditions de livraison"
+seo_title: "Contacter Baoheng Plastic | Devis et choix de produits"
+description: "Contactez Baoheng Plastic pour un devis ou une aide au choix de palettes, bacs et caisses-palettes en plastique. Envoyez vos plans par WhatsApp."
+intro: "Vous connaissez la référence du produit ? Indiquez-la pour obtenir un devis. Sinon, décrivez les marchandises à transporter ou à stocker."
+photo_hint: "Envoyer une photo ou un plan"
+weekdays: "Lun–sam"
 form:
-  eyebrow: "Formulaire de demande"
-  title: "Contacter notre équipe"
-  note: "Nous répondons généralement sous un jour ouvré."
-  message_placeholder: "Indiquez le modèle, la quantité, l'application, la charge ou les exigences de dimensions."
+  title: "Votre demande"
+  required: "* Champs obligatoires"
+  message_placeholder: "Par exemple, palettes de 1 200 × 1 000 mm, 800 kg par palette, livraison à Manille."
+  offline: "La vérification du formulaire nécessite JavaScript. Vous pouvez aussi nous écrire directement."
 ---
-Indiquez le type de produit, la charge, les dimensions, la quantité, l'utilisation et la destination. Nous vous proposerons des modèles adaptés, préciserons les informations manquantes et répondrons généralement sous un jour ouvré.

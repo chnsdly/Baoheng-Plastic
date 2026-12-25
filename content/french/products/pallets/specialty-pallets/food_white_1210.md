@@ -20,10 +20,6 @@ showcase_gallery:
     alt: "Palette hygiénique blanche en plastique – 1210 – photo du produit 1"
   - image: "/images/products/pallet/food/1210-white-hero.jpg"
     alt: "Palette hygiénique blanche en plastique – 1210 – photo du produit 2"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "Palette hygiénique blanche en plastique – 1210 – photo du produit 3"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "Palette hygiénique blanche en plastique – 1210 – photo du produit 4"
 
 specs:
   dimensions: "1200 × 1000 × 150 mm"
@@ -51,8 +47,6 @@ industry_gallery:
     alt: "Palette hygiénique blanche en plastique – 1210 – exemple d'utilisation 1"
   - image: "/images/products/pallet/food/1210-white-showcase.jpg"
     alt: "Palette hygiénique blanche en plastique – 1210 – exemple d'utilisation 2"
-  - image: "/images/products/pallet/food/showcase-3.jpg"
-    alt: "Palette hygiénique blanche en plastique – 1210 – exemple d'utilisation 3"
 form_title: "Parlez-nous de vos exigences de charge"
 ---
 

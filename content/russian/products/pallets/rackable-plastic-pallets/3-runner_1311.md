@@ -24,8 +24,6 @@ showcase_gallery:
     alt: "1311 витрина для пластиковых поддонов с открытым настилом и 3 направляющими 2"
   - image: "/images/products/pallet/3-runner/showcase-2.jpg"
     alt: "1311 витрина для пластиковых поддонов с открытым настилом и 3 направляющими 3"
-  - image: "/images/products/pallet/3-runner/showcase-3.jpg"
-    alt: "1311 витрина для пластиковых поддонов с открытым настилом и 3 направляющими 3"
 
 specs:
   dimensions: "1300 × 1100 × 150 mm"

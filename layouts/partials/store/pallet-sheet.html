@@ -7,11 +7,15 @@
     {{ partial "store/quote.html" $p.page }}
   </div>
   <div class="review-links">
+    {{ if eq $p.size "1200 × 1000" }}
     {{ $guides := site.GetPage "/resources/buying-guides" }}
     {{ range $id,$name := dict "261204-1200" $r.guide "261222-600x400" $r.layout }}
       {{ range $guides.RegularPages }}{{ if strings.HasPrefix .File.ContentBaseName $id }}
         <a href="{{ .RelPermalink }}">{{ $name }}{{ partial "store/icon.html" "right" }}</a>
       {{ end }}{{ end }}
+    {{ end }}
+    {{ else }}
+      <a href="{{ $p.page.Parent.RelPermalink }}">{{ $p.page.Parent.LinkTitle }} {{ partial "store/icon.html" "right" }}</a>
     {{ end }}
     <a href="{{ "/manufacturing/" | relLangURL }}">{{ (site.GetPage "/manufacturing").LinkTitle }} {{ partial "store/icon.html" "right" }}</a>
   </div>

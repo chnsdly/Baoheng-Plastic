@@ -23,8 +23,6 @@ showcase_gallery:
     alt: "Palet de plástico abierto de tres patines – 1208 – foto del producto 2"
   - image: "/images/products/pallet/3-runner/showcase-2.jpg"
     alt: "Palet de plástico abierto de tres patines – 1208 – foto del producto 3"
-  - image: "/images/products/pallet/3-runner/showcase-3.jpg"
-    alt: "Palet de plástico abierto de tres patines – 1208 – foto del producto 4"
 
 specs:
   dimensions: "1200 × 800 × 150 mm"

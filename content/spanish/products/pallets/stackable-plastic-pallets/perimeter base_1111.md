@@ -22,8 +22,6 @@ showcase_gallery:
     alt: "Palet de plástico con base perimetral – 1111 – foto del producto 2"
   - image: "/images/products/pallet/perimeter-base/showcase-2.jpg"
     alt: "Palet de plástico con base perimetral – 1111 – foto del producto 3"
-  - image: "/images/products/pallet/perimeter-base/showcase-3.jpg"
-    alt: "Palet de plástico con base perimetral – 1111 – foto del producto 4"
 
 specs:
   dimensions: "1100 × 1100 × 150 mm"

@@ -1,67 +1,63 @@
 {{ define "main" }}
-  {{ $hero := .Params.hero }}
-  {{ $form := .Params.form }}
-  <section class="contact-hero">
-    <div class="container contact-hero__grid contact-hero__grid--balanced">
-      <div class="contact-hero__intro">
-        <p class="contact-hero__eyebrow">{{ .Site.Params.company_name }}</p>
-        <h1 class="contact-hero__headline">{{ $hero.title }}</h1>
-        <p class="contact-hero__lede">{{ $hero.text }}</p>
+{{ $company := site.Params }}
+{{ $copy := .Params }}
+{{ $mail := $company.contact_email }}
+{{ $phone := replaceRE "[^+0-9]" "" $company.contact_phone }}
+<section class="wrap sales-contact" aria-labelledby="contact-title">
+  <div class="sales-contact__intro">
+    <p class="sales-contact__brand">{{ $company.company_name }}</p>
+    <h1 id="contact-title">{{ .Title }}</h1>
+    <p class="sales-contact__lead">{{ $copy.intro }}</p>
+    <div class="sales-contact__links">
+      <a href="mailto:{{ $mail }}">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+        <span><small>{{ i18n "email" }}</small><bdi>{{ $mail }}</bdi></span>
+        {{ partial "store/icon.html" "out" }}
+      </a>
+      <a href="tel:{{ $phone }}">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h4l2 5-2.4 2.2a15 15 0 0 0 6.2 6.2L16 14l5 2v4a1.5 1.5 0 0 1-1.5 1.5A17 17 0 0 1 2.5 4.5 1.5 1.5 0 0 1 4 3Z"/></svg>
+        <span><small>{{ i18n "phone" }}</small><bdi>{{ $company.contact_phone }}</bdi></span>
+        {{ partial "store/icon.html" "out" }}
+      </a>
+      {{ with $company.whatsapp }}
+        {{ if and .enabled .phone }}
+          <a href="https://wa.me/{{ .phone }}" target="_blank" rel="noopener noreferrer">
+            <img aria-hidden="true" alt="" width="22" height="22" src="{{ "images/icons/whatsapp.svg" | relURL }}">
+            <span><small>{{ $copy.photo_hint }}</small>{{ i18n "whatsapp_chat" }}</span>
+            {{ partial "store/icon.html" "out" }}
+          </a>
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
 
-        <div class="contact-hero__steps" role="list" aria-label="{{ $hero.steps_label }}">
-          <div class="contact-hero__step" role="listitem">
-            <span>1</span>
-            <p>{{ index $hero.steps 0 }}</p>
-          </div>
-          <div class="contact-hero__step" role="listitem">
-            <span>2</span>
-            <p>{{ index $hero.steps 1 }}</p>
-          </div>
-          <div class="contact-hero__step" role="listitem">
-            <span>3</span>
-            <p>{{ index $hero.steps 2 }}</p>
-          </div>
-        </div>
-      </div>
-
-      <div id="contact-inquiry" class="contact-hero__form">
-        <div class="contact-form-card">
-          <div class="contact-form-card__header">
-            <p class="contact-panel__eyebrow">{{ $form.eyebrow }}</p>
-            <h2>{{ $form.title }}</h2>
-            <p>{{ $form.note }}</p>
-          </div>
-          <div class="contact-form-card__body">
-            {{ partial "lead-form.html" (dict
-              "type" "contact"
-              "page" .
-              "sitekey" .Site.Params.turnstile_site_key
-              "message_placeholder" $form.message_placeholder
-            ) }}
-          </div>
-        </div>
-      </div>
+  <section class="sales-contact__inquiry" id="contact-inquiry" aria-labelledby="contact-form-title" tabindex="-1">
+    <div class="sales-contact__heading">
+      <h2 id="contact-form-title">{{ $copy.form.title }}</h2>
+      <small>{{ $copy.form.required }}</small>
+    </div>
+    {{ if hugo.IsProduction }}
+      {{/* Turnstile needs JavaScript. Leave a working, direct route to sales. */}}
+      <noscript><p class="sales-contact__offline">{{ $copy.form.offline }} <a href="mailto:{{ $mail }}">{{ $mail }}</a></p></noscript>
+    {{ end }}
+    <div class="sales-contact__fields">
+      {{ partial "lead-form.html" (dict
+        "type" "contact"
+        "page" .
+        "sitekey" $company.turnstile_site_key
+        "message_placeholder" $copy.form.message_placeholder
+      ) }}
     </div>
   </section>
 
-  <section class="contact-details">
-    <div class="container contact-details__grid">
-      <article class="contact-details__card">
-        <p class="contact-details__label">{{ i18n "email" }}</p>
-        <p class="contact-details__value"><a href="mailto:{{ .Site.Params.contact_email }}">{{ .Site.Params.contact_email }}</a></p>
-      </article>
-      <article class="contact-details__card">
-        <p class="contact-details__label">{{ i18n "phone_whatsapp" }}</p>
-        <p class="contact-details__value"><a href="tel:{{ replaceRE "[^+0-9]" "" .Site.Params.contact_phone }}">{{ .Site.Params.contact_phone }}</a>{{ with .Site.Params.whatsapp }}{{ if and .enabled .phone }}<br><a href="https://wa.me/{{ .phone }}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>{{ end }}{{ end }}</p>
-      </article>
-      <article class="contact-details__card">
-        <p class="contact-details__label">{{ i18n "address_title" }}</p>
-        <p class="contact-details__value">{{ .Site.Params.contact_address }}</p>
-      </article>
-      <article class="contact-details__card">
-        <p class="contact-details__label">{{ i18n "working_hours" }}</p>
-        <p class="contact-details__value">{{ .Site.Params.business_hours }}</p>
-      </article>
-    </div>
-  </section>
+  <div class="sales-contact__office">
+    <address>
+      <strong>{{ $company.legal_name | default $company.company_name }}</strong>
+      {{ $company.contact_address }}
+    </address>
+    {{ with $company.business_hours }}
+      <p><span>{{ i18n "working_hours" }}</span> {{ replace . "Mon–Sat" $copy.weekdays }}</p>
+    {{ end }}
+  </div>
+</section>
 {{ end }}

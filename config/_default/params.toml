@@ -5,7 +5,7 @@ description = "Baoheng Plastic manufactures injection- and blow-molded plastic p
 keywords = ["plastic pallets", "injection molding pallets", "logistics pallets", "warehouse pallets", "pallet manufacturer", "Baoheng Plastic"]
 
 logo = "images/logo.png"
-default_image = "images/home/factory-1.jpg"
+default_image = "images/brand/product-collection.webp"
 
 contact_email = "sales@baohengplastic.com"
 contact_phone = "+86 13325077372"
@@ -20,7 +20,7 @@ name = "Baoheng Plastic"
 legalName = "Shandong Baoheng Plastic Co., Ltd."
 url = "https://www.baohengplastic.com/"
 logo = "https://www.baohengplastic.com/images/logo.png"
-foundingDate = "2013-01-01"
+foundingDate = "2013"
 telephone = "+86 13325077372"
 email = "sales@baohengplastic.com"
 [organization.address]

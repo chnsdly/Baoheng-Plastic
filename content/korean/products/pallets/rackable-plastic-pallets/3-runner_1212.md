@@ -24,8 +24,6 @@ showcase_gallery:
     alt: "1212 오픈 덱 3러너 플라스틱 팔레트 쇼케이스 2"
   - image: "/images/products/pallet/3-runner/showcase-2.jpg"
     alt: "1212 오픈 데크 3러너 플라스틱 팔레트 쇼케이스 3"
-  - image: "/images/products/pallet/3-runner/showcase-3.jpg"
-    alt: "1212 오픈 데크 3러너 플라스틱 팔레트 쇼케이스 3"
 
 specs:
   dimensions: "1200 × 1200 × 150 mm"

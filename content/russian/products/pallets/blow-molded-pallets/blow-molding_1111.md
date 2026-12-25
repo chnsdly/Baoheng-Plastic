@@ -23,8 +23,6 @@ showcase_gallery:
     alt: "1111-BP-CD9L15B Витрина 2"
   - image: "/images/products/blow-molded/showcase-2.jpg"
     alt: "1111-BP-CD9L15B Витрина 3"
-  - image: "/images/products/blow-molded/showcase-3.jpg"
-    alt: "1111-BP-CD9L15B Витрина 4"
 
 specs:
   dimensions: "1100 × 1100 × 140 mm"
