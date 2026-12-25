@@ -5,7 +5,7 @@ weight: 28
 industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "Egg and poultry circulation"
-  title: "Reusable plastic pallets and crates for poultry and egg handling"
+  title: "Pallets and crates for poultry and eggs"
   text: "Poultry and egg operations need washable, repeatable, and stable handling systems that reduce breakage, support tray fit, and simplify return circulation."
   image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:

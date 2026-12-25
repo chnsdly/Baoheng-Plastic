@@ -5,7 +5,7 @@ weight: 23
 industry_key: "pharmaceutical-hygienic-manufacturing"
 hero:
   eyebrow: "Controlled handling"
-  title: "Plastic handling products for hygienic manufacturing environments"
+  title: "Pallets and containers for clean production areas"
   text: "Pharmaceutical and hygienic production areas need pallets and containers that are easy to clean, identify, inspect, and keep within controlled zones."
   image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:

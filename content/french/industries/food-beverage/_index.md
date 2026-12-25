@@ -5,7 +5,7 @@ weight: 22
 industry_key: "food-beverage"
 hero:
   eyebrow: "Manutention hygiénique"
-  title: "Palettes et conteneurs en plastique lavables pour l'agroalimentaire"
+  title: "Palettes et bacs lavables pour l’agroalimentaire"
   text: "Les opérations alimentaires ont souvent besoin de surfaces nettoyables, de matières contrôlées, de séparation par couleur et d'une manutention stable de la production à la distribution."
   image: "/images/industry/food-1.jpg"
 challenges:

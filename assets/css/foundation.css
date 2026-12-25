@@ -1,0 +1,74 @@
+/* Common scale. Product names, article copy and the cover have their own measures. */
+:root{
+  --page-title:clamp(42px,4vw,64px);
+  --section-title:clamp(32px,3.08vw,48px);
+  --section-space:clamp(56px,5.8vw,92px);
+  --deck-size:clamp(16px,1.2vw,18px);
+  --label-track:.095em;
+  --rule:#d8dad9;
+}
+@media(max-width:767px){
+  :root{
+    --page-title:clamp(36px,9.5vw,48px);
+    --section-title:clamp(29px,7.9vw,36px);
+    --section-space:clamp(42px,11.8vw,60px);
+  }
+}
+main :is(.kicker,.works-eyebrow,.sector-label,.sales-contact__brand){
+  display:flex;align-items:center;gap:12px;
+  font:500 12px/1.45 Arial,sans-serif;letter-spacing:var(--label-track);text-transform:uppercase
+}
+main :is(.kicker,.works-eyebrow,.sector-label,.sales-contact__brand):before,
+.entry main .kicker:before,.detailtop .kicker:before{
+  content:"";width:22px;height:2px;flex:none;background:var(--r)
+}
+.entry main :is(.hero,.plant32) .kicker:before,.works-quality .works-eyebrow:before{background:#fa7461}
+.mast :is(a,button,summary):focus-visible,.site-end a:focus-visible,main :is(.textlink,.btn):focus-visible{
+  outline:2px solid currentColor;outline-offset:4px
+}
+main .btn:focus-visible,.mast .btn:focus-visible,.site-end .btn:focus-visible{outline-color:var(--r)}
+main .crumb{font-size:13px;line-height:1.45;gap:8px}
+main .crumb a:hover{text-decoration:underline;text-underline-offset:4px}
+main .crumb .ic{flex:none}
+.mast .header .chooser [data-drop="langs"]{min-height:44px}
+.mast .nav>[aria-current]:after{height:2px}
+.site-end .end-roles span{font-weight:600}
+@media(max-width:767px){
+  main .crumb{gap:5px;font-size:12px}
+  main :is(.kicker,.works-eyebrow,.sector-label,.sales-contact__brand){gap:10px}
+}
+/* Keep the confirmation and policy in the same type system as the buying pages. */
+.receipt{padding:clamp(22px,3vw,50px) 0 var(--section-space)}
+.receipt h1,.editorial .policy h1,.lost h1{font:400 var(--page-title)/1.1 var(--serif);letter-spacing:-.035em;margin:16px 0 24px}
+.receipt :is(p,.receipt-message){font-size:var(--deck-size);line-height:1.65;max-width:62ch;color:var(--m);text-wrap:pretty}
+.receipt .receipt-message .container{width:auto;padding:0;margin:0}
+.receipt p a{color:var(--k);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.receipt #dl-btn:not([hidden]){display:inline-flex;color:var(--r);margin:8px 0 12px;min-height:44px;align-items:center;text-decoration:underline}
+.receipt .actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:26px}
+.receipt .actions .btn{display:inline-flex;align-items:center;gap:16px}
+.receipt .btn .ic{height:18px;width:18px}
+.editorial .basic-page.policy{padding-block:clamp(18px,2vw,36px) var(--section-space)}
+.editorial .policy>.container{padding:0;width:min(74ch,100% - 2 * var(--pad));margin-inline:auto}
+.editorial .policy .basic-page__header{margin:0;padding:0;border:0}
+.editorial .policy .prose{margin:0;padding:0;line-height:1.68;color:#3b4144}
+.editorial .policy .prose>p:first-child{font-size:14px;font-variant-numeric:tabular-nums;margin:0 0 24px;color:var(--m)}
+.editorial .policy .prose h2{
+  font:400 clamp(24px,2.15vw,32px)/1.22 var(--serif);letter-spacing:-.02em;
+  margin:1.4em 0 .65em;padding-top:.88em;border-top:1px solid var(--rule);color:var(--k);scroll-margin-top:84px
+}
+.editorial .policy .prose h3{font:600 16px/1.5 Arial,sans-serif;letter-spacing:0}
+.editorial .policy .prose ul{list-style:disc;padding-inline-start:1.3em;margin:0 0 1em}
+.editorial .policy .prose li{margin-bottom:.34em}
+
+/* Use native CJK type. Keep product identifiers and article prose independent. */
+html:lang(zh){--local-face:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--label-track:.06em}
+html:lang(ko){--local-face:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;--label-track:.02em}
+html:is(:lang(zh),:lang(ko)) :is(.entry,.catalogue,.works,.sectors,.sales-contact,.library35,.select-reference,.lost,.receipt,.basic-page){--serif:var(--local-face);--book:var(--local-face)}
+html:is(:lang(zh),:lang(ko)) main :where(.range32,.chooserLab,.editor,.reading,.plant32,.works,.sectors,.sales-contact,.library35,.select-reference,.mainproduct,.family-overview,.catalogmast,.catalog-index,.lost,.receipt,.basic-page) :is(h1,h2,h3,.fTitle,.article35){
+  letter-spacing:0;line-height:1.3;font-weight:500
+}
+html:lang(ko) main :where(.hero,.range32,.chooserLab,.editor,.reading,.plant32,.works,.sectors,.sales-contact,.library35,.select-reference,.mainproduct,.family-overview,.catalogmast,.catalog-index,.lost,.receipt,.basic-page) :is(h1,h2,h3,p,.fTitle,.article35){word-break:keep-all;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){
+  html:focus-within,html{scroll-behavior:auto}
+  .mast *,.entry main *,main .ic,main :is(a,button,img){transition-duration:0s}
+}

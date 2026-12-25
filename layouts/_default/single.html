@@ -1,8 +1,8 @@
 {{ define "main" }}
-  <section class="basic-page">
+  <section class="basic-page{{ if eq .Path "/privacy-policy" }} policy{{ end }}">
     <article class="container container--narrow">
       <header class="basic-page__header">
-        <p class="page-eyebrow">{{ .Params.eyebrow | default (.Section | humanize) }}</p>
+        {{ if eq .Path "/privacy-policy" }}<p class="kicker">Baoheng Plastic</p>{{ else }}<p class="page-eyebrow">{{ .Params.eyebrow | default (.Section | humanize) }}</p>{{ end }}
         <h1 class="basic-page__title">{{ .Title }}</h1>
       </header>
 

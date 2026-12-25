@@ -1,27 +1,24 @@
 /* Keep the shared contact fields. The family selector only guides the buyer. */
-.selection-desk{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);column-gap:clamp(32px,5.5vw,96px)}
-.selection-desk .kicker,.select-reference .kicker{line-height:1.45}
-.selection-desk h1{font-size:clamp(40px,4.3vw,68px);text-wrap:balance;margin:22px 0 18px}
+.select-reference .kicker{line-height:1.45}
 .selection-desk .sales-contact__lead{max-width:53ch}
-.select-family{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:28px 0 18px}
-.select-family :is(a,button){background:#fff;display:flex;align-items:center;gap:9px;padding:9px 10px 9px 5px;color:var(--k);border:1px solid #d5d7d7;line-height:1.35;min-height:86px;position:relative;text-align:left;font-size:14px;overflow-wrap:anywhere}
-.select-thumb{position:relative;flex:none;width:41%;aspect-ratio:4 / 3}
+.select-family{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0 18px}
+.select-family :is(a,button){background:#f7f7f6;display:flex;align-items:center;gap:9px;padding:9px 10px 9px 5px;color:var(--k);border:1px solid transparent;line-height:1.35;min-height:80px;position:relative;text-align:left;font-size:14px;overflow-wrap:anywhere}
+.select-thumb{position:relative;flex:none;width:39%;aspect-ratio:4 / 3}
 .select-thumb .family-photo{filter:drop-shadow(1px 2px 2px #10131929)}
 .select-thumb .family-photo::before{filter:blur(2px);opacity:.19}
-.select-family :is(button,a):hover{border-color:#555}
-.select-family [aria-pressed=true]{color:var(--r);box-shadow:inset 0 0 0 1px var(--r);border-color:var(--r);background:#fdf8f7}
+.select-family :is(button,a):hover{border-color:#a8aaa9}
+.select-family :is(button,a):focus-visible{outline:2px solid var(--r);outline-offset:2px}
+.select-family [aria-pressed=true]{color:var(--r);border-color:var(--r);background:#fdf8f7}
 .select-family [aria-pressed=true]::after{content:"";position:absolute;right:7px;top:7px;width:5px;height:9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-.family-tip{line-height:1.55;color:#474c4e;font-size:15px;margin:20px 0 10px}
-.selection-desk .sales-contact__office{padding-top:16px}
+.family-tip{line-height:1.55;color:#474c4e;font-size:15px;margin:18px 0 0}
+.selection-desk .sales-contact__office{padding-top:18px}
 .selection-desk [data-topic]{overflow-wrap:anywhere}
 .selection-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 22px}
 .selection-desk .textlink{display:inline-flex;gap:8px;align-items:center;line-height:1.4;margin-block:8px;white-space:normal}
-.selection-desk a[href^="#"]{color:var(--r)}
-.selection-desk .sales-contact__office a{color:var(--m)}
+.selection-actions [data-browse]{color:var(--r)}
 .selection-desk .ic,.select-reference .ic{width:18px;height:18px;flex:none}
-.selection-desk form.lead-form textarea{min-height:100px}
-.select-reference{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(32px,5.5vw,96px);padding:60px 0 90px;border-top:1px solid var(--rule)}
-.select-reference h2{font-size:clamp(32px,3.2vw,52px);line-height:1.15;margin-top:18px;text-wrap:balance}
+.select-reference{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5.5vw,96px);padding:60px 0 90px;border-top:1px solid var(--rule)}
+.select-reference h2{font:400 clamp(30px,2.8vw,44px)/1.15 var(--serif);letter-spacing:-.03em;margin-top:18px;text-wrap:balance}
 .select-reference details{border-bottom:1px solid var(--rule);line-height:1.55}
 .select-reference summary{list-style:none;padding:17px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-weight:500}
 .select-reference details:first-child summary{padding-top:0}
@@ -40,9 +37,14 @@
   .selection-desk,.select-reference{grid-template-columns:minmax(0,1fr);max-width:680px;row-gap:18px}
   .select-reference{padding-block:30px 52px;row-gap:32px}
   .selection-desk .sales-contact__office{padding:0}
-  .selection-desk h1{margin:15px 0 12px}
-  .select-family{margin:20px 0 14px}
-  .selection-actions{gap:2px 17px}
-  .family-tip{margin-block:15px 7px;font-size:14px}
-  .selection-desk a[href^="#"] .ic{transform:rotate(90deg)}
+  .select-family{margin:20px 0 14px;gap:8px}
+  .family-tip{margin-block:14px 0;font-size:14px}
+  /* The active selector mirrors the live hint in the adjacent textarea. */
+  .selection-desk:has(.select-family button) .lead-form textarea[name=message]::placeholder{color:transparent}
+  .select-family :is(a,button){flex-direction:row;min-height:66px;text-align:left;justify-content:flex-start;padding:8px 11px 8px 4px;gap:5px}
+  .select-thumb{width:36%;max-width:84px}
+}
+@media(max-width:374px){
+  .select-family :is(a,button){flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:6px}
+  .select-thumb{width:64px}
 }

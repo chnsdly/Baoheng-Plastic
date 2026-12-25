@@ -5,7 +5,7 @@ weight: 24
 industry_key: "chemical-spill-control"
 hero:
   eyebrow: "Chemical handling"
-  title: "Plastic pallets and spill-control products for safer liquid handling"
+  title: "Spill pallets for drums and liquid storage"
   text: "Chemical storage and drum handling need more than load capacity. Buyers must consider containment, chemical contact, deck design, forklift access, and safety procedures."
   image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:

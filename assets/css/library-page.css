@@ -1,0 +1,64 @@
+/* An index for finding a topic, with the same page margins as the catalogue. */
+.library35{padding-block:12px var(--section-space);overflow-wrap:anywhere}
+.library-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.library-heading h1{font:400 var(--page-title)/1.1 var(--serif);letter-spacing:-.035em;margin:0}
+.library-heading .textlink{display:inline-flex;align-items:center;gap:10px}
+.library-heading .ic,.library35 .article35 .ic{width:18px;height:18px;stroke-width:1.6;color:var(--r);flex:none}
+.library35 .query35{margin:32px 0 clamp(36px,4vw,56px);gap:5%;grid-template-columns:1.9fr 1fr}
+.library35 .query35 label{font-size:14px;color:var(--k)}
+.library35 .query35 :is(input,select){height:46px;font-size:16px;border-color:#a4a7a7}
+.library35 .query35 :is(input,select):focus{outline:none;border-bottom-color:var(--r);box-shadow:0 1px var(--r)}
+.library35 .query35 input::placeholder{color:#626769}
+.library35 .query35 input{
+  padding-left:30px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234b5052' stroke-width='1.7'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat left center
+}
+.library35 .guides35{grid-template-columns:minmax(0,25%) minmax(0,1fr);gap:8%}
+.library35 .guides35:first-of-type{margin-top:36px}
+.library35 aside h2.kicker,.library35 .guideRows35 .sub35{
+  margin:0;padding:0 0 16px;min-height:38px;font-family:Arial,sans-serif;line-height:1.5
+}
+.library35 aside h2.kicker{font-size:12px;letter-spacing:var(--label-track);color:var(--m)}
+.library35 aside a{gap:12px;border-color:var(--rule);padding:15px 0;line-height:1.45}
+.library35 aside a:last-child{border-bottom:1px solid var(--rule)}
+.library35 aside a[aria-current]{color:var(--r);font-weight:600}
+.library35 aside a[aria-current] .ic{visibility:hidden}
+.library35 .guideRows35 .sub35{font-size:14px;font-variant-numeric:tabular-nums}
+.library35 .guideRows35 article{position:relative;padding:20px 0 21px}
+.library35 .guideRows35 .article35{
+  font-size:clamp(21px,1.78vw,27px);line-height:1.24;letter-spacing:-.018em;
+  align-items:center;gap:24px;text-wrap:pretty
+}
+.library35 .article35:after{content:"";position:absolute;inset:0}
+.library35 .article35:focus-visible{outline-offset:4px}
+.library35 .article35:is(:hover,:focus-visible) .ic{transform:translateX(3px)}
+.library35 .meta35{margin:0 0 7px;font-size:13px;color:#616568;font-variant-numeric:tabular-nums}
+.library35 .pagenav{margin-top:20px;border:0;gap:4px;padding:0;flex-wrap:wrap;justify-content:start}
+.library35 .pagenav a{display:grid;place-items:center;width:42px;height:44px;border:0;padding:0;font-size:15px}
+.library35 .pagenav a[aria-current]{color:white;background:var(--k)}
+.library35 .pagenav a:not([aria-current]):hover{color:var(--r);background:var(--sheet)}
+@media(max-width:920px){
+  .library35 .guides35{grid-template-columns:minmax(0,29%) minmax(0,1fr);gap:5%}
+}
+@media(max-width:767px){
+  .library35{padding-top:6px}
+  .library-heading{gap:10px 18px}
+  .library35 .query35{grid-template-columns:1fr;gap:16px;margin:25px 0 20px}
+  .library35 .query35 label{gap:0}
+  .library35 .guides35{display:flex;flex-direction:column;gap:21px}
+  .library35 .guides35 aside:not(.starter-links){order:0;display:flex;flex-wrap:wrap;gap:0 22px}
+  .library35 aside:not(.starter-links) :is(h2,.ic){display:none}
+  .library35 aside:not(.starter-links) a{
+    padding:8px 0;border:0;border-bottom:2px solid transparent;min-height:44px;font-size:14px
+  }
+  .library35 aside:not(.starter-links) a[aria-current]{color:var(--k);font-weight:400;border-color:var(--r)}
+  .library35 aside.starter-links{margin-top:16px}
+  .library35 .guideRows35 .sub35{padding-bottom:12px;min-height:34px}
+  .library35 .guideRows35 article{padding:16px 0 18px}
+  .library35 .guideRows35 .article35{font-size:clamp(20px,5.1vw,23px);gap:12px}
+  .library35 .pagenav{gap:2px}
+}
+@media(max-width:380px){
+  .library35 .guides35 aside:not(.starter-links){column-gap:16px}
+  .library35 .query35 input::placeholder{font-size:14px}
+}

@@ -1,18 +1,17 @@
 /* Company and manufacturing page */
-.works{--gap:clamp(32px,6vw,96px);--space:clamp(56px,6vw,96px);overflow-wrap:anywhere}
+.works{--gap:clamp(32px,6vw,96px);--space:var(--section-space);overflow-wrap:anywhere}
 .works :is(#capabilities,section[id]){scroll-margin-top:96px}
 .works :is(h1,h2,h3){text-wrap:balance;letter-spacing:-.032em}
 .works :is(h1,h2){font-family:var(--serif);font-weight:400;line-height:1.08}
-.works h1{font-size:clamp(43px,4.25vw,66px)}
-.works h2{font-size:clamp(34px,3.15vw,50px)}
+.works h1{font-size:var(--page-title)}
+.works h2{font-size:var(--section-title)}
 .works h3{font-size:clamp(19px,1.5vw,23px);font-weight:500;line-height:1.25;letter-spacing:-.02em}
 .works p{margin:0}
 .works img{width:100%;height:auto;object-fit:cover}
 .works-intro,.works-split,.works-heading{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1fr);gap:var(--gap);align-items:center}
 .works-intro{padding:10px 0 clamp(34px,3.4vw,58px)}
-.works .works-eyebrow{display:flex;gap:12px;align-items:center;line-height:1.45;font-size:12px;text-transform:uppercase;letter-spacing:.095em;margin-bottom:20px}
-.works-eyebrow:before{content:"";width:25px;height:2px;flex:none;background:var(--r)}
-.works .works-deck{font-size:clamp(16px,1.2vw,18px);max-width:58ch;color:var(--m);line-height:1.58;margin-top:20px;text-wrap:pretty}
+.works .works-eyebrow{margin-bottom:20px}
+.works .works-deck{font-size:var(--deck-size);max-width:58ch;color:var(--m);line-height:1.58;margin-top:20px;text-wrap:pretty}
 .works-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:26px}
 .works .btn{min-height:46px;text-align:center;padding-block:10px}
 .works .textlink{min-height:44px}
@@ -35,7 +34,6 @@
 .works-methods p,.works-quality li p{margin-top:9px;color:var(--m);font-size:16px;line-height:1.58}
 .works-quality{color:white;background:#222425}
 .works-quality .works-split{align-items:start}
-.works-quality .works-eyebrow:before{background:#ee6c58}
 .works-quality .works-deck,.works-quality li p{color:#d2d4d4}
 .works-quality .textlink{margin-top:16px;text-decoration-color:#aaa}
 .works-quality .textlink:hover{color:#fff;text-decoration-color:#fff}
@@ -71,8 +69,6 @@
 }
 @media(max-width:760px){
   .works{--space:44px}
-  .works h1{font-size:clamp(36px,7.5vw,43px)}
-  .works h2{font-size:32px}
   .works .works-eyebrow{margin-bottom:14px}
   .works .works-deck{margin-top:14px}
   .works-heading .works-deck{margin:0}

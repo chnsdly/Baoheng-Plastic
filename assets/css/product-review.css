@@ -1,3 +1,19 @@
+/* Dimension artwork must not set the minimum width of the specification grid. */
+.sheet33 .spec>*{min-width:0}
+.sheet33 .spec .drawing>a{display:block}
+.sheet33 .spec .drawing img{display:block;width:100%;max-width:100%;object-fit:contain}
+.sheet33 .drawing .between{gap:8px 18px;flex-wrap:wrap;align-items:baseline;margin-bottom:16px}
+.sheet33 .drawing h2{margin:0}
+.sheet33 .tablerow :is(dt,dd){min-width:0;overflow-wrap:anywhere;hyphens:auto}
+@media(min-width:768px){
+  .sheet33 .spec{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:768px) and (max-width:940px){
+  .sheet33 .spec{column-gap:4%}
+  .sheet33 .spec h2{font-size:28px}
+  .sheet33 .tablerow{gap:12px}
+}
+
 /* Product details and purchasing tools. Loaded only on product pages. */
 .product-actions .chat-inline{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:9px;background:#fff;border:1px solid #b6b9b8;font:500 15px/1.25 Arial,sans-serif;padding:10px 19px;color:var(--k)}
 .product-actions .chat-inline img{filter:brightness(0) saturate(100%) invert(34%) sepia(56%) saturate(655%) hue-rotate(102deg) brightness(89%)}
@@ -5,19 +21,18 @@
 .mainproduct .detail .product-actions{gap:12px 14px}
 .mainproduct .detail .product-actions .btn{min-height:44px;text-align:center;justify-content:center}
 .mainproduct .summary a{display:inline-block;margin-top:10px}
-.mainproduct .detail h1{hyphens:manual;text-wrap:balance}
-.mainproduct .detail .kicker{line-height:1.45}
+.mainproduct .detail h1{hyphens:manual;text-wrap:balance;letter-spacing:-.032em;line-height:1.12}
 .pallet-review .detail .loads{margin-top:22px;padding-block:20px}
 .pallet-review .reference-loads dd{white-space:nowrap;font-variant-numeric:tabular-nums}
-.reference-loads dd span{font:400 .56em/1 Arial,sans-serif;color:#474b4e;letter-spacing:0}
+.reference-loads dd span{font:400 max(13px,.55em)/1 Arial,sans-serif;color:#474b4e;letter-spacing:0}
 .pallet-review .summary{margin-top:16px;color:#52575a;font-size:15px;line-height:1.53;max-width:60ch}
 .review-tools{display:flex;align-items:center;flex-wrap:wrap;gap:3px 20px;margin-top:15px;color:#454749;font-size:14px}
+.document-tools{display:flex;align-items:center;flex-wrap:wrap;gap:inherit}
 .review-tools :is(a,button){display:inline-flex;gap:7px;align-items:center;border:0;min-height:38px;line-height:1.3;text-align:left}
-.review-tools a{color:var(--r)}
+.review-tools a{color:var(--r);margin-inline-end:auto}
 .review-tools svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55}
 .review-tools :is(a,button):hover{color:var(--r);text-decoration:underline;text-underline-offset:4px}
 .review-tools input{width:100%;padding:8px;border:1px solid var(--rule)}
-.pallet-review .media{min-width:0}
 .pallet-review .galmain:has(+ .tray33 [data-pic="1"][aria-current="true"]) img{mix-blend-mode:normal}
 .pallet-review .series-caption{margin-block-end:0}
 .fit-panel{background:#f2f3f2;border-block:1px solid #e7e8e6;scroll-margin-top:78px}
@@ -78,7 +93,6 @@
 .sheet33 .fork-info{border-bottom:0;padding-bottom:0}
 @media(max-width:767px){.pallet-review .review-tools button{min-height:44px}}
 @media(min-width:768px) and (max-width:1100px){
- .pallet-review .detail .reference-loads dd{font-size:24px}
  .fit-grid{column-gap:5%}
  .pallet-review .review-tools{gap:3px 14px;font-size:13px}
  .product-actions .chat-inline{font-size:14px;padding-inline:13px}
@@ -99,7 +113,6 @@
  .pallet-review .detail .reference-loads>div{padding-inline:11px}
  .pallet-review .detail .reference-loads>div:first-child{padding-left:0}
  .pallet-review .detail .reference-loads>div:last-child{padding-right:0}
- .pallet-review .detail .reference-loads dd{font-size:clamp(21px,6.4vw,30px)}
  .pallet-review .detail h1{margin:9px 0 7px}
  .fit-grid,.review-close{grid-template-columns:minmax(0,1fr);row-gap:22px;padding-block:34px}
  .fit-copy h2,.review-close h2{font-size:30px;margin:9px 0 12px}
@@ -118,7 +131,6 @@
  .mainproduct .product-actions :is(.btn,.chat-inline){font-size:13px;padding-inline:5px}
  .pallet-review .detail .reference-loads>div{padding-inline:7px}
  .pallet-review .detail .reference-loads dt{font-size:11px}
- .pallet-review .detail .reference-loads dd{font-size:20px}
  .fit-measures label{font-size:13px}
 }
 #inquiry .quote-fit{grid-column:1/-1;border-left:2px solid var(--r);background:#f5f5f3;padding:6px 12px 10px}
@@ -127,6 +139,61 @@
 #inquiry .quote-fit p{margin:0 0 0 26px;color:#474b4e;line-height:1.5;font-size:13px;overflow-wrap:anywhere}
 #inquiry .quote-fit textarea{height:auto;min-height:84px}
 #inquiry .quote-fit [hidden],#inquiry .quote-fit[hidden]{display:none!important}
+/* Keep the product name, model reference and measured values distinct. */
+.mainproduct .detailtop{gap:16px}
+.mainproduct .detailtop .kicker{font-size:12px;letter-spacing:.1em;gap:10px;color:#53585a;text-wrap:balance}
+.mainproduct .variant-code{display:block;font:500 15px/1.4 Arial,sans-serif;letter-spacing:.04em;color:#515559;margin-bottom:7px}
+.mainproduct .detailsize,.mainproduct .dims35,.compareCrates,.fit-outcome{font-variant-numeric:tabular-nums}
+.mainproduct .detail .loads div{display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+.mainproduct .detail .loads dt{color:#52575a;font-size:14px;line-height:1.35;text-wrap:balance}
+.mainproduct .detail .loads dd{margin:0;font:500 clamp(24px,2.1vw,34px)/1.1 Arial,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.mainproduct .media{min-width:0}
+.mainproduct .tray33 .thumbs{min-width:0;flex:0 1 auto;justify-content:flex-start;gap:9px}
+.mainproduct .tray33 .thumbs a{width:clamp(52px,5.5vw,76px);aspect-ratio:1.35;background:#f6f7f6;padding:4px}
+.mainproduct .thumbs img{min-height:0;mix-blend-mode:multiply}
+.mainproduct .photono33{font-size:13px;letter-spacing:.04em}
+.mainproduct .choose35 a{min-height:44px;justify-content:center}
+.mainproduct .choose35 a[aria-current=true]{border-color:var(--k);box-shadow:none}
+.mainproduct .choose35 a:focus-visible,.tray33 .thumbs a:focus-visible{outline-offset:-2px}
+.mainproduct .height-note{max-width:46ch;line-height:1.5}
+.mainproduct .summary:has(a){margin-bottom:0}
+.mainproduct .detail .product-actions .textlink{align-self:center}
+.fit-panel+.sheet33{background:#fff}
+.sheet33 .spec-notes summary{display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:16px;font-weight:500}
+.sheet33 .spec-notes summary::-webkit-details-marker{display:none}
+.sheet33 .spec-notes summary:after{content:"";width:14px;height:14px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.sheet33 .spec-notes[open] summary:after{background-size:100% 1.5px,0 0}
+.sheet33 .spec-notes summary:hover{color:var(--r)}
+.sheet33+.compare33{border-top:1px solid var(--rule)}
+.compare33 .matrix33 tbody tr.selected{color:var(--k);background:#f3f4f3}
+.compare33 .matrix33 tbody tr.selected .model33{color:var(--r)}
+.compare33 .matrix33 tbody th a .identity33 .model33{text-decoration:none}
+.compare33 .matrix33 tbody th a:is(:hover,:focus-visible) .model33{text-decoration:underline}
+@media(min-width:768px){
+ .sheet33 .tablerow{font-size:15px;padding-block:13px;line-height:1.45}
+ .compare33 .matrix33 .identity33{min-height:60px;padding-block:10px}
+ .compare33 .matrix33 thead th{white-space:normal;line-height:1.35}
+ .mainproduct .detail .product-actions .textlink{margin-inline-start:5px}
+}
+@media(min-width:1150px){
+ .wrap.sizes.compare33{grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:5%}
+ .compare33 .matrix33 tbody tr>th:first-child{width:36%}
+}
+@media(max-width:1100px){
+ .mainproduct .detailtop .kicker{letter-spacing:.065em;font-size:11px;gap:7px}
+ .mainproduct .detailtop .kicker:before{width:17px}
+ .mainproduct .detailtop{gap:10px}
+ .mainproduct .detail .loads dt{font-size:13px}
+ .mainproduct .detail .loads dd{font-size:clamp(21px,2.45vw,27px)}
+}
+@media(max-width:767px){
+ .mainproduct .detail h1{line-height:1.15}
+ .mainproduct .tray33 .thumbs a{width:clamp(50px,14vw,68px)}
+ .mainproduct .photono33{font-size:12px}
+ .mainproduct .detail .loads dd{font-size:clamp(19px,5.9vw,27px)}
+ .mainproduct .detail .loads dt{font-size:12px}
+ .mainproduct .detail .product-actions .textlink{justify-self:center}
+}
 @media print{
  @page{size:A4;margin:13mm 15mm}
  body:has(.pallet-print)>:not(main),main:has(.pallet-print)>:not(.pallet-print){display:none!important}

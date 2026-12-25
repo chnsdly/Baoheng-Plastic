@@ -1,4 +1,17 @@
 {{ define "main" }}
+  {{ if eq .Path "/thanks" }}
+    {{ $t := index site.Data.storefront .Language.Lang }}
+    <section class="wrap receipt" aria-labelledby="receipt-title">
+      <div class="kicker">Baoheng Plastic</div>
+      <h1 id="receipt-title">{{ .Title }}</h1>
+      <div class="receipt-message">{{ .Content }}</div>
+      <p>{{ $t.sendMore }} <a href="mailto:{{ site.Params.contact_email }}">{{ site.Params.contact_email }}</a></p>
+      <div class="actions">
+        <a class="btn" href="{{ "/products/" | relLangURL }}">{{ $t.catalogueLink }} {{ partial "store/icon.html" "right" }}</a>
+        <a class="textlink" href="{{ site.Home.RelPermalink }}">{{ i18n "home" }}</a>
+      </div>
+    </section>
+  {{ else }}
   <section class="basic-page">
     <div class="container container--narrow">
       <header class="basic-page__header">
@@ -19,4 +32,5 @@
       {{ end }}
     </div>
   </section>
+  {{ end }}
 {{ end }}

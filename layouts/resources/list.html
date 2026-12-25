@@ -4,18 +4,25 @@
 {{ $root := site.GetPage "/resources" }}
 {{ $emptyResource := partial "empty-resource-section.html" . }}
 {{ $buying := eq .Path "/resources/buying-guides" }}
-{{ partial "store/banner.html" (dict "page" . "title" .Title "picture" "warehouse-light") }}
+{{ partial "store/crumb.html" . }}
 <section class="wrap library35">
+  <header class="library-heading">
+    <h1>{{ .Title }}</h1>
+    {{ if not $emptyResource }}
+      <a class="textlink" href="{{ "/selection-support/" | relLangURL }}">{{ $t.help }} {{ partial "store/icon.html" "right" }}</a>
+    {{ end }}
+  </header>
   {{ if not $emptyResource }}
   <div class="query35 enhanced" inert>
-    <label>{{ $t.find }}<input name="articleSearch" type="search" placeholder="{{ $t.topic }}"></label>
+    <label class="library-search">{{ $t.find }}<input name="articleSearch" type="search" placeholder="{{ $t.topic }}"></label>
     <label>{{ i18n "products" }}<select name="group"><option value="">{{ $t.all }}</option>
       {{ range $i,$pair := partial "store/groups.html" . }}<option value="{{ $i }}">{{ index $pair 1 }}</option>{{ end }}
     </select></label>
   </div>
   {{ end }}
   <div class="guides35">
-    <aside><div class="kicker">{{ i18n "resources" }}</div><h2>{{ if $buying }}{{ $t.start }}{{ else }}{{ $t.browse }}{{ end }}</h2>
+    <aside{{ if $buying }} class="starter-links"{{ end }}>
+      <h2 class="kicker">{{ if $buying }}{{ $t.start }}{{ else }}{{ $t.browse }}{{ end }}</h2>
       {{ if $buying }}
         {{ $guides := .RegularPages }}
         {{ range $i,$prefix := slice "261204-1200" "261205-" "260814-" "261103-" }}
@@ -25,7 +32,7 @@
         {{ end }}
         <a class="all-resources" href="{{ $root.RelPermalink }}">{{ $root.LinkTitle }} {{ partial "store/icon.html" "right" }}</a>
       {{ else }}
-      <a href="{{ $root.RelPermalink }}">{{ $root.LinkTitle }} {{ partial "store/icon.html" "right" }}</a>
+      <a href="{{ $root.RelPermalink }}"{{ if eq . $root }} aria-current="page"{{ end }}>{{ $t.all }} {{ partial "store/icon.html" "right" }}</a>
       {{ range $root.Sections.ByWeight }}
         {{ if partial "empty-resource-section.html" . }}{{ continue }}{{ end }}
         <a href="{{ .RelPermalink }}" {{ if eq . $ }}aria-current="page"{{ end }}>{{ .LinkTitle }} {{ partial "store/icon.html" "right" }}</a>
@@ -45,7 +52,7 @@
       {{ else }}
       <div class="sub35"><span role="status">{{ $pager.TotalNumberOfElements }} · {{ .Title }}</span><button class="textlink" data-clear hidden>{{ $t.clear }}</button></div>
       <div id="latest">{{ range $pager.Pages }}
-        <article><div class="meta35">{{ .Parent.LinkTitle }} · {{ .Date.Format "2006-01-02" }}</div><a class="article35" href="{{ .RelPermalink }}">{{ .Title }}{{ partial "store/icon.html" "right" }}</a></article>
+        <article><div class="meta35">{{ if eq $root $ }}{{ .Parent.LinkTitle }} · {{ end }}{{ .Date.Format "2006-01-02" }}</div><a class="article35" href="{{ .RelPermalink }}">{{ .Title }}{{ partial "store/icon.html" "right" }}</a></article>
       {{ end }}</div>
       <div id="matches" hidden></div>
       <div class="resource-no-match">
@@ -62,7 +69,9 @@
     {{ $slug := lower .File.ContentBaseName }}
     {{ $group := (partialCached "store/resource-class.html" $slug $slug).family }}
     {{ $terms := printf "%s %v %v" $slug (.Params.tags | default slice) (.Params.products | default slice) | lower }}
-    {{ $entries = $entries | append (dict "title" .Title "url" .RelPermalink "terms" $terms "group" $group "label" (printf "%s · %s" .Parent.LinkTitle (.Date.Format "2006-01-02"))) }}
+    {{ $label := .Date.Format "2006-01-02" }}
+    {{ if eq $root $ }}{{ $label = printf "%s · %s" .Parent.LinkTitle $label }}{{ end }}
+    {{ $entries = $entries | append (dict "title" .Title "url" .RelPermalink "terms" $terms "group" $group "label" $label) }}
   {{ end }}
   <script id="articles" type="application/json">{{ $entries | jsonify | safeJS }}</script>
   {{ end }}

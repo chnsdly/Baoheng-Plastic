@@ -5,7 +5,7 @@ weight: 27
 industry_key: "cold-chain-frozen-food"
 hero:
   eyebrow: "Manutention basse température"
-  title: "Palettes et bacs en plastique pour chambres froides et surgelés"
+  title: "Palettes et bacs pour le stockage au froid"
   text: "Les environnements froids augmentent les risques d'impact et rendent la ténacité matière, le nettoyage, le gerbage et la discipline de manutention plus importants qu'en entrepôt ambiant."
   image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:

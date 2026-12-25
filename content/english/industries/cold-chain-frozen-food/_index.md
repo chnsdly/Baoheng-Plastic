@@ -5,7 +5,7 @@ weight: 27
 industry_key: "cold-chain-frozen-food"
 hero:
   eyebrow: "Low-temperature handling"
-  title: "Plastic pallets and crates for cold storage and frozen food"
+  title: "Plastic pallets and crates for cold storage"
   text: "Cold environments increase impact risk and make material toughness, cleaning, stacking, and handling discipline more important than in ambient warehouses."
   image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:

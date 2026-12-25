@@ -5,7 +5,7 @@ weight: 25
 industry_key: "printing-packaging"
 hero:
   eyebrow: "평평하고 깨끗한 취급."
-  title: "인쇄, 종이 및 포장 유통용 플라스틱 팔레트"
+  title: "종이와 포장재용 평면 팔레트"
   text: "인쇄 및 포장 작업은 종종 평평한 데크 지원, 깨끗한 표면, 안정적인 적재 및 생산, 저장, 배송 간 예측 가능한 이동을 필요로 합니다"
   image: "/images/products/pallet/print/industry-2.webp"
 challenges:

@@ -5,7 +5,7 @@ weight: 23
 industry_key: "pharmaceutical-hygienic-manufacturing"
 hero:
   eyebrow: "受控搬运"
-  title: "用于洁净制造环境的塑料搬运产品"
+  title: "洁净车间用托盘与容器"
   text: "医药和洁净生产区域使用的托盘与容器应便于清洁、识别和检查，并能按照区域要求进行隔离管理。"
   image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:

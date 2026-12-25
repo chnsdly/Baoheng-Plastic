@@ -5,7 +5,7 @@ description: "Cómo Baoheng Plastic recopila, utiliza y protege la información 
 robots: "noindex, follow"
 ---
 
-Fecha efectiva: 2025-12-16
+Fecha efectiva: 2025-12-16\
 Última actualización: 2026-12-26
 
 Esta Política de privacidad explica cómo Baoheng Plastic recopila y procesa información personal enviada a través del sitio web, formularios en línea, formularios de clientes potenciales de Facebook/Meta y comunicaciones relacionadas.

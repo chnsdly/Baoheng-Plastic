@@ -5,7 +5,7 @@ weight: 22
 industry_key: "food-beverage"
 hero:
   eyebrow: "Manejo higiénico"
-  title: "Palets y contenedores de plástico lavables para alimentación"
+  title: "Palés y cajas lavables para la industria alimentaria"
   text: "Las operaciones de alimentos y bebidas suelen necesitar superficies limpiables, selección controlada de material, separación por color y manejo estable desde producción hasta distribución."
   image: "/images/industry/food-1.jpg"
 challenges:

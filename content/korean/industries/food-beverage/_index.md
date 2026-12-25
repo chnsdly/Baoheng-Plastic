@@ -5,7 +5,7 @@ weight: 22
 industry_key: "food-beverage"
 hero:
   eyebrow: "위생적인 취급"
-  title: "식품 제조용 세척 가능한 플라스틱 팔레트 및 용기"
+  title: "식품 생산용 세척식 팔레트와 용기"
   text: "식음료 작업에서는 종종 청소 가능한 표면, 제어된 재질 선정, 색상 구역, 생산 및 유통 중 안정적인 취급이 필요합니다."
   image: "/images/industry/food-1.jpg"
 challenges:

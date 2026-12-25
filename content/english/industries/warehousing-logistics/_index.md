@@ -5,7 +5,7 @@ weight: 21
 industry_key: "warehousing-logistics"
 hero:
   eyebrow: "Warehouse pallet selection"
-  title: "Plastic pallets for racking, forklifts, and warehouse distribution"
+  title: "Plastic pallets for warehouse racking and transport"
   text: "Choose a pallet that matches the unit load, rack span, forklift or pallet jack, floor-stacking method, and empty-return plan. The right construction affects safety, service life, and total handling cost."
   image: "/images/home/industries-1.jpg"
 challenges:

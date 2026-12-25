@@ -5,13 +5,14 @@
 {{ $hints := .Params.hints }}
 <section class="wrap sales-contact selection-desk" aria-labelledby="selection-title">
   <div class="sales-contact__intro">
-    <div class="kicker">{{ .Title }}</div>
+    <p class="sales-contact__brand">{{ .Title }}</p>
     {{ $contexts := dict }}
     {{ range (site.GetPage "/industries").Sections }}
       {{ $contexts = merge $contexts (dict .Params.industry_key (dict "label" .LinkTitle "title" .Params.cta.title "tip" .Params.cta.text)) }}
     {{ end }}
     <h1 id="selection-title" data-contexts="{{ $contexts | jsonify }}">{{ .Params.heading }}</h1>
     <p class="sales-contact__lead">{{ .Params.intro }}</p>
+    <a class="skip-link" href="#selection-support-form">{{ .Params.request }}</a>
     <div class="select-family" role="group" aria-label="{{ i18n "products" }}">
       {{ range $i,$group := $groups }}
       <a href="{{ printf "/products/%s/" (index $group 0) | relLangURL }}" data-requirement="{{ index $hints (add $i 1) }}">
@@ -21,10 +22,6 @@
       {{ end }}
     </div>
     <p class="family-tip" data-tip aria-live="polite">{{ index $hints 0 }}</p>
-    <div class="selection-actions">
-      <a class="textlink" href="#selection-support-form">{{ .Params.request }} {{ partial "store/icon.html" "right" }}</a>
-      <a class="textlink" href="{{ "/products/" | relLangURL }}" data-browse>{{ .Params.explore }}</a>
-    </div>
   </div>
   <section class="sales-contact__inquiry" id="selection-support-form" aria-labelledby="sel-form-title" tabindex="-1">
     <div class="sales-contact__heading">
@@ -38,7 +35,10 @@
       {{ partial "lead-form.html" (dict "type" "selection-support" "page" . "sitekey" site.Params.turnstile_site_key "intent" "selection-support") }}
     </div>
   </section>
-  <div class="sales-contact__office"><a class="textlink" href="{{ "/contact/" | relLangURL }}">{{ i18n "contact_us" }} {{ partial "store/icon.html" "right" }}</a></div>
+  <div class="sales-contact__office selection-actions">
+    <a class="textlink" href="{{ "/products/" | relLangURL }}" data-browse>{{ .Params.explore }}</a>
+    <a class="textlink" href="{{ "/contact/" | relLangURL }}">{{ i18n "contact_us" }} {{ partial "store/icon.html" "right" }}</a>
+  </div>
 </section>
 <section class="wrap select-reference">
   <div>

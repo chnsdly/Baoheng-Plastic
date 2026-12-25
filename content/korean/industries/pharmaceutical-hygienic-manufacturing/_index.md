@@ -5,7 +5,7 @@ weight: 23
 industry_key: "pharmaceutical-hygienic-manufacturing"
 hero:
   eyebrow: "제어된 취급"
-  title: "위생적인 제조 환경을 위한 플라스틱 취급 제품"
+  title: "청정 생산 구역용 팔레트와 용기"
   text: "제약 및 위생 생산 구역은 청소하기 쉽고, 식별 및 검사 가능하며, 관리 구역 내에 유지할 수 있는 팔렛과 용기가 필요합니다."
   image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:

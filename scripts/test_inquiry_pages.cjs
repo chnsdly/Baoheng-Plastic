@@ -39,10 +39,24 @@ async function test() {
       const base = origin + prefix;
       next = base + "/thanks/";
       await page.goto(base + "/selection-support/");
-      await page.locator('main a[href="#selection-support-form"]').click();
+      // Pointer users pick a family and can enter the form directly.
+      const family = page.locator(".select-family button").first();
+      await family.click();
+      assert.equal(await family.getAttribute("aria-pressed"), "true", lang);
+      const message = page.locator("#selection-support-form textarea[name=message]");
+      await message.click();
+      assert.ok(await message.evaluate(el => el === document.activeElement), lang);
+
+      // Tab reveals a shortcut before the family controls. Check real keyboard access.
+      await page.locator("main .crumb a").last().focus();
+      await page.keyboard.press("Tab");
+      const skip = page.locator('main a[href="#selection-support-form"]');
+      assert.ok(await skip.evaluate(el => el === document.activeElement &&
+        el.getBoundingClientRect().width > 1 && el.getBoundingClientRect().height > 1), lang);
+      await page.keyboard.press("Enter");
       await page.waitForFunction(() => {
         const el = document.getElementById("selection-support-form");
-        return el && scrollY > 0 && el.getBoundingClientRect().top < innerHeight;
+        return el && document.activeElement === el && scrollY > 0 && el.getBoundingClientRect().top < innerHeight;
       });
       await page.goto(next + "?dl=brochure-a4");
       assert.equal(await download.getAttribute("href"), "/downloads/brochure-a4", lang);

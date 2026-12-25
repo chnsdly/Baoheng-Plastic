@@ -5,7 +5,7 @@ weight: 24
 industry_key: "chemical-spill-control"
 hero:
   eyebrow: "Manutention chimique"
-  title: "Palettes en plastique et bacs de rétention pour liquides"
+  title: "Palettes de rétention pour fûts et liquides"
   text: "Le stockage chimique et la manutention de fûts demandent plus que la capacité de charge. Il faut considérer rétention, contact chimique, plateau, accès chariot et procédures de sécurité."
   image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:

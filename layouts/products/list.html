@@ -9,12 +9,25 @@
   {{ if strings.HasPrefix $section $path }}{{ $cat = $k }}{{ end }}
   {{ if eq $section $path }}{{ $title = index $g 1 }}{{ end }}
 {{ end }}
-{{ partial "store/banner.html" (dict "page" . "title" $title "family" $cat) }}
 {{ if $root }}
+<header class="catalog-index">
+  {{ partial "store/crumb.html" . }}
+  <div class="wrap">
+    <h1>{{ $title }}</h1>
+    <a class="textlink" href="{{ "/selection-support/" | relLangURL }}">{{ $t.help }} {{ partial "store/icon.html" "right" }}</a>
+  </div>
+</header>
 <section class="wrap other35 family-overview"><div class="list">
-  {{ range $i,$group := partial "store/groups.html" . }}<a class="tile" href="{{ printf "/products/%s/" (index $group 0) | relLangURL }}"><figure>{{ partial "store/family-photo.html" (dict "index" $i) }}</figure><h3>{{ index $group 1 }}</h3></a>{{ end }}
+  {{ range $i,$group := partial "store/groups.html" . }}
+    <a class="tile" href="{{ printf "/products/%s/" (index $group 0) | relLangURL }}">
+      <figure>{{ partial "store/family-photo.html" (dict "index" $i) }}</figure>
+      <h2>{{ index $group 1 }} {{ partial "store/icon.html" "right" }}</h2>
+      <p>{{ index $t.familyUse $i }}</p>
+    </a>
+  {{ end }}
 </div></section>
 {{ else }}
+{{ partial "store/banner.html" (dict "page" . "title" $title "family" $cat) }}
 {{ $items := slice }}
 {{ $priority := slice "3-runner_1210" "nine-leg_1210" "double-faced_1210" "perimeter-base_1210" "food_green_1210" "blow-molding_1210" "3-runner_1208" "nine-leg_1111" "double-faced_1311" "3-runner_1412" "food_blue_1210" "nine-leg_1010" }}
 {{ range .RegularPagesRecursive.ByTitle }}

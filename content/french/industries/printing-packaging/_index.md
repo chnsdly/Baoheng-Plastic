@@ -5,7 +5,7 @@ weight: 25
 industry_key: "printing-packaging"
 hero:
   eyebrow: "Manutention plane et propre"
-  title: "Palettes en plastique pour l'impression, le papier et l'emballage"
+  title: "Palettes à plateau plein pour papier et emballages"
   text: "Les opérations d'impression et d'emballage exigent souvent un support plat, des surfaces propres, un gerbage stable et des mouvements prévisibles entre production, stockage et expédition."
   image: "/images/products/pallet/print/industry-2.webp"
 challenges:

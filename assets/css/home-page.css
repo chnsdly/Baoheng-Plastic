@@ -1,0 +1,130 @@
+/* The homepage uses a constant comparison order and the same units as the data sheets. */
+.entry .chooserLab .modelcopy dl{display:grid;grid-template-columns:1.08fr 1.4fr 1fr;gap:0;border-block:1px solid var(--rule);padding:15px 0;margin:19px 0 12px}
+.entry .chooserLab .modelcopy dl>div{display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-width:0;padding-inline:clamp(10px,1.3vw,20px)}
+.entry .chooserLab .modelcopy dl>div+div{border-left:1px solid var(--rule)}
+.entry .chooserLab .modelcopy dl>div:first-child{padding-left:0}
+.entry .chooserLab .modelcopy dl>div:last-child{padding-right:0}
+.entry .chooserLab .modelcopy dt{font:400 13px/1.32 Arial,sans-serif;overflow-wrap:anywhere;hyphens:auto;color:var(--m)}
+.entry .chooserLab .modelcopy dd{font:500 clamp(16px,1.23vw,20px)/1.25 Arial,sans-serif;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap}
+.entry .chooserLab .model-rating-note{font:400 14px/1.5 Arial,sans-serif;margin:0 0 16px;color:#555a5e;max-width:58ch}
+.entry .home-guides{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:6%;margin-top:35px}
+.entry .home-guides h3{font-size:clamp(20px,1.7vw,28px);line-height:1.21;overflow-wrap:anywhere;text-wrap:pretty}
+.entry .layout-feature{display:flex;flex-direction:column}
+.entry .layout-feature h3{display:flex;gap:18px;align-items:baseline;justify-content:space-between;font-size:clamp(25px,2.14vw,35px);margin-top:18px}
+.entry .layout-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:7%;background:#f2f4f5;padding:5% 7%;flex:1 0 auto;text-align:center}
+.entry .layout-preview span{font:500 13px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#454d55}
+.entry .home-guide-list{display:grid;grid-template-rows:repeat(3,1fr);border-bottom:1px solid var(--rule)}
+.entry .home-guide-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;column-gap:24px;row-gap:9px;padding:22px 0;border-top:1px solid var(--rule)}
+.entry .home-guide-list time{grid-column:1/-1;color:#606466;letter-spacing:.07em;font:400 12px/1.3 Arial,sans-serif}
+.entry .home-guides .ic{width:20px;height:20px;align-self:center;flex:none;color:var(--r);transition:transform .2s}
+.entry .home-guides a:is(:hover,:focus-visible) h3{color:var(--r)}
+.entry .home-guides a:is(:hover,:focus-visible) .ic{transform:translateX(3px)}
+@media(max-width:920px){
+ .entry .chooserLab .modelcopy dd{font-size:15px}
+ .entry .chooserLab .modelcopy dt{font-size:12px}
+ .entry .home-guides{column-gap:4%}
+}
+@media(max-width:767px){
+ .entry .home-guides{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:23px}
+ .entry .layout-preview{padding:3% 6% 6%;gap:6%}
+ .entry .layout-preview span{font-size:12px}
+ .entry .layout-feature h3{font-size:clamp(22px,5.8vw,28px);margin-top:14px}
+ .entry .home-guide-list a{padding:18px 0;row-gap:6px;column-gap:15px}
+ .entry .home-guide-list h3{font-size:clamp(19px,4.5vw,24px)}
+ .entry .chooserLab .modelcopy dl{margin-top:15px;padding:12px 0}
+}
+@media(max-width:370px){
+ .entry .chooserLab .modelcopy dl>div{padding-inline:7px}
+ .entry .chooserLab .modelcopy dd{font-size:14px}
+ .entry .layout-preview span{font-size:11px}
+}
+
+/* Group the models and common footprints as one buying decision. */
+.entry .range32{padding-block:var(--section-space) clamp(22px,2vw,32px)}
+.entry :is(.editor,.chooserLab,.reading){padding-block:var(--section-space)}
+.entry main .kicker{font-size:12px;line-height:1.45;letter-spacing:var(--label-track);gap:12px}
+.entry main .hero .kicker{font-size:12px}
+.entry main :is(.editor,.chooserLab,.plant32,.reading) h2{
+  font:400 var(--section-title)/1.12 var(--serif);letter-spacing:-.035em;margin:14px 0 0;max-width:none
+}
+.entry .hero h1{letter-spacing:-.038em;line-height:1.015}
+.entry .hero h1 span{letter-spacing:inherit}
+html:is(:lang(zh),:lang(ko)) #campaign h1{line-height:1.18;letter-spacing:.01em}
+html:lang(zh) #campaign h1{font-size:clamp(42px,5.1vw,86px)}
+.entry .hero .herocopy p{font-size:var(--deck-size);line-height:1.55}
+.entry .herofoot :is(.modelnote,.chapters button,.chapters small){font-size:13px;letter-spacing:.01em}
+.entry .range32 .fTitle{font-size:clamp(26px,2.36vw,38px);letter-spacing:-.028em;line-height:1.18}
+.entry .range32 .counter32,.entry .figure32{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.04em}
+.entry .recommend{flex-wrap:wrap;row-gap:6px}
+.entry .quick-sizes{
+  display:grid;grid-template-columns:40.5% repeat(3,minmax(0,1fr));gap:2.5%;
+  align-items:center;padding:18px 0 clamp(36px,3.5vw,56px)
+}
+.entry .quick-sizes a{justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.entry .quick-sizes>span{font-size:16px;color:var(--k)}
+.entry .quick-sizes .ic,.entry .home-guides .ic{width:18px;height:18px;flex:none;stroke-width:1.6}
+.entry .applicationRow button{min-height:58px;line-height:1.28;text-align:left}
+.entry .chooserLab .kicker span{
+  border-left:1px solid #a5a6a5;padding-left:12px;font-variant-numeric:tabular-nums;
+  font-size:14px;letter-spacing:.01em;text-transform:none;color:var(--m)
+}
+.entry .choices{margin-top:24px;gap:clamp(28px,3.5vw,56px)}
+.entry .choices button,.entry .steps32 button{font-size:15px;line-height:1.4;min-height:48px}
+.entry .model h3{font:400 clamp(27px,2.15vw,34px)/1.16 var(--serif);letter-spacing:-.02em;margin-bottom:10px}
+.entry .modelcopy p{max-width:55ch;text-wrap:pretty}
+.entry .modelcopy dl{font-variant-numeric:tabular-nums}
+.entry .modelcopy .textlink,.entry .plantbody>.textlink{display:inline-flex;align-items:center;gap:10px}
+.entry .home-guide-list time{font-size:13px;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+.entry .home-guides h3{letter-spacing:-.02em;line-height:1.22}
+.entry .layout-preview{background:#f2f4f5}
+.entry :is(.home-guide-list,.applicationRow,.modelcopy,.steps32) p{text-wrap:pretty}
+@media(min-width:768px){
+  html:lang(ko) #campaign h1{font-size:clamp(34px,4.45vw,76px)}
+  .entry .model{grid-template-columns:minmax(0,42%) minmax(0,52%);gap:6%;margin-top:32px}
+  .entry .object{display:grid;place-items:center;background:#f5f6f5;min-height:100%;padding:3% 6%}
+  .entry .object img{height:clamp(250px,22vw,350px);mix-blend-mode:multiply}
+  .entry .range32 .category{min-height:clamp(67px,5.8vw,92px)}
+  .entry .chooserLab .modelcopy{padding-block:6px}
+}
+@media(max-width:980px){
+  .entry .quick-sizes{grid-template-columns:30% repeat(3,minmax(0,1fr));gap:3%}
+  .entry .quick-sizes a{font-size:15px}
+  .entry .model{grid-template-columns:minmax(0,49%) minmax(0,47%);gap:4%}
+}
+@media(max-width:767px){
+  #campaign .campaign-view{mask-image:linear-gradient(transparent,#000 17%)}
+  html:lang(zh) #campaign h1{font-size:clamp(36px,10.4vw,58px)}
+  .entry .herofoot :is(.modelnote,.chapters button){font-size:12px}
+  .entry .hero .herocopy p{font-size:16px}
+  .entry main .kicker,.entry main .hero .kicker{font-size:11.5px;gap:10px}
+  .entry .range32{gap:14px;padding-bottom:20px}
+  .entry .range32 .category{min-height:61px;grid-template-columns:24px minmax(0,1fr) 39px}
+  .entry .range32 .fTitle{font-size:clamp(22px,6.1vw,27px)}
+  .entry .range32 .counter32,.entry .figure32{font-size:12px}
+  .entry .quick-sizes{grid-template-columns:1fr;gap:0;padding:20px 0 32px}
+  .entry .quick-sizes a{font-size:16px}
+  .entry main :is(.editor,.chooserLab,.reading) h2{margin-top:10px;text-wrap:balance}
+  .entry .applicationRow button{font-size:20px;min-height:54px}
+  .entry .model{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px}
+  .entry .model .object{background:#f5f6f5}
+  .entry .model .object img{height:clamp(174px,48vw,240px);mix-blend-mode:multiply}
+  .entry .choices{gap:8px;margin-top:16px}
+  .entry .choices button,.entry .steps32 button{font-size:14px;min-width:0;overflow-wrap:anywhere}
+  .entry .chooserLab .kicker span{padding-left:10px;font-size:13px;white-space:nowrap}
+  .entry .chooserLab .modelcopy p{font-size:15px}
+  .entry .chooserLab .modelcopy .model-rating-note{font-size:14px}
+  .entry .home-guide-list time{font-size:12px}
+}
+@media(max-width:400px){
+  .entry .choices button,.entry .steps32 button{font-size:13px}
+  .entry .chooserLab .kicker span{white-space:normal}
+}
+
+@media(max-width:479px){
+  .entry .chooserLab .between:lang(ru),.entry .reading .between:lang(ru){flex-direction:column;align-items:start;gap:14px}
+  .entry .chooserLab .between:lang(ru) h2,.entry .reading .between:lang(ru) h2{text-wrap:pretty}
+}
+@media(max-width:360px){
+  .entry .choices,.entry .steps32{gap:5px}
+  .entry .choices button{padding-inline:0}
+}

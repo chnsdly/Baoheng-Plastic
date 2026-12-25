@@ -5,7 +5,7 @@ weight: 24
 industry_key: "chemical-spill-control"
 hero:
   eyebrow: "Manejo químico"
-  title: "Palets de plástico y productos de contención para manejo seguro de líquidos"
+  title: "Palés de retención para bidones y líquidos"
   text: "El almacenamiento químico y el manejo de tambores exigen más que capacidad de carga. El comprador debe revisar contención, contacto químico, diseño de cubierta, acceso de montacargas y procedimientos de seguridad."
   image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:

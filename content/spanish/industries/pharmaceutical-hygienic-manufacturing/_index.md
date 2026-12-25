@@ -5,7 +5,7 @@ weight: 23
 industry_key: "pharmaceutical-hygienic-manufacturing"
 hero:
   eyebrow: "Manejo controlado"
-  title: "Productos plásticos de manejo para entornos de fabricación higiénica"
+  title: "Palés y cajas para zonas de producción limpia"
   text: "Las zonas farmacéuticas y de producción higiénica necesitan palets y contenedores fáciles de limpiar, identificar e inspeccionar, con una separación clara entre áreas."
   image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:

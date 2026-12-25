@@ -5,7 +5,7 @@ weight: 26
 industry_key: "agriculture-fresh-produce"
 hero:
   eyebrow: "鲜果蔬物流"
-  title: "用于鲜果蔬搬运的可重复周转筐和围板箱"
+  title: "果蔬周转筐与围板箱"
   text: "鲜果蔬周转筐和围板箱需要通风、排水，能够反复清洗和堆叠，并在空箱回收时尽量少占空间。"
   image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:

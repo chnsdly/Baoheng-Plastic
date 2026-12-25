@@ -5,7 +5,7 @@ weight: 27
 industry_key: "cold-chain-frozen-food"
 hero:
   eyebrow: "Manejo a baja temperatura"
-  title: "Palets y cajas de plástico para cámaras frías y congelados"
+  title: "Palés y cajas para cámaras frigoríficas"
   text: "Los ambientes fríos aumentan el riesgo de impacto y hacen que la tenacidad del material, la limpieza, el apilado y la disciplina de manejo sean más críticos que en almacenes a temperatura ambiente."
   image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:

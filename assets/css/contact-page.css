@@ -1,40 +1,45 @@
 /* Contact keeps direct sales channels alongside the shared inquiry form. */
 .sales-contact{
   display:grid;
-  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
   grid-template-rows:auto 1fr;
   grid-template-areas:"intro form" "office form";
-  gap:0 clamp(36px,7vw,118px);
+  gap:0 clamp(36px,5.5vw,96px);
   align-items:start;
   padding-block:clamp(8px,1.3vw,20px) clamp(55px,7vw,112px);
   overflow-wrap:anywhere;
 }
 .sales-contact__intro{grid-area:intro}
-.sales-contact__brand{display:flex;align-items:center;gap:12px;font-size:12px;line-height:1.4;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
-.sales-contact__brand:before{content:"";width:26px;height:2px;background:var(--r)}
+.sales-contact__brand{color:var(--m)}
 .sales-contact h1,.sales-contact h2{color:var(--k);font-family:var(--serif);font-weight:400;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
-.sales-contact h1{font-size:clamp(46px,4.65vw,76px);margin:16px 0}
-.sales-contact h2{font-size:clamp(29px,2.65vw,42px)}
-.sales-contact__lead{max-width:47ch;font-size:clamp(16px,1.18vw,19px);line-height:1.58;color:#4b5052;text-wrap:pretty}
-.sales-contact__links{margin-top:clamp(24px,2.6vw,42px);border-bottom:1px solid var(--rule)}
-.sales-contact__links a{display:grid;grid-template-columns:23px minmax(0,1fr) 18px;align-items:center;gap:16px;border-top:1px solid var(--rule);padding:16px 0;font-size:clamp(17px,1.4vw,22px);line-height:1.38}
+.sales-contact h1{font-size:var(--page-title);margin:16px 0}
+.sales-contact h2{font-size:clamp(28px,2.5vw,40px)}
+.sales-contact__lead{max-width:51ch;font-size:var(--deck-size);line-height:1.58;color:#4b5052;text-wrap:pretty}
+.sales-contact__links{margin-top:clamp(22px,2vw,34px);border-bottom:1px solid var(--rule)}
+.sales-contact__links a{display:grid;grid-template-columns:23px minmax(0,1fr) 18px;align-items:center;gap:14px;border-top:1px solid var(--rule);padding:14px 0;font-size:clamp(17px,1.4vw,21px);line-height:1.38}
 .sales-contact__links small{display:block;font-size:13px;color:var(--m);line-height:1.45;margin-bottom:3px}
 .sales-contact__links svg:first-child{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round}
 .sales-contact__links img{filter:brightness(0) invert(.16)}
-.sales-contact__links .ic{color:var(--r);font-size:18px}
+.sales-contact__links .ic{color:var(--r);font-size:17px}
+.sales-contact__links bdi{font-variant-numeric:tabular-nums}
 .sales-contact__links a:is(:hover,:focus-visible){color:var(--r)}
+.sales-contact__links a:focus-visible{outline:2px solid var(--r);outline-offset:3px}
 .sales-contact__office{grid-area:office;color:#4b5052;font-size:15px;line-height:1.55;padding-top:clamp(24px,2.5vw,36px)}
 .sales-contact__office address{font-style:normal;max-width:45ch}
 .sales-contact__office strong{display:block;color:var(--k);font-size:16px;margin-bottom:4px}
 .sales-contact__office p{margin-top:16px;font-size:14px}
 .sales-contact__office p span{display:block;color:var(--m);font-size:13px}
-.sales-contact__inquiry{grid-area:form;padding:clamp(24px,3.1vw,50px);background:var(--sheet,#f6f6f4);border-top:2px solid var(--k);scroll-margin-top:96px}
-.sales-contact__heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:7px 16px;margin-bottom:24px}
+.sales-contact__inquiry{grid-area:form;padding:clamp(24px,2.55vw,42px);background:var(--sheet,#f6f6f4);border-top:1px solid var(--k);scroll-margin-top:96px}
+.sales-contact__heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;margin-bottom:20px}
 .sales-contact__heading small{font-size:13px;color:var(--m)}
-.sales-contact .lead-form{gap:17px 18px}
+.sales-contact form.lead-form{gap:15px 18px}
 .sales-contact form.lead-form label{font-size:14px;line-height:1.45}
 .sales-contact form.lead-form :is(input:not([type=hidden]),textarea){border:1px solid #c5c7c6;padding:10px 12px;margin-top:6px;min-height:46px}
-.sales-contact form.lead-form textarea{min-height:88px}
+.sales-contact form.lead-form label:has(input){display:flex;flex-direction:column;justify-content:flex-end}
+.sales-contact form.lead-form label textarea{min-height:96px}
+.sales-contact form.lead-form :is(input,textarea){scroll-margin-top:100px}
+.sales-contact .lead-form .lead-form__privacy{line-height:1.55}
+.sales-contact .lead-form .cf-turnstile:empty{margin-bottom:-14px}
 .sales-contact form.lead-form :is(input,textarea)::placeholder{color:#686b6d}
 .sales-contact form.lead-form :is(input,textarea):focus-visible{border-color:var(--k);box-shadow:0 0 0 1px var(--k)}
 .sales-contact form.lead-form :is(input,textarea):user-invalid{border-color:var(--r)}
@@ -51,21 +56,30 @@
 }
 @media(max-width:880px){
   .sales-contact{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"intro" "form" "office";row-gap:32px;max-width:680px}
-  .sales-contact__brand{display:none}
+
   .sales-contact h1{margin:0 0 12px}
   .sales-contact__lead{max-width:58ch}
-  .sales-contact__links{margin-top:20px}
+  .sales-contact__links{margin-top:18px}
   .sales-contact__links a{padding:10px 0}
   .sales-contact__links small{margin:0}
   .sales-contact__office{padding-top:0}
 }
 @media(max-width:620px){
-  .sales-contact{padding-top:0;row-gap:26px}
-  .sales-contact h1{font-size:clamp(36px,9.5vw,48px)}
-  .sales-contact h2{font-size:28px}
+  .sales-contact{padding-top:0;row-gap:20px}
+  .sales-contact h2{font-size:27px}
+  .sales-contact__links a{padding:8px 0;min-height:50px;gap:10px}
+  .sales-contact__links a:is([href^="mailto:"],[href^="tel:"]) small{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .sales-contact__links svg:first-child,.sales-contact__links img{width:19px;height:19px}
+  .sales-contact__links a:last-child{border-bottom:0}
+  .sales-contact__links{border-bottom:0}
   .sales-contact__lead{font-size:15px}
-  .sales-contact__inquiry{margin-inline:calc(-1 * var(--pad));padding:24px var(--pad) 36px;scroll-margin-top:72px}
-  .sales-contact__heading{margin-bottom:18px}
+  .sales-contact__inquiry{margin-inline:calc(-1 * var(--pad));padding:22px var(--pad) 30px;scroll-margin-top:72px}
+  .sales-contact__heading{margin-bottom:16px}
   .sales-contact form.lead-form{grid-template-columns:minmax(0,1fr);gap:14px}
-  .sales-contact__office address{max-width:36ch}
+  .sales-contact form.lead-form label textarea{min-height:110px}
+  .sales-contact__office address{max-width:42ch}
+}
+@media(min-width:375px) and (max-width:620px){
+  .sales-contact form.lead-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sales-contact .lead-form label:has(input:is([name=email],[name=phone])){grid-column:1/-1}
 }

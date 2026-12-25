@@ -5,7 +5,7 @@ weight: 25
 industry_key: "printing-packaging"
 hero:
   eyebrow: "Manejo plano y limpio"
-  title: "Palets de plástico para impresión, papel y embalaje"
+  title: "Palés de superficie lisa para papel y embalajes"
   text: "Las operaciones de impresión y empaque suelen necesitar soporte plano, superficies limpias, apilado estable y movimiento predecible entre producción, almacén y despacho."
   image: "/images/products/pallet/print/industry-2.webp"
 challenges:

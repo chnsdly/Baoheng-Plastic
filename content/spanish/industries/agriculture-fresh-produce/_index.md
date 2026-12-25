@@ -5,7 +5,7 @@ weight: 26
 industry_key: "agriculture-fresh-produce"
 hero:
   eyebrow: "Logística de frescos"
-  title: "Cajas y cajas palet reutilizables para productos frescos"
+  title: "Cajas y contenedores para frutas y verduras"
   text: "Las cajas y cajas palet para productos frescos deben ventilar y drenar bien, soportar lavados y apilados repetidos y ocupar menos espacio cuando regresan vacías."
   image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:

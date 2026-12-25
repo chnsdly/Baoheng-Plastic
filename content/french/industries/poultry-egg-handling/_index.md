@@ -5,7 +5,7 @@ weight: 28
 industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "Circulation œufs et volaille"
-  title: "Palettes et bacs réutilisables pour la volaille et les œufs"
+  title: "Palettes et caisses pour volailles et œufs"
   text: "Les opérations volaille et œufs ont besoin de systèmes lavables, répétables et stables qui réduisent la casse, s'adaptent aux plateaux et simplifient le retour."
   image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:

@@ -5,7 +5,7 @@ weight: 24
 industry_key: "chemical-spill-control"
 hero:
   eyebrow: "화학물질 취급"
-  title: "더 안전한 액체 취급을 위한 플라스틱 팔레트 및 유출 제어 제품"
+  title: "드럼 보관용 누출 방지 팔레트"
   text: "화학물질 저장 및 드럼 취급은 단순한 하중 용량 이상을 필요로 합니다. 구매자는 유출 방지, 화학물질 접촉, 데크 설계, 지게차 접근 및 안전 절차를 고려해야 합니다."
   image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:

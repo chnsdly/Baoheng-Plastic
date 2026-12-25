@@ -5,7 +5,7 @@ weight: 21
 industry_key: "warehousing-logistics"
 hero:
   eyebrow: "Selección de palets para almacén"
-  title: "Palets de plástico para estanterías, montacargas y distribución"
+  title: "Palés de plástico para estanterías y transporte"
   text: "El palet debe adaptarse a la carga unitaria, la luz de la estantería, el montacargas o transpaleta, el apilado en el suelo y el retorno en vacío. Su construcción influye directamente en la seguridad, la vida útil y el coste total de manipulación."
   image: "/images/home/industries-1.jpg"
 challenges:

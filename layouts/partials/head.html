@@ -95,10 +95,19 @@
   {{- $files = $files | append (resources.Get "scss/support.scss" | toCSS) -}}
   {{- $bundle = "site-article" -}}
 {{- end -}}
-{{- $files = $files | append (resources.Get "css/storefront.css") (resources.Get "css/structure.css") -}}
+{{- $files = $files | append (resources.Get "css/storefront.css") (resources.Get "css/structure.css") (resources.Get "css/foundation.css") -}}
 {{- if and .IsPage (eq .Section "products") -}}
   {{- $files = $files | append (resources.Get "css/product-review.css") -}}
   {{- $bundle = "site-product" -}}
+{{- else if eq .Section "products" -}}
+  {{- $bundle = "site-catalog" -}}
+  {{- $files = $files | append (resources.Get "css/catalog-page.css") -}}
+{{- else if .IsHome -}}
+  {{- $bundle = "site-home" -}}
+  {{- $files = $files | append (resources.Get "css/home-page.css") -}}
+{{- else if and .IsSection (eq .Section "resources") -}}
+  {{- $bundle = "site-library" -}}
+  {{- $files = $files | append (resources.Get "css/library-page.css") -}}
 {{- else if eq .Section "industries" -}}
   {{- $bundle = "site-industries" -}}
   {{- $files = $files | append (resources.Get "css/industry-page.css") -}}

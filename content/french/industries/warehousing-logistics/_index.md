@@ -5,7 +5,7 @@ weight: 21
 industry_key: "warehousing-logistics"
 hero:
   eyebrow: "Sélection palettes entrepôt"
-  title: "Palettes en plastique pour rayonnages, chariots et distribution"
+  title: "Palettes en plastique pour racks et manutention"
   text: "La palette doit être adaptée à la charge unitaire, à la portée du rayonnage, au chariot ou au transpalette, au gerbage au sol et au retour à vide. Sa construction influence directement la sécurité, la durée de vie et le coût global de manutention."
   image: "/images/home/industries-1.jpg"
 challenges:

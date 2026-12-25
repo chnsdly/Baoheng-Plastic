@@ -5,7 +5,7 @@ weight: 23
 industry_key: "pharmaceutical-hygienic-manufacturing"
 hero:
   eyebrow: "Manutention contrôlée"
-  title: "Produits plastiques de manutention pour environnements hygiéniques"
+  title: "Palettes et bacs pour zones de production propres"
   text: "Les zones pharmaceutiques et de production hygiénique ont besoin de palettes et de conteneurs faciles à nettoyer, identifier et inspecter, avec une séparation claire entre les zones."
   image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:

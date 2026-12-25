@@ -3,8 +3,8 @@ title: "Aplicaciones por industria"
 description: "Palets de plástico, cajas palet, cajas y contenedores para almacenes, alimentación, cadena de frío, químicos, agricultura, impresión, fabricación higiénica y avicultura."
 hero:
   eyebrow: "Sectores"
-  title: "Palets y contenedores de plástico por sector"
-  text: "Un producto utilizado en estanterías tiene requisitos distintos de otro destinado a cámaras frías, zonas higiénicas o almacenes químicos. Elija su sector para ver productos adecuados y los datos que conviene confirmar antes de comprar."
+  title: "Palés y contenedores por sector"
+  text: "Elija su sector para comparar productos y ver qué debe comprobar antes de hacer un pedido, desde las medidas de la estantería hasta los requisitos de limpieza."
   image: "/images/industry/high-1.jpg"
 overview:
   title: "Elija según dónde y cómo se utilizará el producto"

@@ -5,7 +5,7 @@ weight: 23
 industry_key: "pharmaceutical-hygienic-manufacturing"
 hero:
   eyebrow: "Контролируемое обращение"
-  title: "Изделия из пластика для гигиенических производственных сред"
+  title: "Палеты и тара для чистых зон"
   text: "Фармацевтическим и гигиеническим производственным помещениям нужны поддоны и контейнеры, которые легко чистить, идентифицировать, проверять и хранить в контролируемых зонах."
   image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:

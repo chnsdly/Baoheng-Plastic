@@ -5,7 +5,7 @@ weight: 27
 industry_key: "cold-chain-frozen-food"
 hero:
   eyebrow: "低温搬运"
-  title: "冷库与冷冻食品用塑料托盘和周转筐"
+  title: "冷库用塑料托盘与周转筐"
   text: "低温环境会放大冲击风险，因此材料韧性、清洁、堆码和搬运纪律比常温仓库更重要。"
   image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:

@@ -5,7 +5,7 @@ weight: 28
 industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "蛋品与禽类周转"
-  title: "禽类与鸡蛋搬运用可重复塑料托盘和周转筐"
+  title: "禽蛋运输用托盘与周转筐"
   text: "禽类和鸡蛋工况需要可清洗、可重复、稳定的搬运系统，以降低破损、匹配蛋托并简化回收周转。"
   image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:

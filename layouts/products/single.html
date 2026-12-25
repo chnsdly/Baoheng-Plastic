@@ -5,6 +5,7 @@
 {{ $models := $p.models }}
 {{ $isPallet := strings.HasPrefix .Path "/products/pallets/" }}
 {{ $review := $p.rated }}
+{{ $askDimensions := and (not $models) (not $p.s.dimensions) (eq $p.kind "model") }}
 {{ $r := index site.Data.pallet_review .Language.Lang }}
 {{ $series := slice }}{{ $same := slice }}
 {{ if $isPallet }}
@@ -40,7 +41,7 @@
     <div class="detailtop"><div class="kicker">{{ .Parent.LinkTitle }}</div>
       {{ if $compare }}<a class="textlink" href="#comparison">{{ $t.compare }}</a>{{ end }}
     </div>
-    <h1>{{ if $p.variant }}{{ $p.title }}{{ else if and $review (eq .Language.Lang "en") }}{{ range $i,$word := split $p.name " " }}{{ if $i }} {{ end }}{{ if in $word "-" }}<span class="keep-model">{{ $word }}</span>{{ else }}{{ $word }}{{ end }}{{ end }}{{ else }}{{ $p.name }}{{ end }}</h1>
+    <h1>{{ if $p.variant }}<bdi class="variant-code">{{ $p.code }}</bdi> {{ $p.name }}{{ else if and $review (eq .Language.Lang "en") }}{{ range $i,$word := split $p.name " " }}{{ if $i }} {{ end }}{{ if in $word "-" }}<span class="keep-model">{{ $word }}</span>{{ else }}{{ $word }}{{ end }}{{ end }}{{ else }}{{ $p.name }}{{ end }}</h1>
     {{ if not $p.variant }}{{ with $p.code }}<div class="catalog-ref">{{ $t.model }} <bdi class="catalog-code">{{ . }}</bdi></div>{{ end }}{{ end }}
     {{ if $models }}
       <div class="choose35" role="group" aria-label="{{ $t.model }}"><span>{{ $t.model }}</span><div>
@@ -51,7 +52,7 @@
       <div class="dims35" aria-live="polite">{{ with index $models 0 }}{{ index site.Data.model_sizes .title | default $t.confirm }}{{ end }}</div>
       {{ if eq $p.id "foldable-crates" }}<p class="height-note">{{ (index site.Data.catalog .Language.Lang).heightNote }}</p>{{ end }}
     {{ else }}
-      <p class="detailsize">{{ if and (not $p.s.dimensions) (eq $p.kind "model") }}{{ $t.confirm }}{{ else }}{{ $p.s.dimensions }}{{ end }}{{ if and $p.s.dimensions $p.s.material }} · {{ end }}{{ $p.s.material }}</p>
+      <p class="detailsize">{{ $p.s.dimensions }}{{ if and $p.s.dimensions $p.s.material }} · {{ end }}{{ $p.s.material }}</p>
     {{ end }}
     {{ if $review }}
       <dl class="loads reference-loads">
@@ -80,13 +81,15 @@
           </a>
         {{ end }}
       {{ end }}
-      {{ if not $review }}<a href="{{ "/selection-support/" | relLangURL }}?product={{ $p.title | urlquery }}" data-help class="textlink">{{ $t.fit }}</a>{{ end }}
+      {{ if not $review }}<a href="{{ "/selection-support/" | relLangURL }}?product={{ $p.title | urlquery }}" data-help class="textlink">{{ if $askDimensions }}{{ $t.confirm }}{{ else }}{{ $t.fit }}{{ end }}</a>{{ end }}
     </div>
     {{ if $review }}
       <div class="review-tools">
         <a href="#fit-check">{{ $r.check }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5"/></svg></a>
-        <button type="button" data-print-sheet hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5zM14 9h1"/></svg>{{ $r.sheet }}</button>
-        <button type="button" data-copy-link="{{ .Permalink }}" data-done="{{ $r.copied }}" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 8l4-4a3 3 0 1 1 4 4l-4 4m-4-4L4 12a3 3 0 1 0 4 4l4-4M7 13l6-6"/></svg><span aria-live="polite">{{ $r.copy }}</span></button>
+        <div class="document-tools">
+          <button type="button" data-print-sheet hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5zM14 9h1"/></svg>{{ $r.sheet }}</button>
+          <button type="button" data-copy-link="{{ .Permalink }}" data-done="{{ $r.copied }}" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 8l4-4a3 3 0 1 1 4 4l-4 4m-4-4L4 12a3 3 0 1 0 4 4l4-4M7 13l6-6"/></svg><span aria-live="polite">{{ $r.copy }}</span></button>
+        </div>
         <input data-copy-fallback hidden readonly aria-label="{{ $r.copy }}" value="{{ .Permalink }}">
       </div>
     {{ end }}

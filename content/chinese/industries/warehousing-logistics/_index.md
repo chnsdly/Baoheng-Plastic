@@ -5,7 +5,7 @@ weight: 21
 industry_key: "warehousing-logistics"
 hero:
   eyebrow: "仓储托盘选型"
-  title: "用于货架、叉车搬运和配送周转的塑料托盘"
+  title: "仓储上架与搬运用塑料托盘"
   text: "选择托盘时应核对单托载重、货架跨度、叉车或液压车、地面堆码方式和空托回收计划。产品结构会直接影响使用安全、寿命和总体搬运成本。"
   image: "/images/home/industries-1.jpg"
 challenges:

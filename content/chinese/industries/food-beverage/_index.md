@@ -5,7 +5,7 @@ weight: 22
 industry_key: "food-beverage"
 hero:
   eyebrow: "卫生搬运"
-  title: "食品生产用可清洗塑料托盘和容器"
+  title: "食品生产用可清洗托盘与容器"
   text: "食品与饮料生产及配送通常需要易清洁表面、可控材料、颜色分区和稳定的搬运表现。"
   image: "/images/industry/food-1.jpg"
 challenges:

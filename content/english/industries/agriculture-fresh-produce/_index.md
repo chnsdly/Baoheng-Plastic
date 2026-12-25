@@ -5,7 +5,7 @@ weight: 26
 industry_key: "agriculture-fresh-produce"
 hero:
   eyebrow: "Produce logistics"
-  title: "Reusable crates and pallet boxes for fresh produce handling"
+  title: "Crates and pallet boxes for fresh produce"
   text: "Fresh produce crates and pallet boxes need good ventilation and drainage, must withstand repeated washing and stacking, and should save space when returned empty."
   image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:

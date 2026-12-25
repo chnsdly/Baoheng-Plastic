@@ -3,8 +3,8 @@ title: "Applications par industrie"
 description: "Palettes en plastique, caisses-palettes, bacs et conteneurs pour l'entreposage, l'agroalimentaire, le froid, la chimie, l'agriculture, l'impression, la pharmacie et l'aviculture."
 hero:
   eyebrow: "Secteurs d'activité"
-  title: "Palettes et conteneurs en plastique par secteur"
-  text: "Un produit utilisé en rayonnage n'a pas les mêmes exigences qu'un produit destiné au froid, à une zone hygiénique ou au stockage de produits chimiques. Choisissez votre secteur pour voir les produits adaptés et les informations à vérifier avant l'achat."
+  title: "Palettes et bacs par secteur"
+  text: "Choisissez votre secteur pour comparer les produits et vérifier les points essentiels avant de commander, des dimensions du rayonnage aux exigences de nettoyage."
   image: "/images/industry/high-1.jpg"
 overview:
   title: "Choisir selon le lieu et le mode d'utilisation"

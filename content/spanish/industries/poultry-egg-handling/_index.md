@@ -5,7 +5,7 @@ weight: 28
 industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "Circulación de huevos y aves"
-  title: "Palets y cajas reutilizables para aves y huevos"
+  title: "Palés y cajas para aves y huevos"
   text: "Las operaciones avícolas y de huevo necesitan sistemas lavables, repetibles y estables que reduzcan roturas, ajusten con las bandejas y simplifiquen el retorno."
   image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:

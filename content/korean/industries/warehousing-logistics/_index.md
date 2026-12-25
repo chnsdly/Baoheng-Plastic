@@ -5,7 +5,7 @@ weight: 21
 industry_key: "warehousing-logistics"
 hero:
   eyebrow: "창고 팔레트 선택"
-  title: "랙, 지게차 및 창고 유통용 플라스틱 팔레트"
+  title: "창고 랙 보관과 운반용 플라스틱 팔레트"
   text: "유닛 적재, 랙 간격, 지게차 또는 팔레트 잭, 바닥 적재 방식 및 빈팔레트 회수 계획에 맞는 팔레트를 선택하세요. 올바른 구조는 안전, 사용 수명 및 총 취급 비용에 영향을 줍니다."
   image: "/images/home/industries-1.jpg"
 challenges:

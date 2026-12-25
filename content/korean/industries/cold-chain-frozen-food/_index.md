@@ -5,7 +5,7 @@ weight: 27
 industry_key: "cold-chain-frozen-food"
 hero:
   eyebrow: "저온 취급"
-  title: "냉동 보관 및 냉동식품용 플라스틱 팔레트 및 상자"
+  title: "저온 창고용 팔레트와 상자"
   text: "저온 환경은 충격 위험을 증가시키며, 상온 창고보다 자재의 강도, 세척, 적재 및 취급 규율이 더 중요해집니다."
   image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:

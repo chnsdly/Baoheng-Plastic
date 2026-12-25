@@ -5,7 +5,7 @@ description: "Comment Baoheng Plastic collecte, utilise et protège les informat
 robots: "noindex, follow"
 ---
 
-Date d'entrée en vigueur : 2025-12-16
+Date d'entrée en vigueur : 2025-12-16\
 Dernière mise à jour : 2026-12-26
 
 Cette Politique de confidentialité explique comment Baoheng Plastic collecte et traite les informations personnelles transmises via le site web, les formulaires en ligne, les formulaires Facebook/Meta Lead Ads et les communications associées.

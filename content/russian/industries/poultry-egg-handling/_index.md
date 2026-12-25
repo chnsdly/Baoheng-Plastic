@@ -5,7 +5,7 @@ weight: 28
 industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "Обращение яиц и птицы"
-  title: "Многоразовые пластиковые поддоны и ящики для обработки птицы и яиц."
+  title: "Палеты и ящики для птицы и яиц"
   text: "Производство птицы и яиц требует моющихся, повторяемых и стабильных систем обработки, которые уменьшают вероятность поломки, поддерживают соответствие лотков и упрощают обратную циркуляцию."
   image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:

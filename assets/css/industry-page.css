@@ -2,12 +2,11 @@
 .sectors{--space:clamp(38px,4.25vw,74px);--gap:clamp(18px,2.2vw,36px);overflow-wrap:anywhere;padding:12px 0 var(--space)}
 .sectors :is(h1,h2,h3){text-wrap:balance;letter-spacing:-.03em}
 .sectors :is(h1,h2){font:400 clamp(31px,2.8vw,44px)/1.12 var(--serif)}
-.sectors h1{font-size:clamp(39px,3.65vw,60px);line-height:1.06}
+.sectors h1{font-size:var(--page-title);line-height:1.06}
 .sectors :is(a,summary):focus-visible{outline:2px solid var(--r);outline-offset:4px}
 .sectors :is(p,li){text-wrap:pretty;line-height:1.58;color:var(--m)}
-.sector-label{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.095em;font-size:12px;margin-bottom:16px}
-.sector-label:before{content:"";width:26px;height:2px;flex:none;background:var(--r)}
-.sector-copy{font-size:clamp(16px,1.15vw,18px);max-width:60ch;margin-top:18px}
+.sector-label{margin-bottom:16px}
+.sector-copy{font-size:var(--deck-size);max-width:60ch;margin-top:18px}
 .sectors-intro,.sector-hero,.sector-check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:var(--space)}
 .sectors-intro{margin-bottom:var(--space);align-items:end}
 .sector-hero>img{width:100%;aspect-ratio:1.58;max-height:430px;height:auto;object-fit:cover}
@@ -19,8 +18,8 @@
 .sector-card{display:block}
 .sector-scene,.sector-sample{overflow:hidden;margin-bottom:18px;background:#f4f5f5;aspect-ratio:1.5}
 .sector-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-.sector-card :is(h2,h3),.sector-guides a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:500 clamp(19px,1.44vw,24px)/1.25 Arial,sans-serif;letter-spacing:-.023em;text-wrap:pretty}
-.sector-card .ic,.sector-guides .ic{align-self:flex-start;margin-top:.12em;color:var(--r);transition:transform .24s ease}
+.sector-card :is(h2,h3),.sector-guides a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:400 clamp(22px,1.8vw,28px)/1.2 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
+.sector-card .ic,.sector-guides .ic{height:18px;width:18px;stroke-width:1.6;align-self:flex-start;margin-top:.21em;color:var(--r);transition:transform .24s ease}
 .sector-card p{margin-top:8px;max-width:48ch;font-size:15px}
 .sector-card:is(:hover,:focus-visible) :is(h2,h3),.sector-guides a:hover,.sector-check summary:hover{color:var(--r)}
 .sector-card:hover img{transform:scale(1.045)}
@@ -60,7 +59,6 @@
  .sectors-intro,.sector-hero,.sector-check,.sector-guides{grid-template-columns:100%}
  .sectors-intro{gap:0;margin-bottom:24px}
  .sector-hero{gap:24px}
- .sectors h1{font-size:clamp(32px,7.7vw,42px)}
  .sector-copy{margin-top:14px}
  .sector-actions{gap:14px 18px;margin-top:18px}
  .sector-actions .btn{padding:13px 15px}
@@ -73,7 +71,7 @@
  .sector-products .sector-card{display:grid;grid-template-columns:32% minmax(0,1fr);gap:14px;align-items:start}
  .sector-products .sector-card+.sector-card{border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
  .sector-sample{aspect-ratio:1.1;margin:0}
- .sector-card :is(h2,h3){font-size:18px;gap:6px}
+ .sector-card :is(h2,h3){font-size:20px;gap:6px}
  .sector-card p{font-size:14px;margin-top:5px;line-height:1.45}
 }
 @media(max-width:550px){

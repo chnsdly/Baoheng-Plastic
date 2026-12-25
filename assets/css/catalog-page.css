@@ -1,0 +1,90 @@
+/* The range index gives each family the same space. */
+.catalogmast h1{font-size:var(--page-title);line-height:1.1;letter-spacing:-.033em}
+.catalogmast .crumb:before{content:none}
+.catalog-index>.wrap:last-child{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding-block:12px 0}
+.catalog-index h1{font:400 var(--page-title)/1.1 var(--serif);letter-spacing:-.035em;padding:0;margin:0}
+.catalog-index .textlink{display:inline-flex;align-items:center;gap:.65em;margin:0}
+.catalog-index .ic,.family-overview .ic{width:18px;height:18px;flex:none;stroke-width:1.5}
+.family-overview.other35{padding-block:clamp(28px,3vw,48px) var(--section-space)}
+.family-overview .list{grid-template-columns:repeat(4,minmax(0,1fr))}
+.family-overview.other35 .tile figure{aspect-ratio:4/3;background:radial-gradient(ellipse at 45% 38%,#fafafa,#e6e8ea)}
+.family-overview .tile h2{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  margin:0;font:400 clamp(22px,1.95vw,32px)/1.18 var(--serif);
+  letter-spacing:-.022em;overflow-wrap:anywhere;text-wrap:balance
+}
+.family-overview .tile .ic{align-self:center;color:var(--r)}
+.catalog-index .textlink .ic{color:var(--r)}
+.family-overview .tile p{font-size:15px;line-height:1.52;margin:10px 0 0;color:var(--m);text-wrap:pretty;overflow-wrap:anywhere}
+.family-overview .tile:is(:focus-visible,:hover) h2{color:var(--r)}
+@media(max-width:980px){
+  .family-overview .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Keep search, filters and sorting together without a second dividing rule. */
+#filters .lookup label,#filters .extras35 label,#results .model-tools label{font:inherit;font-size:14px;color:var(--m)}
+#filters .lookup :is(input,select),#filters .extras35 select,#results .model-tools input{font-family:inherit;color:var(--k);font-size:16px}
+#filters .lookup :is(input,select,.refine35),#results .model-tools input{border-color:#b5babc}
+#results .model-tools input{border-width:0 0 1px;border-radius:0;padding-inline:0}
+#filters .lookup :is(input,select):focus,#results .model-tools input:focus{border-color:var(--r)}
+#results .sub35{padding-block:6px 16px}
+#filters .lookup{border-bottom:0}
+#results :is(#count,.sub35>span){font-variant-numeric:tabular-nums;font-weight:600}
+#results .viewmodes button[aria-pressed=true]{text-decoration:none}
+#results .viewmodes button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 3px;height:2px;background:currentColor}
+
+/* A model name, its application and the two comparable values. */
+#cards{row-gap:clamp(32px,3.5vw,58px)}
+#cards .tile h3{
+  font:inherit;font-weight:600;font-size:clamp(17px,1.26vw,21px);line-height:1.32;
+  letter-spacing:-.018em;text-wrap:balance
+}
+#results.pallet-results:lang(en) #cards .tile h3{max-width:22ch}
+#cards .tile .catalog-code{font-size:14px;font-weight:400;letter-spacing:0}
+#cards .tile .tag{color:var(--m);margin-bottom:10px}
+#cards .tile .data{border-color:var(--rule);gap:2px;font-size:14px;color:var(--k);line-height:1.5}
+#cards .tile .data em{font-size:.96em;color:var(--m)}
+#cards .tile .data .matched-load{font-weight:600;color:var(--r)}
+#results #cards figure.photo-card{padding:0}
+#results #cards figure.photo-card img{object-fit:cover}
+#results[data-cat="2"] #cards figure{background:#202225}
+#results[data-cat="2"] #cards figure img{mix-blend-mode:screen}
+
+/* Tables retain the same emphasis and number alignment as the grid. */
+#results :is(.catalog-table,#model-list table){font-size:15px;font-variant-numeric:tabular-nums}
+#results :is(.catalog-table,#model-list) thead th{font-size:14px;background:#f3f5f5;font-weight:500;color:var(--m)}
+#results :is(.catalog-table,#model-list) tbody :is(th,td){background:transparent;border-color:var(--rule)}
+#results .catalog-table tbody a{font-weight:600}
+#results .catalog-table .identity33 small{font-weight:400;font-size:14px}
+#results .catalog-table .steel-note{font-weight:400;font-size:13px}
+#results :is(.catalog-table,#model-list) tbody tr:hover{background:#f7f8f8}
+@media(max-width:767px){
+  .catalog-index>.wrap:last-child{padding-block:6px 0}
+  .catalogmast h1{font-size:clamp(36px,8vw,44px)}
+  .catalogmast .crumb{font-size:12px;line-height:1.4}
+  .catalogmast:has(.family-banner)::before{
+    background:linear-gradient(180deg,#191b1df5,#191b1d00 45%),linear-gradient(90deg,#191b1d 36%,#191b1dc9 55%,transparent 86%)
+  }
+  .catalogmast:has(.family-banner) h1{max-width:66%;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+  .catalogmast .family-banner{top:55%;width:min(54%,248px);right:-4%}
+  .family-overview .tile h2{font-size:clamp(18px,5vw,24px);gap:4px}
+  .family-overview .tile .ic{width:16px}
+  .family-overview .tile p{font-size:14px;line-height:1.45;margin-top:7px}
+  #filters .lookup label,#filters .extras35 label{font-size:13px}
+  #filters .lookup .query33{font-size:0}
+  #results .sub35{padding-block:12px 18px}
+  #results .model-tools{margin-bottom:18px}
+  #results .model-tools output:empty{display:none}
+  #cards .tile h3{font-size:clamp(15px,4vw,18px);letter-spacing:-.012em}
+  #cards .tile .tag,#cards .tile .catalog-code,#cards .tile .steel-note{font-size:13px}
+  #cards .tile .data{font-size:clamp(12.5px,3.42vw,14px);padding-top:8px}
+  #results .catalog-table tr{padding-block:18px}
+  #results .catalog-table .identity33{font-size:16px;line-height:1.35}
+  #results .catalog-table td::before{font-size:13px;line-height:1.45;margin-bottom:2px}
+  #results #model-list td{font-size:14px}
+}
+@media(max-width:359px){
+  .catalogmast:has(.family-banner){background:#191b1d}
+  .catalogmast .family-banner{display:none}
+  .catalogmast:has(.family-banner) h1{max-width:100%}
+}

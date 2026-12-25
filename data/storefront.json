@@ -36,6 +36,19 @@
     "u2": "Check the base contact points, roller spacing and transfer direction.",
     "u3": "Confirm the minimum temperature, storage duration and handling method.",
     "selection": "Pallet selection",
+    "catalogueLink": "Full catalog",
+    "sendMore": "To add a drawing, photo or order detail, email us at",
+    "familyUse": [
+      "Move loads by forklift, store them on racks or stack them on the floor.",
+      "Handle bulk goods in rigid or collapsible pallet-sized containers.",
+      "Sort, pick and deliver smaller items in reusable crates.",
+      "Collect and separate waste in wheeled bins."
+    ],
+    "baseUse": [
+      "Three runners bridge the rack beams. Check the clear span and the weight of each loaded pallet.",
+      "The legs nest into the pallet below, so empty pallets take up less space on the return trip.",
+      "A full bottom deck spreads the load across the goods below when loaded pallets are stacked."
+    ],
     "three": "One footprint, three designs",
     "rack": "Beam racking",
     "return": "Empty returns",
@@ -172,6 +185,19 @@
     "u2": "确认底部接触点、滚筒间距与输送方向。",
     "u3": "确认最低温度、存放时长和搬运方式。",
     "selection": "托盘选型",
+    "catalogueLink": "全部产品",
+    "sendMore": "如需补充图纸、照片或订单要求，请发送至",
+    "familyUse": [
+      "叉车搬运、上架存储或地面堆码。",
+      "大批量散件集装转运，可选固定式或折叠式。",
+      "用于零件分拣、生鲜周转和门店配送。",
+      "适用于园区、街道和厂区的垃圾分类与收运。"
+    ],
+    "baseUse": [
+      "三条底梁横跨货架横梁。选型时，先核对横梁净距和每托货物的重量。",
+      "九个支脚可以嵌入下方托盘，空托盘套叠后，回程更省车厢空间。",
+      "上下两面都有承载面。带货堆码时，底面能把重量分散到下层货物上。"
+    ],
     "three": "相同尺寸，三种结构",
     "rack": "横梁货架",
     "return": "空载回运",
@@ -308,6 +334,19 @@
     "u2": "Revise los contactos de la base, los rodillos y la dirección de traslado.",
     "u3": "Confirme la temperatura mínima, la duración y el manejo.",
     "selection": "Selección de palés",
+    "catalogueLink": "Catálogo completo",
+    "sendMore": "Si desea añadir un plano, una foto o datos del pedido, escríbanos a",
+    "familyUse": [
+      "Para mover cargas con carretilla, almacenarlas en estanterías o apilarlas.",
+      "Para mercancía a granel, con paredes fijas o plegables.",
+      "Para clasificar, preparar y repartir pedidos en cajas reutilizables.",
+      "Para separar y recoger residuos en contenedores con ruedas."
+    ],
+    "baseUse": [
+      "Los tres patines se apoyan en los largueros de la estantería. Compruebe la luz entre apoyos y el peso de cada palé cargado.",
+      "Las patas encajan en el palé inferior. Así, los palés vacíos ocupan menos espacio en el viaje de vuelta.",
+      "Al apilar palés cargados, la cubierta inferior reparte el peso sobre la mercancía de abajo."
+    ],
     "three": "Una medida, tres diseños",
     "rack": "Estantería",
     "return": "Retorno en vacío",
@@ -444,6 +483,19 @@
     "u2": "Vérifiez les appuis, l’écartement des rouleaux et le sens de transfert.",
     "u3": "Confirmez la température minimale, la durée et la manutention.",
     "selection": "Choix de palette",
+    "catalogueLink": "Tout le catalogue",
+    "sendMore": "Pour ajouter un plan, une photo ou une précision sur la commande, écrivez à",
+    "familyUse": [
+      "Manutention au chariot, stockage en rack et gerbage au sol.",
+      "Transport de marchandises en vrac en caisses rigides ou pliables.",
+      "Tri, préparation de commandes et livraison en bacs réutilisables.",
+      "Tri et collecte des déchets en bacs roulants."
+    ],
+    "baseUse": [
+      "Les trois semelles reposent sur les lisses du rayonnage. Vérifiez la portée libre et le poids de chaque palette chargée.",
+      "Les pieds s’emboîtent dans la palette du dessous. Les palettes vides prennent ainsi moins de place au retour.",
+      "En gerbage, le plancher inférieur répartit le poids de la palette chargée sur les marchandises du dessous."
+    ],
     "three": "Un format, trois structures",
     "rack": "Rayonnage",
     "return": "Retour à vide",
@@ -580,6 +632,20 @@
     "u2": "Проверьте точки опоры, шаг роликов и направление движения.",
     "u3": "Уточните минимальную температуру, срок хранения и способ перемещения.",
     "selection": "Выбор палеты",
+    "catalogueLink": "Весь каталог",
+    "baseTabs": ["На стеллаж", "Возврат", "В штабель"],
+    "sendMore": "Чертежи, фотографии и дополнения к заказу можно отправить на",
+    "familyUse": [
+      "Для перемещения погрузчиком, хранения на стеллажах и штабелирования.",
+      "Для перевозки сыпучих и штучных грузов в жёсткой или складной таре.",
+      "Для сортировки, комплектации и доставки товаров в оборотной таре.",
+      "Для раздельного сбора и вывоза отходов в баках на колёсах."
+    ],
+    "baseUse": [
+      "Три полоза опираются на балки стеллажа. Проверьте расстояние между опорами и вес каждой палеты с грузом.",
+      "Ножки входят в углубления нижней палеты. На обратном пути пустые палеты занимают меньше места.",
+      "При штабелировании нижний настил распределяет вес гружёной палеты по поверхности товара под ней."
+    ],
     "three": "Один размер, три конструкции",
     "rack": "Стеллажи",
     "return": "Порожний возврат",
@@ -716,6 +782,19 @@
     "u2": "바닥 접촉점, 롤러 간격 및 이동 방향을 확인하세요.",
     "u3": "최저 온도, 보관 기간 및 운반 방식을 확인하세요.",
     "selection": "팔레트 선택",
+    "catalogueLink": "전체 제품",
+    "sendMore": "도면, 사진 또는 추가 주문 정보를 아래 이메일로 보내 주세요.",
+    "familyUse": [
+      "지게차 운반, 랙 보관 및 바닥 적재에 사용합니다.",
+      "고정식 또는 접이식 대형 용기로 대량 화물을 옮깁니다.",
+      "반복 사용 가능한 상자로 소형 물품을 분류하고 배송합니다.",
+      "바퀴 달린 수거함으로 폐기물을 분리하고 수거합니다."
+    ],
+    "baseUse": [
+      "하부 러너 세 개가 랙 빔에 걸쳐 놓입니다. 빔 사이의 안쪽 간격과 적재된 팔레트 한 개의 무게를 확인하세요.",
+      "다리가 아래 팔레트에 들어가므로 빈 팔레트를 포개어 회수할 때 운송 공간을 줄일 수 있습니다.",
+      "화물이 실린 팔레트를 쌓을 때 하부 데크가 아래쪽 화물에 무게를 고르게 분산합니다."
+    ],
     "three": "같은 규격, 세 가지 구조",
     "rack": "빔 랙",
     "return": "빈 팔레트 회수",

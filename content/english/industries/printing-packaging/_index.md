@@ -5,7 +5,7 @@ weight: 25
 industry_key: "printing-packaging"
 hero:
   eyebrow: "Flat and clean handling"
-  title: "Plastic pallets for printing, paper, and packaging circulation"
+  title: "Flat-top pallets for paper and packaging"
   text: "Printing and packaging operations often need flat deck support, clean surfaces, stable stacking, and predictable movement between production, storage, and shipping."
   image: "/images/products/pallet/print/industry-2.webp"
 challenges:

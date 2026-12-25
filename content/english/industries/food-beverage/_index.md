@@ -5,7 +5,7 @@ weight: 22
 industry_key: "food-beverage"
 hero:
   eyebrow: "Hygienic handling"
-  title: "Washable plastic pallets and containers for food production"
+  title: "Washable pallets and containers for food production"
   text: "Food and beverage operations often need cleanable surfaces, controlled material selection, color zoning, and stable handling during production and distribution."
   image: "/images/industry/food-1.jpg"
 challenges:

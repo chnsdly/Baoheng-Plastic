@@ -3,8 +3,8 @@ title: "Industry Applications"
 description: "Plastic pallets, pallet boxes, crates, and containers for warehousing, food, cold chain, chemical handling, agriculture, printing, pharmaceutical, and poultry operations."
 hero:
   eyebrow: "Industries"
-  title: "Plastic pallets and containers by industry"
-  text: "A product used on warehouse racks has different requirements from one used in a freezer, hygiene area, or chemical store. Choose your industry to see relevant products and the details to confirm before buying."
+  title: "Pallets and containers by industry"
+  text: "Choose your industry to compare products and see what to check before ordering, from rack dimensions to cleaning requirements."
   image: "/images/industry/high-1.jpg"
 overview:
   title: "Choose products by where and how they will be used"

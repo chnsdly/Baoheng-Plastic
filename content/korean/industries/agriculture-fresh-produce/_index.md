@@ -5,7 +5,7 @@ weight: 26
 industry_key: "agriculture-fresh-produce"
 hero:
   eyebrow: "농산물 물류"
-  title: "신선 농산물 취급을 위한 재사용 가능한 상자 및 팔레트 박스"
+  title: "신선 농산물용 상자와 팔레트 박스"
   text: "신선 농산물 상자와 팔레트 박스는 충분한 통풍과 배수가 필요하며, 반복 세척과 적재를 견뎌야 하고, 비어 있을 때 공간을 절약할 수 있어야 합니다."
   image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:

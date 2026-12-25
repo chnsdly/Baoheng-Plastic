@@ -5,7 +5,7 @@ weight: 25
 industry_key: "printing-packaging"
 hero:
   eyebrow: "平整洁净搬运"
-  title: "用于印刷、纸张和包装周转的塑料托盘"
+  title: "印刷与包装用平面托盘"
   text: "印刷与包装工况通常需要平整板面、洁净表面、稳定堆垛，以及生产、仓储和发货之间可预测的搬运效率。"
   image: "/images/products/pallet/print/industry-2.webp"
 challenges:
