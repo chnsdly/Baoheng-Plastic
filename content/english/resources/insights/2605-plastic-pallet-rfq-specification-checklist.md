@@ -134,7 +134,7 @@ A pallet rating without test context is incomplete. Ask for:
 - deflection or other pass/fail rule where rack use matters;
 - whether first-order validation needs witness testing or third-party evidence.
 
-Many buyers use **ISO 8611** as a shared reference point for test language, but the purchase decision should still be tied to the buyer's actual lane and support condition ([ISO 8611 overview](https://www.iso.org/standard/36596.html)).
+Many buyers use **ISO 8611** as a shared reference point for test language, but the purchase decision should still be tied to the buyer's actual lane and support condition ([ISO 8611 overview](https://www.iso.org/standard/87543.html)).
 
 ### 10. Incoming and lot acceptance
 

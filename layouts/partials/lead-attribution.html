@@ -34,30 +34,38 @@
       }
     }
 
-    const referrerUrl = cleanUrl(document.referrer);
-    if (!state.landing_page_url) state.landing_page_url = cleanUrl(location.href);
-    if (!state.referrer_url && referrerUrl) state.referrer_url = referrerUrl;
-    if (!state.language) state.language = language;
-    if (!state.captured_at) state.captured_at = new Date().toISOString();
-
-    if (contentAsset && !state.content_asset) {
+    const params = new URLSearchParams(location.search);
+    const referrer = cleanUrl(document.referrer);
+    const external = referrer && new URL(referrer).origin !== location.origin ? referrer : "";
+    const tagged = utmKeys.some(key => params.get(key)?.trim());
+    // An external visit or new tagged URL replaces the entire campaign.
+    // The previous page inside this site is not a traffic source.
+    if (!state.captured_at || tagged || external) {
+      const previous = state.first_touch || state;
+      state = {
+        landing_page_url: cleanUrl(location.href),
+        captured_at: new Date().toISOString(),
+        referrer_url: external,
+      };
+      if (previous.captured_at) state.first_touch = previous;
+      for (const key of utmKeys) state[key] = (params.get(key) || "").trim().slice(0, 160);
+    }
+    state.language = language;
+    const prior = cleanUrl(state.referrer_url);
+    state.referrer_url = prior && new URL(prior).origin !== location.origin ? prior : "";
+    if (contentAsset) {
       state.content_asset = contentAsset;
-    } else if (!state.content_asset && referrerUrl) {
-      try {
-        const referrer = new URL(referrerUrl);
-        if (referrer.origin === location.origin && /\/resources\/[^/]+/.test(referrer.pathname)) {
-          state.content_asset = referrer.pathname;
-        }
-      } catch (_) {
-        // A malformed referrer is ignored.
+    } else if (referrer && !external && !tagged) {
+      const path = new URL(referrer).pathname;
+      if (/^\/(?:(?:en|es|fr|ru|zh|ko)\/)?resources\/(?:buying-guides|insights|case-studies|faq)\/[^/]+\/?$/.test(path)) {
+        state.content_asset = path;
       }
     }
-
-    const params = new URLSearchParams(location.search);
-    for (const key of utmKeys) {
-      const value = params.get(key);
-      if (value && !state[key]) state[key] = value.slice(0, 160);
+    // Keep the initial touch locally. Only the current complete campaign is sent to existing fields.
+    if (state.first_touch && Date.now() - Date.parse(state.first_touch.captured_at) > 90 * 24 * 60 * 60 * 1000) {
+      delete state.first_touch;
     }
+    if (!state.first_touch) state.first_touch = { ...state };
 
     window.baohengLeadAttribution = state;
     if (allowStorage) {

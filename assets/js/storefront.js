@@ -16,6 +16,16 @@
     history.replaceState(history.state, "", url);
   };
   const initial = new URL(location.href).searchParams;
+
+  // Keep the six thank-you pages in sync. Access still requires a server-side ticket.
+  const downloadLink = one("#dl-btn");
+  if (downloadLink) {
+    const slug = (initial.get("dl") || "").trim();
+    if (slug && slug.length <= 200 && !/[\/\\?#\x00-\x1f]/.test(slug) && !/^\.+$/.test(slug)) {
+      downloadLink.href = "/downloads/" + encodeURIComponent(slug);
+      downloadLink.hidden = false;
+    }
+  }
   // Copy only public catalogue state. Keep translated paths and local drafts separate.
   function syncLanguages(fields) {
     const params = new URLSearchParams();
@@ -331,6 +341,52 @@
     };
   }
 
+  // Catalogue ratings are stored in metric tonnes. Only parse a quantity with a unit.
+  // Preserve model numbers and the separate, ordered dimension search.
+  function loadQuery(input, language) {
+    const query = input.normalize("NFKC").toLowerCase().trim();
+    const units = /(?<![\d.,])(\d{1,3}(?: \d{3})+|\d+)([.,]\d+)?\s*(kgs?|kilograms?|公斤|千克|кг|킬로그램|toneladas?|tonnes?|tons?|公吨|吨|тонн[аы]?|т|톤|t)(?![a-zа-яё\d])/gu;
+    const loads = [...query.matchAll(units)];
+    const invalid = {invalid:true, rest:""};
+    if (!loads.length) {
+      if (/\d\s*(?:kg|公斤|千克|кг|吨|тонн|т|톤|t|lbs?|pounds?)(?![a-zа-яё\d])/u.test(query)) return invalid;
+      return {rest:query};
+    }
+    if (loads.length !== 1 || /[<≤]|>(?!\s*=)/.test(query)) return invalid;
+    const [raw, integer, fraction, unit] = loads[0];
+    if (/[-−]\s*$|(?:^|\s)\d{1,2}\s+$/.test(query.slice(0,loads[0].index))) return invalid;
+    const kg = /^(?:kgs?|kilograms?|公斤|千克|кг|킬로그램)$/.test(unit);
+    const thousands = /^(en|zh|ko)/i.test(language) ? "," : /^es/i.test(language) ? "." : " ";
+    let number = integer.replaceAll(" ","");
+    if (fraction) {
+      // For a three-digit suffix, honour the site's grouping convention.
+      // Ambiguous kg inputs must be restated, never silently reduced by 1,000.
+      if (fraction.length === 4 && Number(integer) !== 0 && fraction[0] === thousands) {
+        if (integer.length > 3) return invalid;
+        number += fraction.slice(1);
+      } else {
+        if (fraction.length > (kg ? 3 : 4)) return invalid;
+        number += "." + fraction.slice(1);
+      }
+    }
+    const minimum = Number(number) / (kg ? 1000 : 1);
+    if (!Number.isFinite(minimum*1000) || minimum <= 0) return invalid;
+    let rest = query.replace(raw, " ");
+    const ratings = {
+      dynamic: /\b(?:dynamic|din[aá]mica|dynamique)\b|动载(?:荷)?|динами(?:ка|ческая)|동\s*하중/gu,
+      static: /\b(?:static|est[aá]tica|statique)\b|静载(?:荷)?|стати(?:ка|ческая)|정\s*하중/gu,
+      racking: /\b(?:(?:sur|en)\s+)?rack(?:ing|able)?\b|(?:en\s+)?estanter[ií]a|货架(?:载荷|载)?|架载|上架|стеллаж(?:ная)?|랙\s*하중/gu
+    };
+    const requested = Object.keys(ratings).filter(key => ratings[key].test(rest));
+    if (requested.length > 1) return invalid;
+    const rating = requested[0];
+    if (rating) rest = rest.replace(ratings[rating], " ");
+    rest = rest.replace(/\b(?:load|capacity|carga|charge)\b|нагрузка|[≥>=:]/gu, " ").trim();
+    // Do not reinterpret a thousands separator when switching site languages.
+    const kgText = Number((minimum*1000).toFixed(2)) + " kg";
+    return {rest, rating, minimum, kgText, portable:query.replace(raw,kgText)};
+  }
+
   if (one("#model-list")) {
     const table = one("#model-list"), cards = one("#cards"), toggle = one("[data-display]");
     const q = one("[name=catalogQuery]"), rows = all("[data-family]", table);
@@ -394,45 +450,42 @@
     const loadPrompt = one("#load-choice");
     const loadFields = filters.filter(el => ["static","dynamic","racking"].includes(el.name));
     function render() {
-      // A bare weight may match any rating. A named load must match that field.
-      const query = q.value.trim().toLowerCase();
-      const load = query.match(/(\d+(?:[.,]\d+)?)\s*(tonnes?|tons?|kg|千克|кг|吨|т|t)(?![a-zа-я\d])/i);
-      let rest = load ? query.replace(load[0], " ") : query;
-      const ratingWords = {
-        dynamic: /\bdynamic(?: load)?\b|动载(?:荷)?|dinámica|dynamique|динамическая|동하중/i,
-        static: /\bstatic(?: load)?\b|静载(?:荷)?|estática|statique|статическая|정하중/i,
-        racking: /\brack(?:ing)?(?: load)?\b|货架(?:载荷|载)?|estantería|sur rack|стеллажная|랙 하중/i
-      };
-      const requested = load && Object.keys(ratingWords).find(key => ratingWords[key].test(rest));
-      if (requested) rest = rest.replace(ratingWords[requested], " ").replace(/(?:carga|charge|нагрузка|[≥>=])/gi, " ");
-      loadPrompt.hidden = !load || !!requested;
+      const language = document.documentElement.lang || "en";
+      const {rest, rating, minimum, invalid, kgText, portable} = loadQuery(q.value,language);
+      const clarify = invalid || (minimum && !rating);
+      loadPrompt.hidden = !minimum && !invalid;
       loadPrompt.replaceChildren();
-      let minimum;
-      if (load) {
-        const value = Number(load[1].replace(",",".")) / (/^(kg|千克|кг)$/i.test(load[2]) ? 1000 : 1);
-        minimum = value;
-        loadPrompt.append(loadPrompt.dataset.label);
-        for (const field of requested ? [] : loadFields) {
-          const button = document.createElement("button");
-          const available = [...field.options].filter(o => parseFloat(o.value) >= value)
-            .sort((a,b) => parseFloat(a.value) - parseFloat(b.value));
-          button.textContent = field.parentElement.firstChild.textContent.trim() + " " + (available[0]?.text || value + " t");
-          button.disabled = !available.length;
-          button.onclick = () => {
-            field.value = available[0].value;
-            q.value = rest.trim();
-            update();
-            q.focus({preventScroll:true});
-          };
-          loadPrompt.append(button);
+      if (invalid) {
+        loadPrompt.textContent = loadPrompt.dataset.example;
+      } else if (minimum) {
+        const amount = (minimum*1000).toLocaleString(language,{maximumFractionDigits:2}) + " kg";
+        if (!rating) loadPrompt.append(loadPrompt.dataset.label);
+        for (const field of loadFields) {
+          if (rating && field.name !== rating) continue;
+          const type = field.parentElement.firstChild.textContent.trim();
+          const label = type + " " + amount;
+          if (rating) {
+            loadPrompt.append(label);
+          } else {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = label;
+            button.disabled = ![...field.options].some(o => parseFloat(o.value) >= minimum);
+            button.onclick = () => {
+              q.value = (rest + " " + type + " " + kgText).trim();
+              update();
+              q.focus({preventScroll:true});
+            };
+            loadPrompt.append(button);
+          }
         }
       }
       const active = filters.filter(el => el.value);
       const matches = searchTerm(rest);
-      const metric = requested || ["racking","static","dynamic"].find(name => active.some(el => el.name === name)) ||
+      const metric = rating || ["racking","static","dynamic"].find(name => active.some(el => el.name === name)) ||
         (active.some(el => el.name === "handling" && el.value === "rated") ? "racking" : "dynamic");
-      const filtered = items.filter(el => matches(el.dataset) && active.every(field => passes(el.dataset,field)) &&
-        (!load || loadFields.some(field => (!requested || field.name === requested) && parseFloat(el.dataset[field.name]) >= minimum)));
+      const filtered = clarify ? [] : items.filter(el => matches(el.dataset) && active.every(field => passes(el.dataset,field)) &&
+        (!rating || parseFloat(el.dataset[rating]) >= minimum));
       if (sort.value === "size") filtered.sort((a,b) => area(a)-area(b));
       if (sort.value === "name") filtered.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name,undefined,{numeric:true}));
       const limit = Number(per.value) || items.length || 1;
@@ -445,9 +498,7 @@
         el.hidden = false;
         const stat = one("[data-stat]", el);
         if (stat) {
-          const key = load && !requested && !(parseFloat(el.dataset[metric]) >= minimum)
-              ? loadFields.find(field => parseFloat(el.dataset[field.name]) >= minimum).name
-              : el.dataset[metric] ? metric : "dynamic";
+          const key = el.dataset[metric] ? metric : "dynamic";
           stat.textContent = stat.dataset[key];
           stat.classList.toggle("matched-load", key !== "dynamic");
         }
@@ -462,8 +513,8 @@
       cards.hidden = mode === "table";
       table.hidden = !cards.hidden;
       mark("[data-view]", all("[data-view]").find(el => el.dataset.view === mode));
-      one("#count").textContent = filtered.length + " " + one("#results").dataset.unit;
-      one(".empty").hidden = !!filtered.length;
+      one("#count").textContent = clarify ? "" : filtered.length + " " + one("#results").dataset.unit;
+      one(".empty").hidden = !!filtered.length || !!invalid || !!one("button:enabled",loadPrompt);
       const nav = one(".pagenav");
       nav.replaceChildren();
       if (total > 1) for (let i=1; i<=total; i++) {
@@ -489,7 +540,7 @@
       const params = {page:page === 1 ? "" : page,view:cards.hidden ? mode : ""};
       controls.forEach(el => params[el.name] = el.selectedIndex === 0 ? "" : el.value);
       save(params);
-      syncLanguages(params);
+      syncLanguages(portable ? {...params, q:portable} : params);
     }
     function update() { page = 1; render(); }
     controls.forEach(el => el.addEventListener(el === q ? "input" : "change",update));

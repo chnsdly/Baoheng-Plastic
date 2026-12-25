@@ -1,64 +1,43 @@
 ---
 
-title: "Cómo especificar palets plásticos para cámaras de congelación de -25 °C a -18 °C"
-description: "Criterios para especificar palets plásticos en congelación de -25 °C a -18 °C, revisando material, impacto, limpieza y validación en frío."
+title: "Cómo elegir palets de plástico para cámaras de −25 a −18 °C"
+description: "Qué datos pedir al proveedor y cómo comprobar la resistencia al impacto, los apoyos y la deformación de un palet en frío."
 layout: "resources/"
 cover_image: "images/resources/2608-freezer-grade-plastic-pallet-selection-framework.webp"
 categories: "articles" # articles | downloads | news | faq
-tags: ["palets plásticos", "compras industriales", "almacén", "RFQ"]
-reading: "8 min"
+tags: ["palets de plástico", "selección de palets", "prueba de muestra de palet"]
+reading: "2 min"
 file_size: ""
 date: 2026-04-13
 popular: false
 ---
 
-Esta guía resume los criterios clave de **Cómo especificar palets plásticos para cámaras de congelación de -25 °C a -18 °C** para equipos de compras, almacén y logística que evalúan productos plásticos de manutención industrial.
+Un palet puede funcionar bien en el muelle y agrietarse al recibir un golpe después de varias horas a −25 °C. Antes de comparar dos ofertas, compruebe cuánto tiempo se acondicionó cada muestra en frío y a qué temperatura se realizó el ensayo.
 
-El objetivo es convertir condiciones reales de uso en criterios claros de RFQ, validación y aceptación, reduciendo riesgos antes de comprar en volumen.
-## Aplicación y alcance
+## Describa el recorrido y la exposición al frío
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+Una posición de estantería ocupada durante semanas y un circuito que cruza la puerta de la cámara varias veces por turno requieren comprobaciones distintas. Documente cada flujo por separado.
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
+| Factor | Datos que necesita el proveedor |
+| --- | --- |
+| Temperatura | Consigna, mínima observada, tiempo de permanencia y ciclos de cambio de temperatura |
+| Carga | Masa, distribución, puntos de contacto y duración del almacenamiento |
+| Manipulación | Equipo, sentido de entrada de las horquillas y zonas de impacto habitual |
+| Higiene | Lavado, productos utilizados y secado antes de volver a la cámara |
 
-## Datos que debe confirmar
+El polietileno de alta densidad (PEAD) suele ser un punto de partida. Pida el grado de resina, la proporción de material reciclado, las pruebas de impacto en frío y los controles entre lotes. La indicación «apto para congelación» aporta poco si se desconoce cómo se ensayó la pieza. En alimentación, contraste los materiales y la limpieza con el plan de higiene de la planta y su sistema de gestión de la inocuidad, por ejemplo [ISO 22000](https://www.iso.org/iso-22000-food-safety-management.html).
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+## Relacione el diseño de la base con los apoyos
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
+En estantería, examine el plano de un [palet de tres patines](/products/pallets/rackable-plastic-pallets/3-runner_1210/). Anote la orientación, la superficie de apoyo y la disposición de los refuerzos. Pasar de 900 a 1.100 mm de luz libre puede cambiar la deformación aunque el peso sea idéntico.
 
-## Criterios de validación
+En recorridos principalmente a nivel de suelo con retornos en vacío, valore un [palet encajable de nueve pies](/products/pallets/nestable-plastic-pallets/nine-leg_1210/). Ambos diseños son candidatos para estudiar. La aptitud en frío debe comprobarse para la configuración elegida.
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+## Prepare una prueba de 60 a 90 días
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
+1. Añada los criterios de aceptación en frío a la [solicitud de oferta](/resources/insights/2605-plastic-pallet-rfq-specification-checklist/). Defina con calidad qué daños obligan a apartar una unidad.
+2. Identifique las muestras y adapte el [plan de prueba piloto](/resources/insights/2604-plastic-pallet-pilot-program/) para incluir los turnos y zonas de mayor exposición al frío.
+3. Registre fisuras, golpes en las entradas, deformación durante el almacenamiento y estado tras el lavado. Compare incidencias por número de manipulaciones.
+4. Separe los daños por golpes en las puertas de los que aparecen tras una estancia prolongada. Confirme la combinación de resina, geometría y apoyos antes de ampliar el pedido.
 
-- Confirme el escenario de uso antes de aprobar muestras.
-- Vincule el requisito técnico con inspección de recepción y control de lote.
-- Mantenga fotos, mediciones y resultados de prueba como referencia del pedido.
-
-## Control de calidad
-
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
-
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-## Implementación
-
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
-
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-## Conclusión
-
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
-
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-- Confirme el escenario de uso antes de aprobar muestras.
-- Vincule el requisito técnico con inspección de recepción y control de lote.
-- Mantenga fotos, mediciones y resultados de prueba como referencia del pedido.
-
-## Conclusión
-
-Un programa de palets o contenedores plásticos funciona mejor cuando compras, operaciones, calidad y logística usan el mismo lenguaje técnico. Defina la aplicación, valide el modelo en condiciones reales y cierre los criterios de aceptación antes de escalar el pedido.
+Si el circuito incluye exportaciones, revise por separado la [guía sobre embalajes y NIMF 15](/resources/insights/2607-ispm15-export-pallet-compliance-framework/).

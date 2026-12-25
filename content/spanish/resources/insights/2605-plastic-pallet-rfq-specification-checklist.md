@@ -120,7 +120,7 @@ Una carga declarada sin contexto de ensayo está incompleta. Solicite:
 - regla de deflexión u otro criterio de aprobación;
 - si la validación inicial requiere testigo o evidencia de terceros.
 
-Muchos compradores usan **ISO 8611** como referencia común de lenguaje de ensayo, pero la decisión debe seguir vinculada a la ruta real del comprador ([resumen ISO 8611](https://www.iso.org/standard/36596.html)).
+Muchos compradores usan **ISO 8611** como referencia común de lenguaje de ensayo, pero la decisión debe seguir vinculada a la ruta real del comprador ([resumen ISO 8611](https://www.iso.org/standard/87543.html)).
 
 ### 10. Inspección de entrada y aceptación por lote
 

@@ -125,7 +125,7 @@ If cycle time drifts up while demand is stable, the problem is usually recovery 
 
 When pool size is large, technical failure rates can quickly become a planning issue. If the pallet spec is under-designed, damage rates rise and effective pool size shrinks.
 
-Use recognized test frameworks such as ISO 8611 when setting mechanical performance expectations with suppliers ([ISO 8611 standard page](https://www.iso.org/standard/36596.html)). For dimensions and interoperability references, ISO 6780 remains a useful baseline for pallet sizes in global systems ([ISO 6780 standard page](https://www.iso.org/standard/72358.html)).
+Use recognized test frameworks such as ISO 8611 when setting mechanical performance expectations with suppliers ([ISO 8611 standard page](https://www.iso.org/standard/87543.html)). For dimensions and interoperability references, ISO 6780 remains a useful baseline for pallet sizes in global systems ([ISO 6780 standard page](https://www.iso.org/standard/30524.html)).
 
 For first-time migration teams, this implementation sequence helps reduce ramp-up risk: [Plastic Pallet Pilot Program](/resources/insights/2604-plastic-pallet-pilot-program/) and [Plastic Pallet RFQ Checklist](/resources/insights/2605-plastic-pallet-rfq-specification-checklist/).
 

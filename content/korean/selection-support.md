@@ -9,7 +9,7 @@ hero:
   image: "images/home/industries-1.jpg"
   image_alt: "창고 및 물류 응용 분야의 플라스틱 팔레트 선택"
   primary_label: "제품 요구 사항"
-  primary_url: "#selection-support-form에 대한 자세한 정보"
+  primary_url: "#selection-support-form"
   secondary_label: "제품 분류"
   secondary_url: "/products/"
   proof_points:

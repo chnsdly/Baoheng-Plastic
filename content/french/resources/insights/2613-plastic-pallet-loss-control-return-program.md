@@ -1,64 +1,37 @@
 ---
 
-title: "Comment réduire la perte de palettes plastique en logistique en boucle fermée"
-description: "Programme pour réduire la perte de palettes plastique en boucle fermée avec règles de flux, propriété, KPI retour et exceptions."
+title: "Réduire les pertes de palettes dans un circuit fermé"
+description: "Comment suivre les soldes par client, traiter les écarts de comptage et organiser un essai de récupération des palettes sur 60 jours."
 layout: "resources/"
 cover_image: "images/resources/2613-plastic-pallet-loss-control-return-program.webp"
 categories: "articles" # articles | downloads | news | faq
-tags: ["palettes plastique", "achats industriels", "entrepôt", "RFQ"]
-reading: "9 min"
+tags: ["palettes plastiques", "emballage réemployable", "retour des vides"]
+reading: "2 min"
 file_size: ""
 date: 2026-05-06
 popular: false
 ---
 
-Ce guide résume les critères clés de **Comment réduire la perte de palettes plastique en logistique en boucle fermée** pour les équipes achats, entrepôt et logistique qui évaluent des produits plastiques de manutention industrielle.
+Une perte mensuelle de 2 % sur un parc de 8 000 palettes représente 160 unités à remplacer chaque mois, à volume constant. Avant de commander les 160 unités, vérifiez ce qui manque réellement. Une palette en attente de collecte, une palette cassée et une palette introuvable appellent trois décisions différentes.
 
-L’objectif est de transformer les conditions réelles d’utilisation en critères clairs de RFQ, de validation et d’acceptation avant une commande en volume.
-## application et périmètre
+## Tenir un solde par partenaire
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+Pour chaque dépôt ou client, partez du solde initial, ajoutez les unités dont il a accusé réception et déduisez les retours confirmés et les sorties justifiées. Gardez les écarts de réception dans une liste distincte jusqu’à leur résolution.
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
+| Étape | Preuve à conserver | Écart à examiner |
+| --- | --- | --- |
+| Expédition | Date, modèle, quantité et référence de transport | Chargement différent du bon de départ |
+| Réception | Quantité reconnue et réserves du destinataire | Écart entre les deux comptages |
+| Retour des vides | Bon d’enlèvement et comptage à l’arrivée | Vides collectés mais non réintégrés au parc |
 
-## Données à confirmer
+Dans un circuit interne, un état des transferts et un calendrier de collecte peuvent suffire. Avec un distributeur ou un sous-traitant, convenez par écrit du propriétaire, du lieu de restitution, du délai et de la personne qui traite les écarts. Pour un trajet sans retour, intégrez le coût du support à l’offre dès le départ.
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+## Adapter le suivi à la valeur de la palette
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
+Sur un circuit régulier, une [palette à trois semelles](/products/pallets/rackable-plastic-pallets/3-runner_1210/) peut circuler entre production, stockage et expédition. Un marquage moulé identifie le propriétaire. Ajoutez un code individuel si vous devez prouver quelle unité a changé de site. Évaluez la RFID lorsque les volumes et la répétition des passages justifient des lecteurs dédiés.
 
-## Critères de validation
+## Distinguer retard et perte
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+Classez les écarts par ancienneté, de 0 à 7 jours, de 8 à 30 jours, de 31 à 60 jours et au-delà. Confiez chaque dossier à une personne qui vérifie les justificatifs, programme la reprise ou soumet le différend au responsable commercial. Appliquez les règles de consigne ou de facturation convenues avec le partenaire.
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-- Confirmez le scénario d'utilisation avant d'approuver les échantillons.
-- Reliez l'exigence technique à l'inspection de réception et au contrôle de lot.
-- Conservez photos, mesures et résultats d'essai comme référence de commande.
-
-## Contrôle qualité
-
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
-
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-## Mise en œuvre
-
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
-
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-## Conclusion
-
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
-
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-- Confirmez le scénario d'utilisation avant d'approuver les échantillons.
-- Reliez l'exigence technique à l'inspection de réception et au contrôle de lot.
-- Conservez photos, mesures et résultats d'essai comme référence de commande.
-
-## Conclusion
-
-Un programme de palettes ou conteneurs plastique fonctionne mieux lorsque achats, opérations, qualité et logistique partagent le même langage technique. Définissez l'application, validez le modèle en conditions réelles et verrouillez les critères d'acceptation avant de passer à l'échelle.
+Pendant 60 jours, examinez chaque semaine le solde, les délais, le taux de retour à temps et la valeur des unités récupérées. Si les pertes restent faibles mais que les délais augmentent, reprenez le [calcul du parc nécessaire](/resources/insights/2612-plastic-pallet-pool-sizing-method/) avant d’attribuer la pénurie à de nouvelles disparitions.

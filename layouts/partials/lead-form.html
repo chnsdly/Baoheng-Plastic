@@ -70,17 +70,10 @@
 <script>
   (function(){
     const p = new URLSearchParams(location.search);
-    const directKeys = ["intent","industry","product","product_ref","content_asset","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
-    const attributionKeys = ["language","referrer_url","landing_page_url","content_asset","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
-    let attribution = window.baohengLeadAttribution || {};
-    const allowStorage = navigator.doNotTrack !== "1" && window.globalPrivacyControl !== true;
-    if (!Object.keys(attribution).length && allowStorage) {
-      try {
-        attribution = JSON.parse(localStorage.getItem("baoheng_lead_attribution_v1") || "{}");
-      } catch (_) {
-        attribution = {};
-      }
-    }
+    const directKeys = ["intent","industry","product","product_ref","content_asset"];
+    const attributionKeys = ["referrer_url","landing_page_url","content_asset","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
+    const attribution = window.baohengLeadAttribution || {};
+    const successKey = "baoheng_confirmed_lead_v2";
 
     for (const k of directKeys) {
       const value = p.get(k);
@@ -98,14 +91,14 @@
       });
     }
 
-    function rememberPendingSubmission(form) {
+    function rememberConfirmedSubmission(data) {
         const allowed = ["form_type", "intent", "industry", "product", "language", "content_asset"];
         const pending = { submitted_at: Date.now() };
         for (const key of allowed) {
-          const field = form.querySelector(`[name="${key}"]`);
-          if (field && field.value) pending[key] = String(field.value).slice(0, 160);
+          const field = data.get(key);
+          if (field) pending[key] = String(field).slice(0, 160);
         }
-        try { sessionStorage.setItem("baoheng_pending_lead_submit_v1", JSON.stringify(pending)); } catch (_) {}
+        try { sessionStorage.setItem(successKey, JSON.stringify(pending)); } catch (_) {}
     }
 
     function resetTurnstile() {
@@ -115,6 +108,8 @@
     }
 
     document.querySelectorAll("form.lead-form").forEach((form) => {
+      // One ID per unchanged draft; never persist contact fields in browser storage.
+      let lastDraft = "", submissionId = "";
       form.addEventListener("submit", async (event) => {
         if (document.body.hasAttribute("data-preview")) {
           event.preventDefault();
@@ -124,13 +119,13 @@
           status.focus();
           return;
         }
-        rememberPendingSubmission(form);
+        try { sessionStorage.removeItem(successKey); } catch (_) {}
         if (typeof window.fetch !== "function" || typeof window.FormData !== "function") return;
 
         event.preventDefault();
         const button = form.querySelector('button[type="submit"]');
         const status = form.querySelector(".lead-form__status");
-        if (!button || !status) return;
+        if (!button || !status || button.disabled) return;
 
         const originalLabel = button.textContent;
         status.hidden = true;
@@ -140,15 +135,32 @@
 
         let failed = false;
         try {
+          const data = new FormData(form);
+          const draft = JSON.stringify(Array.from(data.entries()).filter(([key]) => key !== "cf-turnstile-response"));
+          if (draft !== lastDraft) {
+            lastDraft = draft;
+            submissionId = window.crypto?.randomUUID?.() || "";
+          }
+          if (submissionId) data.set("submission_id", submissionId);
           const response = await fetch(form.action, {
             method: "POST",
-            body: new FormData(form),
+            headers: { "Accept": "application/json" },
+            body: data,
             credentials: "same-origin",
           });
-
-          if (response.ok && response.redirected && response.url) {
-            window.location.assign(response.url);
-            return;
+          if (response.status === 409) lastDraft = "";
+          if (response.ok) {
+            const receipt = response.redirected
+              ? { saved: true, created: true, redirect: response.url }
+              : await response.json().catch(() => null);
+            if (receipt?.saved === true && receipt.redirect) {
+              const next = new URL(receipt.redirect, location.origin);
+              if (next.origin === location.origin && /^\/(?:[a-z]{2}\/)?thanks\/?$/.test(next.pathname)) {
+                if (receipt.created === true) rememberConfirmedSubmission(data);
+                window.location.assign(next.href);
+                return;
+              }
+            }
           }
 
           failed = true;

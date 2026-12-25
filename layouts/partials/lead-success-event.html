@@ -1,7 +1,7 @@
 <script>
   (function () {
     if (!/\/thanks\/?$/.test(location.pathname)) return;
-    const key = "baoheng_pending_lead_submit_v1";
+    const key = "baoheng_confirmed_lead_v2";
     let pending = null;
     try {
       pending = JSON.parse(sessionStorage.getItem(key) || "null");

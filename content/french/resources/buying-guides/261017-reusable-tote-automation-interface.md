@@ -5,7 +5,7 @@ layout: "resources/"
 cover_image: "images/products/crate-box/foldable-crates-industry-2.jpg"
 cover_alt: "Bac plastique réutilisable présenté pour contrôler sa géométrie et ses interfaces"
 categories: "buying-guides"
-tags: ["bacs plastiques réutilisables", "automatisation d'entrepôt", "convoyeurs", "AS/RS", "plateau porteur"]
+tags: ["bacs plastiques réutilisables", "automatisation d’entrepôt", "convoyeurs", "AS/RS", "plateau porteur"]
 reading: "7 min"
 file_size: ""
 date: 2026-10-17

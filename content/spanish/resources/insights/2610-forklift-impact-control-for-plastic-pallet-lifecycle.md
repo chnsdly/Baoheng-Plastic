@@ -1,64 +1,40 @@
 ---
 
-title: "Control de impactos de montacargas para prolongar la vida útil del palet plástico"
-description: "SOP para reducir daños por montacargas en palets plásticos mediante control de impactos, códigos de incidente y reglas por carril."
+title: "Golpes de carretilla en palets de plástico: cómo localizar la causa"
+description: "Clasifique los daños y compare incidencias por cada 1.000 manipulaciones antes de cambiar de diseño o material."
 layout: "resources/"
 cover_image: "images/resources/2610-forklift-impact-control-for-plastic-pallet-lifecycle.webp"
 categories: "articles" # articles | downloads | news | faq
-tags: ["palets plásticos", "compras industriales", "almacén", "RFQ"]
-reading: "9 min"
+tags: ["palets de plástico", "seguridad de almacén", "aceptación de palets"]
+reading: "2 min"
 file_size: ""
 date: 2026-04-19
 popular: false
 ---
 
-Esta guía resume los criterios clave de **Control de impactos de montacargas para prolongar la vida útil del palet plástico** para equipos de compras, almacén y logística que evalúan productos plásticos de manutención industrial.
+Si varios palets presentan grietas en el mismo borde de entrada, empiece por comprobar dónde ocurre el golpe. Una incidencia concentrada en un pasillo apunta a una investigación distinta de la que requiere un daño repartido por todo un lote.
 
-El objetivo es convertir condiciones reales de uso en criterios claros de RFQ, validación y aceptación, reduciendo riesgos antes de comprar en volumen.
-## Aplicación y alcance
+## Use los mismos criterios en todos los turnos
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+Registre la ubicación, la maniobra, el equipo y el turno. Una fotografía tomada desde el mismo ángulo facilita la comparación. La siguiente clasificación sirve para organizar los avisos dentro del procedimiento de seguridad de la planta.
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
+| Código | Observación | Actuación que se debe registrar |
+| --- | --- | --- |
+| A | Marca superficial sin efecto estructural comprobado | Documentar y vigilar la evolución |
+| B | Deformación local que puede afectar al uso | Suspender el uso en estantería y evaluar otros usos antes de autorizarlos |
+| C | Grieta estructural | Retirar el palet de circulación |
+| D | Golpe con posible daño a la mercancía | Aislar el conjunto e investigar tanto la carga como el palet |
 
-## Datos que debe confirmar
+## Investigue por zona de trabajo
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+Un impacto en la base de un [palet de tres patines](/products/pallets/rackable-plastic-pallets/3-runner_1210/) puede modificar el contacto con los largueros. Contraste la geometría con la [lista de comprobación de apoyos y refuerzos](/resources/insights/2603-racking-pallet-steel-reinforcement-checklist/). En el muelle, diferencie los golpes al recoger el palet de los que se producen durante giros y traslados. A la salida de una cámara añada el tiempo de exposición al frío.
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
+Envíe al proveedor fotos de los daños y solicite planos de las entradas, las esquinas y los refuerzos. Incorpore esos puntos a la [solicitud de oferta](/resources/insights/2605-plastic-pallet-rfq-specification-checklist/) para que las muestras reproduzcan la configuración que se quiere evaluar.
 
-## Criterios de validación
+## Compare los resultados durante 90 días
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+1. **Días 1 a 30.** Localice los diez puntos con más incidencias. Calcule los golpes por cada 1.000 manipulaciones para poder comparar zonas de distinto volumen.
+2. **Días 31 a 60.** Revise los casos reales con los responsables de seguridad y formación. Adapte las prácticas a las normas locales. La [guía de OSHA sobre carretillas](https://www.osha.gov/powered-industrial-trucks) recoge el marco estadounidense.
+3. **Días 61 a 90.** Compare frecuencia de impactos, retiradas por grietas y coste de reposición con volúmenes de trabajo equivalentes.
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-- Confirme el escenario de uso antes de aprobar muestras.
-- Vincule el requisito técnico con inspección de recepción y control de lote.
-- Mantenga fotos, mediciones y resultados de prueba como referencia del pedido.
-
-## Control de calidad
-
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
-
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-## Implementación
-
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
-
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-## Conclusión
-
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
-
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-- Confirme el escenario de uso antes de aprobar muestras.
-- Vincule el requisito técnico con inspección de recepción y control de lote.
-- Mantenga fotos, mediciones y resultados de prueba como referencia del pedido.
-
-## Conclusión
-
-Un programa de palets o contenedores plásticos funciona mejor cuando compras, operaciones, calidad y logística usan el mismo lenguaje técnico. Defina la aplicación, valide el modelo en condiciones reales y cierre los criterios de aceptación antes de escalar el pedido.
+Si también cambia de modelo, incorpore estos datos al [programa piloto de palets](/resources/insights/2604-plastic-pallet-pilot-program/). Registre por separado los cambios en el equipo, la operación y el diseño para saber qué produjo la mejora.

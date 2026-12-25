@@ -1,64 +1,40 @@
 ---
 
-title: "Maîtrise des impacts de chariot pour prolonger la durée de vie des palettes plastique"
-description: "SOP pour réduire les dommages de chariot sur palettes plastique avec contrôle des impacts, codes incident et règles par allée."
+title: "Palettes endommagées par les chariots : localiser les chocs récurrents"
+description: "Une méthode sur 90 jours pour classer les dégâts, repérer les points de choc et comparer les coûts de remplacement par flux."
 layout: "resources/"
 cover_image: "images/resources/2610-forklift-impact-control-for-plastic-pallet-lifecycle.webp"
 categories: "articles" # articles | downloads | news | faq
-tags: ["palettes plastique", "achats industriels", "entrepôt", "RFQ"]
-reading: "9 min"
+tags: ["palettes plastiques", "manutention entrepôt", "sécurité chariot élévateur"]
+reading: "2 min"
 file_size: ""
 date: 2026-04-19
 popular: false
 ---
 
-Ce guide résume les critères clés de **Maîtrise des impacts de chariot pour prolonger la durée de vie des palettes plastique** pour les équipes achats, entrepôt et logistique qui évaluent des produits plastiques de manutention industrielle.
+Plusieurs palettes présentent une fissure au même endroit, au bord de l’entrée de fourche. Avant de changer de matière, comparez les photos avec le lieu, le sens de prise et l’étape de manutention. Si les incidents se concentrent sur une seule travée, le diagnostic sera différent de celui d’un défaut réparti sur tout un lot.
 
-L’objectif est de transformer les conditions réelles d’utilisation en critères clairs de RFQ, de validation et d’acceptation avant une commande en volume.
-## application et périmètre
+## Donner le même sens aux signalements de chaque équipe
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+Associez à chaque photo la zone, la manœuvre en cours, l’identifiant du chariot et le poste de travail. Une grille commune facilite la comparaison.
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
+| Code | Observation | Suite à donner selon la procédure du site |
+| --- | --- | --- |
+| A | Marque superficielle sans atteinte structurelle vérifiée | Photographier et suivre l’évolution |
+| B | Déformation locale pouvant gêner l’usage | Suspendre l’usage en rack et faire évaluer les utilisations restantes |
+| C | Fissure structurelle | Retirer la palette du circuit |
+| D | Choc pouvant affecter les marchandises | Isoler l’ensemble et examiner la charge et la palette |
 
-## Données à confirmer
+## Distinguer les situations qui provoquent les chocs
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+Sur une [palette à trois semelles](/products/pallets/rackable-plastic-pallets/3-runner_1210/), un choc au droit d’une semelle peut modifier la surface de contact avec une lisse. Vérifiez la géométrie avec la [liste de contrôle des appuis et renforts](/resources/insights/2603-racking-pallet-steel-reinforcement-checklist/). En zone de transit, consignez surtout l’emplacement des chocs lors des reprises et des changements de direction. À la sortie d’une chambre froide, ajoutez le temps passé au froid.
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
+Demandez au fournisseur un dessin des entrées, des angles et des renforts. Joignez les photos des dégâts récurrents à la [demande de prix](/resources/insights/2605-plastic-pallet-rfq-specification-checklist/) pour que les échantillons répondent aux contraintes du site.
 
-## Critères de validation
+## Suivre les résultats sur 90 jours
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+- **Jours 1 à 30.** Cartographiez les dix zones les plus touchées. Calculez le nombre de chocs pour 1 000 manutentions.
+- **Jours 31 à 60.** Faites examiner les cas réels par les responsables de la sécurité et de la formation. Adaptez les exercices aux situations observées et aux règles locales. Les [ressources de l’OSHA sur les chariots](https://www.osha.gov/powered-industrial-trucks) concernent le cadre américain.
+- **Jours 61 à 90.** Comparez la fréquence des chocs, les retraits pour fissure et le coût de remplacement à activité comparable.
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-- Confirmez le scénario d'utilisation avant d'approuver les échantillons.
-- Reliez l'exigence technique à l'inspection de réception et au contrôle de lot.
-- Conservez photos, mesures et résultats d'essai comme référence de commande.
-
-## Contrôle qualité
-
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
-
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-## Mise en œuvre
-
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
-
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-## Conclusion
-
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
-
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-- Confirmez le scénario d'utilisation avant d'approuver les échantillons.
-- Reliez l'exigence technique à l'inspection de réception et au contrôle de lot.
-- Conservez photos, mesures et résultats d'essai comme référence de commande.
-
-## Conclusion
-
-Un programme de palettes ou conteneurs plastique fonctionne mieux lorsque achats, opérations, qualité et logistique partagent le même langage technique. Définissez l'application, validez le modèle en conditions réelles et verrouillez les critères d'acceptation avant de passer à l'échelle.
+Croisez les résultats avec le [programme pilote de changement de palettes](/resources/insights/2604-plastic-pallet-pilot-program/). Si la fréquence baisse sur un seul flux, vérifiez ce qui a changé avant de généraliser la mesure.

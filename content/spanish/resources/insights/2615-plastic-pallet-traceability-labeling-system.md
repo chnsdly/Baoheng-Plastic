@@ -1,64 +1,42 @@
 ---
 
-title: "Sistema de trazabilidad y etiquetado para palets plásticos en almacén"
-description: "Guía para diseñar etiquetas, ID, puntos de escaneo y reglas de datos que mantengan trazabilidad de palets plásticos reutilizables."
+title: "Cómo seguir un palet reutilizable después de entregar la mercancía"
+description: "Diferencie el identificador permanente del palet del SSCC de la carga. Compare etiquetas y defina cinco puntos de lectura en el almacén."
 layout: "resources/"
 cover_image: "images/resources/2615-plastic-pallet-traceability-labeling-system.webp"
 categories: "articles" # articles | downloads | news | faq
-tags: ["palets plásticos", "compras industriales", "almacén", "RFQ"]
-reading: "9 min"
+tags: ["palets de plástico", "trazabilidad de pallets", "embalaje retornable"]
+reading: "2 min"
 file_size: ""
 date: 2026-05-08
 popular: false
 ---
 
-Esta guía resume los criterios clave de **Sistema de trazabilidad y etiquetado para palets plásticos en almacén** para equipos de compras, almacén y logística que evalúan productos plásticos de manutención industrial.
+El cliente ya ha recibido las cajas. ¿Dónde está el palet vacío? El registro de entrega permite comprobar que la mercancía llegó a destino, pero el soporte puede seguir allí, estar en tránsito o esperar una inspección. Para distinguir los tres casos, mantenga el historial del palet después de descargarlo.
 
-El objetivo es convertir condiciones reales de uso en criterios claros de RFQ, validación y aceptación, reduciendo riesgos antes de comprar en volumen.
-## Aplicación y alcance
+## Separe la identificación del palet y la de la carga
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+Asigne un identificador permanente a cada palet que quiera seguir durante varias rotaciones. Al preparar un envío, vincule ese identificador con el de la unidad logística. El [SSCC de GS1](https://ref.gs1.org/glossary/sscc) identifica la unidad logística. Cuando se deshaga la carga, cierre la asociación con el envío y conserve la ficha del palet para su devolución.
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
+Incluya el modelo, el propietario, la última ubicación conocida, el estado, la fecha del último movimiento y la inspección más reciente. Si una etiqueta se deteriora, confirme la identidad del soporte antes de reimprimirla para evitar duplicados.
 
-## Datos que debe confirmar
+## Elija una marca que se pueda leer en el puesto de trabajo
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+| Método | Para qué sirve | Qué comprobar |
+| --- | --- | --- |
+| Logotipo moldeado o marcado en caliente | Reconocer al propietario o la categoría | Un mismo logotipo no distingue dos unidades |
+| Color | Separar familias de un vistazo | No registra el historial de movimientos |
+| Código de barras o QR individual | Registrar cada transferencia | Visibilidad, suciedad y desgaste |
+| RFID | Leer varios soportes en pasos de gran volumen | Posición de la etiqueta y configuración de los lectores |
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
+Pruebe la lectura con el palet cargado, envuelto y apilado. En un [palet de tres patines](/products/pallets/rackable-plastic-pallets/3-runner_1210/), compruebe si la película, las horquillas o el palet contiguo ocultan la marca. Repita la prueba tras los [ciclos de limpieza](/resources/insights/2611-plastic-pallet-sanitation-sop-for-food-warehouses/) y defina cómo registrar las [unidades dañadas o retiradas](/resources/insights/2614-plastic-pallet-inspection-retirement-criteria/).
 
-## Criterios de validación
+## Empiece con cinco registros
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+1. **Alta en el parque.** Vincule el identificador al modelo y al propietario.
+2. **Salida.** Registre el destino y la referencia de la expedición.
+3. **Recepción.** Pida al destinatario que confirme cantidades y diferencias.
+4. **Retorno en vacío.** Anote dónde se recibió y si queda disponible o pendiente de revisión.
+5. **Incidencia.** Distinga etiqueta ilegible, cuarentena, pérdida y baja definitiva.
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-- Confirme el escenario de uso antes de aprobar muestras.
-- Vincule el requisito técnico con inspección de recepción y control de lote.
-- Mantenga fotos, mediciones y resultados de prueba como referencia del pedido.
-
-## Control de calidad
-
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
-
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-## Implementación
-
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
-
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-## Conclusión
-
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
-
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-- Confirme el escenario de uso antes de aprobar muestras.
-- Vincule el requisito técnico con inspección de recepción y control de lote.
-- Mantenga fotos, mediciones y resultados de prueba como referencia del pedido.
-
-## Conclusión
-
-Un programa de palets o contenedores plásticos funciona mejor cuando compras, operaciones, calidad y logística usan el mismo lenguaje técnico. Defina la aplicación, valide el modelo en condiciones reales y cierre los criterios de aceptación antes de escalar el pedido.
+Empiece con una ruta. Compare cada semana el saldo del sistema con el recuento físico, investigue las lecturas que faltan y traslade las diferencias al [control de devoluciones](/resources/insights/2613-plastic-pallet-loss-control-return-program/). El equipo debe poder localizar la última transferencia confirmada de cada palet pendiente.

@@ -120,7 +120,7 @@ Une charge annoncée sans contexte d'essai est incomplète. Demandez :
 - la règle de flèche ou autre critère d'acceptation ;
 - si la validation initiale exige un témoin ou une preuve tierce.
 
-Beaucoup d'acheteurs utilisent **ISO 8611** comme référence de langage d'essai, mais la décision doit rester liée à la route réelle de l'acheteur ([vue d'ensemble ISO 8611](https://www.iso.org/standard/36596.html)).
+Beaucoup d'acheteurs utilisent **ISO 8611** comme référence de langage d'essai, mais la décision doit rester liée à la route réelle de l'acheteur ([vue d'ensemble ISO 8611](https://www.iso.org/standard/87543.html)).
 
 ### 10. Contrôle de réception et acceptation de lot
 

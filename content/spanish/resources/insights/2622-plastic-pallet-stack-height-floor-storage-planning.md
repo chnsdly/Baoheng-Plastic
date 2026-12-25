@@ -1,64 +1,53 @@
 ---
-
-title: "Altura de apilado de palets plásticos: planificación segura en suelo"
-description: "Guía para planificar altura de apilado, carga de suelo y límites de manejo antes de aprobar palets plásticos para almacenamiento en bloque."
+title: "¿A qué altura se pueden apilar palets de plástico en el suelo?"
+description: "Calcule el peso en la base de la pila y compruebe envases, solera, manipulación y tiempo de almacenamiento antes de aprobar los palets."
 layout: "resources/"
 cover_image: "images/resources/stack-height.webp"
 categories: "articles" # articles | downloads | news | faq
-tags: ["palets plásticos", "compras industriales", "almacén", "RFQ"]
-reading: "8 min"
+tags: ["palets de plástico", "compatibilidad de apilado", "especificación de carga"]
+reading: "3 min"
 file_size: ""
 date: 2026-06-08
 popular: false
 ---
 
-Esta guía resume los criterios clave de **Altura de apilado de palets plásticos: planificación segura en suelo** para equipos de compras, almacén y logística que evalúan productos plásticos de manutención industrial.
+Un palet con una capacidad estática declarada de cinco toneladas puede resistir la carga aunque las cajas del nivel inferior se aplasten. Para decidir cuántos palets cargados se pueden superponer, compras y almacén deben evaluar la mercancía, el embalaje, los apoyos, el tiempo de almacenamiento y la manipulación.
 
-El objetivo es convertir condiciones reales de uso en criterios claros de RFQ, validación y aceptación, reduciendo riesgos antes de comprar en volumen.
-## Aplicación y alcance
+## Calcular el peso en la base de la pila
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+La capacidad estática corresponde a un palet inmóvil en determinadas condiciones de apoyo. Para estimar el peso total en la base, multiplique el peso de cada unidad de carga por el número de niveles, incluido el inferior. Con tres unidades idénticas de 900 kg, el resultado es **900 kg × 3 = 2700 kg**.
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
+Compare la cifra con la capacidad declarada en condiciones similares de apoyo y reparto de carga. Prevea un margen para variaciones de peso por humedad o mezcla de referencias, cargas descentradas, golpes de la carretilla, desniveles, estancias prolongadas y cambios de temperatura.
 
-## Datos que debe confirmar
+## Comprobar cómo se transmite la carga
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+Las esquinas de las cajas, los pies de los bidones y los bastidores metálicos concentran esfuerzos. Los sacos pueden asentarse de forma desigual al cabo de unas horas. Compruebe si el film estirable deforma las esquinas y si los separadores o el tablero superior alteran la compresión. Defina el límite por familia de productos.
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
+- El [palet 1210 de doble cara con cubierta abierta](/products/pallets/stackable-plastic-pallets/double-faced_1210/) ofrece una superficie de apoyo amplia para apilados repetidos. Compruebe la compatibilidad con transportadores y transpaletas.
+- En los modelos de tres patines, revise dónde apoyan los patines sobre las cajas inferiores.
+- Los palets encajables de nueve tacos ahorran espacio en el retorno en vacío. La estabilidad de la pila cargada requiere una evaluación independiente.
 
-## Criterios de validación
+## Delimitar las zonas autorizadas
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+Revise la capacidad, planitud, pendientes y daños de la solera, especialmente cerca de pilares, muelles, desagües y rampas. Compruebe la altura autorizada, la separación respecto a los rociadores, los pasillos, la visibilidad, la separación del tránsito peatonal y los accesos de emergencia e inspección. El uso en estantería requiere [comprobar los apoyos y refuerzos por separado](/resources/insights/2603-racking-pallet-steel-reinforcement-checklist/).
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
+La tabla muestra una regla local ilustrativa, independiente del cálculo anterior.
 
-- Confirme el escenario de uso antes de aprobar muestras.
-- Vincule el requisito técnico con inspección de recepción y control de lote.
-- Mantenga fotos, mediciones y resultados de prueba como referencia del pedido.
+| Criterio | Ejemplo para un almacén |
+| --- | --- |
+| Mercancía | Solo producto terminado en cajas, sin materias primas en sacos |
+| Peso máximo | 850 kg por palet cargado |
+| Altura | Dos niveles en general, tres solo en zonas señalizadas |
+| Duración | Máximo de 14 días a la altura máxima |
+| Ubicación | Zonas A y B, excluidas las calles de espera del muelle |
+| Equipo | Solo carretilla contrapesada, sin apilado con transpaleta |
+| Retirada de la pila | Cubierta hundida, base deformada o carga inclinada |
 
-## Control de calidad
+## Validar el límite antes del pedido
 
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
+1. Ensaye la altura propuesta con la carga realista más exigente, los operarios y el equipo habituales.
+2. Observe la pila durante el tiempo previsto o hasta poder evaluar el asentamiento. Revise la deformación, la compresión, la tensión del film y la inclinación.
+3. Tras varios ciclos de desapilado y apilado, examine el palet inferior, las grietas, la cubierta, la base y la holgura de entrada de las horquillas.
+4. Registre las referencias, el peso, la altura, las zonas y las restricciones aprobadas en el [plan de ensayos de carga](/resources/insights/2616-plastic-pallet-load-test-before-bulk-order/).
 
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-## Implementación
-
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
-
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-## Conclusión
-
-Revise este punto con datos reales del sitio: carga, dimensiones, flujo de montacargas, método de almacenamiento, limpieza, temperatura y frecuencia de uso. Una especificación útil debe indicar condiciones de prueba, tolerancias y criterios de aceptación, no solo una cifra de catálogo.
-
-Para la comunicación con proveedores, documente la suposición técnica, la evidencia requerida y la acción de seguimiento. Esto ayuda a comparar cotizaciones equivalentes y evita que el precio se base en materiales, refuerzos o métodos de prueba diferentes.
-
-- Confirme el escenario de uso antes de aprobar muestras.
-- Vincule el requisito técnico con inspección de recepción y control de lote.
-- Mantenga fotos, mediciones y resultados de prueba como referencia del pedido.
-
-## Conclusión
-
-Un programa de palets o contenedores plásticos funciona mejor cuando compras, operaciones, calidad y logística usan el mismo lenguaje técnico. Defina la aplicación, valide el modelo en condiciones reales y cierre los criterios de aceptación antes de escalar el pedido.
+Revise los límites en cada centro y en las zonas de espera temporal.

@@ -1,64 +1,41 @@
 ---
 
-title: "Comment dimensionner un parc de palettes plastique pour entrepôt et logistique"
-description: "Méthode pour calculer la taille d'un parc de palettes plastique, le stock de sécurité et les buffers par flux logistique."
+title: "Combien de palettes faut-il en circuit fermé ?"
+description: "Calculez le parc nécessaire à partir des expéditions, du délai de retour et des pointes de demande. Exemple chiffré sur un cycle de douze jours."
 layout: "resources/"
 cover_image: "images/resources/2612-plastic-pallet-pool-sizing-method.webp"
 categories: "articles" # articles | downloads | news | faq
-tags: ["palettes plastique", "achats industriels", "entrepôt", "RFQ"]
-reading: "8 min"
+tags: ["palettes plastiques", "retour des vides", "emballage réemployable"]
+reading: "2 min"
 file_size: ""
 date: 2026-05-05
 popular: false
 ---
 
-Ce guide résume les critères clés de **Comment dimensionner un parc de palettes plastique pour entrepôt et logistique** pour les équipes achats, entrepôt et logistique qui évaluent des produits plastiques de manutention industrielle.
+Deux clients reçoivent chacun 100 palettes par jour. L’un les restitue prêtes à l’emploi en sept jours, l’autre en vingt et un. À débit égal, leurs circuits mobilisent respectivement 700 et 2 100 palettes. Pour dimensionner votre parc, calculez chaque circuit séparément.
 
-L’objectif est de transformer les conditions réelles d’utilisation en critères clairs de RFQ, de validation et d’acceptation avant une commande en volume.
-## application et périmètre
+## Mesurer le cycle complet
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+Sur huit à douze semaines, rapprochez les bons de départ et de retour. Le cycle commence quand la palette quitte le stock disponible. Il se termine après le retour, le tri, le lavage éventuel et le contrôle qui autorise sa réutilisation. Incluez les jours d’attente chez le client et avant l’enlèvement des vides. Utilisez la même base de jours pour le débit et la durée.
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
+## Calculer le besoin et la réserve
 
-## Données à confirmer
+Dans cet exemple, le circuit expédie 420 palettes par jour en moyenne. Il peut atteindre 560 palettes par jour pendant quatre jours. Le cycle moyen est de douze jours.
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+| Poste | Calcul | Palettes |
+| --- | --- | --- |
+| Parc en circulation | 420 × 12 | 5 040 |
+| Réserve liée au pic | (560 − 420) × 4 | 560 |
+| Besoin indicatif | 5 040 + 560 | 5 600 |
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
+Cette réserve couvre ici une hausse temporaire des départs. Si les retours ralentissent également, refaites le calcul avec le nouveau délai. Suivez à part les palettes perdues, irréparables ou définitivement sorties du circuit. Une unité déjà comptée dans le délai de lavage ne doit pas être ajoutée une deuxième fois.
 
-## Critères de validation
+## Vérifier quelles palettes sont interchangeables
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+Un dépôt peut disposer de suffisamment de palettes au total et manquer de celles qui conviennent au rayonnage. Séparez les modèles par usage et consultez le [comparatif des bases emboîtables et des palettes pour racks](/resources/insights/2606-nestable-vs-rackable-plastic-pallets/). Pour préparer les contrôles avec le fournisseur, distinguez les [méthodes d’essai des palettes plates](https://www.iso.org/standard/87543.html) des [dimensions et tolérances prévues par ISO 6780](https://www.iso.org/standard/30524.html).
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
+## Mettre le calcul à l’épreuve en trente jours
 
-- Confirmez le scénario d'utilisation avant d'approuver les échantillons.
-- Reliez l'exigence technique à l'inspection de réception et au contrôle de lot.
-- Conservez photos, mesures et résultats d'essai comme référence de commande.
+Fixez trois seuils par dépôt et par modèle. En fonctionnement normal, suivez les retours. Au premier seuil d’alerte, avancez les enlèvements. Au seuil critique, étudiez un transfert entre sites ou un achat complémentaire.
 
-## Contrôle qualité
-
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
-
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-## Mise en œuvre
-
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
-
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-## Conclusion
-
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
-
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-- Confirmez le scénario d'utilisation avant d'approuver les échantillons.
-- Reliez l'exigence technique à l'inspection de réception et au contrôle de lot.
-- Conservez photos, mesures et résultats d'essai comme référence de commande.
-
-## Conclusion
-
-Un programme de palettes ou conteneurs plastique fonctionne mieux lorsque achats, opérations, qualité et logistique partagent le même langage technique. Définissez l'application, validez le modèle en conditions réelles et verrouillez les critères d'acceptation avant de passer à l'échelle.
+Chaque semaine, comparez la moyenne et le 90e centile des délais, les jours de rupture et les pertes. Révisez les hypothèses chaque mois. Pour préparer le premier achat, utilisez le [programme pilote](/resources/insights/2604-plastic-pallet-pilot-program/), la [trame de consultation](/resources/insights/2605-plastic-pallet-rfq-specification-checklist/) et le [catalogue de palettes](/products/pallets/).

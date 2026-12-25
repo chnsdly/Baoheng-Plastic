@@ -1,64 +1,62 @@
 ---
-
-title: "Flèche des palettes plastique en rayonnage : critères d’acceptation"
-description: "Guide pour définir limites de flèche en rack, conditions d'essai et règles d'acceptation avant l'achat de palettes rackables."
+title: "Palettes plastique sur lisses : définir la flèche admissible"
+description: "Définissez les appuis, la charge et la durée de l’essai pour mesurer la flèche à mi-portée et vérifier le passage des fourches avant la commande."
 layout: "resources/"
 cover_image: "images/resources/2623-plastic-pallet-rack-deflection-acceptance-criteria.webp"
 categories: "articles" # articles | downloads | news | faq
-tags: ["palettes plastique", "achats industriels", "entrepôt", "RFQ"]
-reading: "8 min"
+tags: ["palettes plastiques", "palettes plastique rackables", "spécification de charge"]
+reading: "3 min"
 file_size: ""
 date: 2026-06-11
 popular: false
 ---
 
-Ce guide résume les critères clés de **Flèche des palettes plastique en rayonnage : critères d’acceptation** pour les équipes achats, entrepôt et logistique qui évaluent des produits plastiques de manutention industrielle.
+Une palette peut supporter la charge annoncée sans se fissurer et pourtant fléchir au point de gêner le passage des fourches. Avant de consulter les fournisseurs, les achats, l’entrepôt et les responsables techniques doivent convenir d’une limite de flèche mesurable et des conditions de réception.
 
-L’objectif est de transformer les conditions réelles d’utilisation en critères clairs de RFQ, de validation et d’acceptation avant une commande en volume.
-## application et périmètre
+## Décrire les appuis réels
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+Une petite augmentation de la portée libre peut modifier sensiblement la flexion. Si plusieurs configurations sont courantes, retenez la plus exigeante pour la validation.
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
+| Donnée | Point à préciser |
+| --- | --- |
+| Portée libre | Distance libre entre les appuis de la palette |
+| Contact | Largeur et profil des surfaces en contact avec la base |
+| Orientation | Côté de 1 200 ou de 1 000 mm présenté en premier |
+| Appuis | Deux lisses seules, platelage grillagé, planche ou appui central |
+| Niveau | Préparation de commandes en partie basse ou stockage en grande hauteur |
+| Durée | Heures, jours, semaines ou stockage saisonnier |
 
-## Données à confirmer
+Vérifiez le positionnement des [renforts en acier](/resources/insights/2603-racking-pallet-steel-reinforcement-checklist/) par rapport aux lisses.
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+## Distinguer la flèche initiale du fluage
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
+La flèche initiale apparaît à la mise en charge. Le fluage correspond à la déformation progressive sous charge prolongée. Une observation après dix minutes renseigne peu sur plusieurs semaines de stockage.
 
-## Critères de validation
+Prenons une charge uniformément répartie de **1 000 kg sur une portée libre de 1 000 mm**. Dans cet exemple, après 24 heures, la flèche à mi-portée doit rester dans la limite convenue, sans fissure, déformation permanente de la base ni perte du dégagement nécessaire aux fourches.
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+Fixez la limite en millimètres ou par un rapport portée/flèche adapté au site. La norme [ISO 8611-1:2025 sur les méthodes d’essai des palettes plates](https://www.iso.org/standard/87543.html) fournit un cadre méthodologique. Précisez aussi la température réelle, y compris en chambre froide, et la durée maximale habituelle.
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
+## Évaluer un échantillon avec les marchandises
 
-- Confirmez le scénario d'utilisation avant d'approuver les échantillons.
-- Reliez l'exigence technique à l'inspection de réception et au contrôle de lot.
-- Conservez photos, mesures et résultats d'essai comme référence de commande.
+Sur une [palette 1210 ajourée à trois semelles](/products/pallets/rackable-plastic-pallets/3-runner_1210/), vérifiez l’orientation des semelles. Pour une base périmétrique, contrôlez les appuis du cadre. Pour une palette à double face, vérifiez également l’accès des fourches et la compatibilité avec les transpalettes.
 
-## Contrôle qualité
+1. Sélectionnez la charge courante la plus lourde, la plus concentrée et les familles difficiles à manutentionner. Tenez compte des angles des cartons, du tassement des sacs, des appuis ponctuels des fûts et des mouvements de liquide.
+2. Reproduisez les appuis, l’orientation et la manutention habituels. Relevez la flèche à mi-portée au départ, aux échéances convenues et avant déchargement.
+3. Vérifiez le retrait sans frottement ni soulèvement de la lisse, la stabilité de la charge, le plateau, la base, les soudures et les semelles. Pour un circuit réutilisable, contrôlez la récupération après déchargement et répétez les cycles.
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
+Intégrez les observations au [plan d’essais avant commande](/resources/insights/2616-plastic-pallet-load-test-before-bulk-order/).
 
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
+## Exemple distinct de demande de prix
 
-## Mise en œuvre
+| Critère | Exemple à faire valider |
+| --- | --- |
+| Utilisation | Cartons de produits finis en palettier sélectif |
+| Masse | 900 kg habituellement, 1 050 kg au maximum |
+| Portée | 1 000 mm libres entre deux lisses |
+| Orientation | Côté de 1 200 mm vers l’allée, semelles perpendiculaires aux lisses |
+| Durée | Jusqu’à 14 jours en charge |
+| Température | Entrepôt entre 5 et 35 °C |
+| Réception | Flèche conforme, aucune fissure ni déformation permanente de la base, passage des fourches préservé |
+| Justificatifs | Photos et mesures sur échantillon, confirmation du lot avant expédition |
 
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
-
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-## Conclusion
-
-Analysez ce point avec les données réelles du site : charge, dimensions, flux de chariots élévateurs, mode de stockage, nettoyage, température et fréquence d'utilisation. Une spécification utile précise les conditions d'essai, les tolérances et les critères d'acceptation, pas seulement une valeur catalogue.
-
-Pour échanger avec les fournisseurs, documentez l'hypothèse technique, les preuves attendues et l'action de suivi. Cela permet de comparer des devis équivalents et évite que le prix repose sur des matériaux, renforts ou méthodes d'essai différents.
-
-- Confirmez le scénario d'utilisation avant d'approuver les échantillons.
-- Reliez l'exigence technique à l'inspection de réception et au contrôle de lot.
-- Conservez photos, mesures et résultats d'essai comme référence de commande.
-
-## Conclusion
-
-Un programme de palettes ou conteneurs plastique fonctionne mieux lorsque achats, opérations, qualité et logistique partagent le même langage technique. Définissez l'application, validez le modèle en conditions réelles et verrouillez les critères d'acceptation avant de passer à l'échelle.
+Avant la production en série, validez ensemble la capacité, la flèche dans les conditions prévues et la manutention après stockage.

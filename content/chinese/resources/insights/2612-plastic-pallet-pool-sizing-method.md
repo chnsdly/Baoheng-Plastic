@@ -123,7 +123,7 @@ popular: false
 
 当托盘池规模变大，技术失效率会迅速转化为规划问题。若规格设计偏弱，破损率会上升，等效可用池会被持续侵蚀。
 
-在与供应商约定承载与耐久指标时，可参考ISO 8611测试框架（[ISO 8611标准页](https://www.iso.org/standard/36596.html)）。在尺寸协同与系统兼容方面，ISO 6780也是常见的参考基线（[ISO 6780标准页](https://www.iso.org/standard/72358.html)）。
+在与供应商约定承载与耐久指标时，可参考ISO 8611测试框架（[ISO 8611标准页](https://www.iso.org/standard/87543.html)）。在尺寸协同与系统兼容方面，ISO 6780也是常见的参考基线（[ISO 6780标准页](https://www.iso.org/standard/30524.html)）。
 
 对于首次切换团队，建议结合以下实施资料降低导入风险：[Plastic Pallet Pilot Program](/resources/insights/2604-plastic-pallet-pilot-program/) 与 [Plastic Pallet RFQ Checklist](/resources/insights/2605-plastic-pallet-rfq-specification-checklist/)。
 
