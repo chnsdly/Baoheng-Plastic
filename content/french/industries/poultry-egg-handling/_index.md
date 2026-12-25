@@ -7,7 +7,7 @@ hero:
   eyebrow: "Circulation œufs et volaille"
   title: "Palettes et bacs réutilisables pour la volaille et les œufs"
   text: "Les opérations volaille et œufs ont besoin de systèmes lavables, répétables et stables qui réduisent la casse, s'adaptent aux plateaux et simplifient le retour."
-  image: "/images/home/industries-8.jpg"
+  image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:
   - "Un gerbage instable des plateaux augmente casse et pertes de manutention"
   - "Les actifs réutilisables doivent supporter lavage et retours répétés"

@@ -213,10 +213,11 @@
 }
 
 .resource-single__cover {
+  height: auto;
   max-height: 32rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--rule);
   border-radius: 0;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .resource-single__body {
@@ -270,7 +271,7 @@
 }
 
 .resource-related {
-  background: var(--surface-alt);
+  background: var(--sheet,#f6f6f4);
 }
 
 @media (max-width: 67.99rem) {
@@ -373,5 +374,113 @@
 
   .resource-single__layout {
     gap: 2rem;
+  }
+}
+
+// Keep the subject link and reading list in the same visual system as the catalogue.
+.resource-family {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--k);
+  font-size: 1rem;
+  line-height: 1.35;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.resource-family .ic {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  color: var(--r);
+}
+.resource-related .resource-related__header {
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+.resource-related__header .resource-single__eyebrow {
+  color: var(--r);
+}
+.resource-related .resource-related__header h2 {
+  color: var(--k);
+  font: 400 clamp(1.9rem, 3vw, 3rem)/1.13 var(--serif);
+  letter-spacing: -.025em;
+}
+.resource-reading {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+.resource-suggestion {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+  color: var(--k);
+}
+.resource-suggestion__photo {
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: white;
+  overflow: hidden;
+}
+.resource-suggestion__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.resource-suggestion__photo--product img {
+  object-fit: contain;
+}
+.resource-suggestion--text {
+  border-top: 1px solid var(--k);
+  padding-top: 1rem;
+}
+.resource-suggestion time {
+  display: block;
+  color: var(--m);
+  font-size: .8125rem;
+}
+.resource-suggestion h3 {
+  margin: .5rem 0 0;
+  font: 400 clamp(1.3rem, 1.75vw, 1.8rem)/1.22 var(--serif);
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+.resource-related:is(:lang(zh),:lang(ko)) :is(h2,h3) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.resource-family:is(:hover,:focus-visible),
+.resource-suggestion:is(:hover,:focus-visible) h3 {
+  color: var(--r);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (max-width: 48rem) {
+  .resource-reading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .resource-related .resource-related__header {
+    margin-bottom: 1rem;
+  }
+  .resource-suggestion {
+    grid-template-columns: clamp(4.8rem, 24vw, 6.75rem) minmax(0,1fr);
+    align-items: center;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .resource-suggestion--text {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .resource-suggestion__photo {
+    aspect-ratio: 4 / 3;
+  }
+  .resource-suggestion h3 {
+    font-size: clamp(1.06rem, 3.9vw, 1.3rem);
+    margin-top: .35rem;
   }
 }

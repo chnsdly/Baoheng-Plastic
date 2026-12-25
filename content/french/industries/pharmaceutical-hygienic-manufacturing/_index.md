@@ -7,7 +7,7 @@ hero:
   eyebrow: "Manutention contrôlée"
   title: "Produits plastiques de manutention pour environnements hygiéniques"
   text: "Les zones pharmaceutiques et de production hygiénique ont besoin de palettes et de conteneurs faciles à nettoyer, identifier et inspecter, avec une séparation claire entre les zones."
-  image: "/images/home/industries-4.jpg"
+  image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:
   - "Des actifs endommagés, poreux ou difficiles à nettoyer augmentent le risque contamination"
   - "Identification lot ou zone insuffisante pour les flux contrôlés"

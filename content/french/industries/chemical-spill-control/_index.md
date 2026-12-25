@@ -7,7 +7,7 @@ hero:
   eyebrow: "Manutention chimique"
   title: "Palettes en plastique et bacs de rétention pour liquides"
   text: "Le stockage chimique et la manutention de fûts demandent plus que la capacité de charge. Il faut considérer rétention, contact chimique, plateau, accès chariot et procédures de sécurité."
-  image: "/images/home/industries-5.jpg"
+  image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:
   - "Les charges de fûts concentrent le poids et créent un risque de charge ponctuelle"
   - "Le volume de rétention ne correspond pas à la configuration réelle des contenants"

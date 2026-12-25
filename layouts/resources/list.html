@@ -48,6 +48,10 @@
         <article><div class="meta35">{{ .Parent.LinkTitle }} · {{ .Date.Format "2006-01-02" }}</div><a class="article35" href="{{ .RelPermalink }}">{{ .Title }}{{ partial "store/icon.html" "right" }}</a></article>
       {{ end }}</div>
       <div id="matches" hidden></div>
+      <div class="resource-no-match">
+        <p>{{ (index site.Data.resource_topics.empty .Language.Lang) }}</p>
+        <a class="textlink" href="{{ "/selection-support/" | relLangURL }}">{{ $t.help }} {{ partial "store/icon.html" "right" }}</a>
+      </div>
       <nav class="pagenav">{{ if gt $pager.TotalPages 1 }}{{ range $pager.Pagers }}<a href="{{ .URL }}" {{ if eq .PageNumber $pager.PageNumber }}aria-current="page"{{ end }}>{{ .PageNumber }}</a>{{ end }}{{ end }}</nav>
       {{ end }}
     </div>
@@ -55,12 +59,9 @@
   {{ if not $emptyResource }}
   {{ $entries := slice }}
   {{ range .RegularPagesRecursive.ByDate.Reverse }}
-    {{ $terms := printf "%s %v %v" .File.ContentBaseName .Params.tags .Params.products | lower }}
-    {{ $group := "" }}
-    {{ if findRE "waste.bin|wheeled.bin|commercial.bin" $terms }}{{ $group = "3" }}
-    {{ else if findRE "pallet.box|bulk.container" $terms }}{{ $group = "1" }}
-    {{ else if findRE "crate|tray.rack|poultry|tank-|tote" $terms }}{{ $group = "2" }}
-    {{ else if findRE "pallet|shuttle|rack" $terms }}{{ $group = "0" }}{{ end }}
+    {{ $slug := lower .File.ContentBaseName }}
+    {{ $group := (partialCached "store/resource-class.html" $slug $slug).family }}
+    {{ $terms := printf "%s %v %v" $slug (.Params.tags | default slice) (.Params.products | default slice) | lower }}
     {{ $entries = $entries | append (dict "title" .Title "url" .RelPermalink "terms" $terms "group" $group "label" (printf "%s · %s" .Parent.LinkTitle (.Date.Format "2006-01-02"))) }}
   {{ end }}
   <script id="articles" type="application/json">{{ $entries | jsonify | safeJS }}</script>

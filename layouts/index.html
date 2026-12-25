@@ -3,6 +3,8 @@
 {{ $groups := partial "store/groups.html" . }}
 {{ $pallets := "/products/pallets/" | relLangURL }}
 {{ $guides := site.GetPage "/resources/buying-guides" }}
+{{ $r := index site.Data.pallet_review .Language.Lang }}
+{{ $works := (site.GetPage "/manufacturing").Params }}
 <section class="hero dark" id="campaign">
   <div class="photo campaign-view" aria-hidden="true">
     <div class="campaign-image" style="background-image:url({{ partial "store/art.html" "product-collection" }})"></div>
@@ -15,7 +17,7 @@
       <div class="actions"><a class="btn white" href="#range">{{ $t.explore }}</a><a class="textlink" href="{{ "/selection-support/" | relLangURL }}">{{ $t.help }}</a></div>
     </div>
     <div class="herofoot">
-      <div role="group" class="chapters" aria-label="{{ i18n "product_gallery" }}"><button data-scene="0" aria-pressed="true">01 <small>{{ $t.warehouse }}</small></button><span></span><button data-scene="1" aria-pressed="false">02 <small>{{ $t.closeup }}</small></button></div>
+      <div role="group" class="chapters" aria-label="{{ i18n "product_gallery" }}"><button data-scene="0" aria-label="01 {{ $t.warehouse }}" aria-pressed="true">01 <small>{{ $t.warehouse }}</small></button><span></span><button data-scene="1" aria-label="02 {{ $t.closeup }}" aria-pressed="false">02 <small>{{ $t.closeup }}</small></button></div>
       <a class="modelnote full-range" href="{{ "/products/" | relLangURL }}"><span>{{ $t.range }}</span>{{ partial "store/icon.html" "right" }}</a>
     </div>
   </div>
@@ -47,10 +49,10 @@
     {{ $scenes = $scenes | append $scene.RelPermalink }}
   {{ end }}
   <div class="industry"><div class="scene"><img alt="" loading="lazy" decoding="async" src="{{ index $scenes 0 }}" srcset="{{ (index $compact 0).url }} 560w, {{ index $scenes 0 }} {{ (index $compact 0).width }}w" sizes="(max-width:767px) 100vw, 58vw" id="scenePhoto"></div>
-    <div class="usepanel">{{ range $i,$slug := slice "warehousing-logistics" "food-beverage" "warehousing-logistics" "cold-chain-frozen-food" }}
-      {{ with site.GetPage (printf "/industries/%s" $slug) }}
-      <div class="applicationRow"><button data-use="{{ index $scenes $i }}" data-small="{{ (index $compact $i).url }}" data-width="{{ (index $compact $i).width }}" aria-expanded="{{ if not $i }}true{{ else }}false{{ end }}">{{ if eq $i 2 }}{{ $t.automation }}{{ else }}{{ .LinkTitle }}{{ end }}<span></span></button>
-        <div {{ if $i }}hidden{{ end }}><p>{{ index $t (printf "u%d" $i) }}</p><a class="textlink" href="{{ .RelPermalink }}">{{ i18n "header_view_industry" }}</a></div>
+    <div class="usepanel">{{ range $i,$path := slice "/industries/warehousing-logistics" "/industries/food-beverage" "/resources/insights/2609-automation-ready-plastic-pallet-specification" "/industries/cold-chain-frozen-food" }}
+      {{ with site.GetPage $path }}
+      <div class="applicationRow"><button aria-controls="scene-{{ $i }}" data-use="{{ index $scenes $i }}" data-small="{{ (index $compact $i).url }}" data-width="{{ (index $compact $i).width }}" aria-expanded="{{ if not $i }}true{{ else }}false{{ end }}">{{ if eq $i 2 }}{{ $t.automation }}{{ else }}{{ .LinkTitle }}{{ end }}<span></span></button>
+        <div id="scene-{{ $i }}" {{ if $i }}hidden{{ end }}><p>{{ index $t (printf "u%d" $i) }}</p><a class="textlink" href="{{ .RelPermalink }}">{{ if eq $i 2 }}{{ i18n "read_article" }}{{ else }}{{ i18n "header_view_industry" }}{{ end }}</a></div>
       </div>{{ end }}
     {{ end }}</div>
   </div>
@@ -59,31 +61,81 @@
 <section class="chooserLab wrap">
   <div class="kicker">{{ $t.selection }} &nbsp; / &nbsp; 1200 × 1000 mm</div>
   <div class="between"><h2>{{ $t.three }}</h2><a href="{{ $pallets }}" class="textlink">{{ $t.pallets }}</a></div>
-  <div class="choices" role="group" aria-label="{{ $t.selection }}">{{ range $i,$key := slice $t.rack $t.return $t.stack }}<button data-design="{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ $key }}</button>{{ end }}</div>
+  <div class="choices" role="group" aria-label="{{ $t.selection }}">{{ range $i,$key := slice $t.rack $t.return $t.stack }}<button data-design="{{ $i }}" aria-controls="model-tab-{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ $key }}</button>{{ end }}</div>
   {{ range $i,$slug := $models }}{{ with site.GetPage (printf "/products/pallets/%s" $slug) }}
     {{ $kind := index (slice $t.runner $t.leg $t.double) $i }}
-    <div class="model" data-panel="{{ $i }}" {{ if $i }}hidden{{ end }}>
+    {{ $item := partialCached "store/item.html" . .RelPermalink }}
+    <div class="model" id="model-tab-{{ $i }}" data-panel="{{ $i }}" {{ if $i }}hidden{{ end }}>
       <div class="modelcopy"><h3>{{ $kind }}</h3><p>{{ .Description }}</p><dl>
-        <div><dt>{{ $t.base }}</dt><dd>{{ $kind }}</dd></div><div>{{ if eq $i 0 }}<dt>{{ i18n "spec.label.racking_load" }}</dt><dd>{{ .Params.specs.racking_load }}</dd>{{ else }}<dt>{{ i18n "spec.label.dynamic_load" }}</dt><dd>{{ .Params.specs.dynamic_load }}</dd>{{ end }}</div><div><dt>{{ $t.height }}</dt><dd>{{ index (findRE "[0-9]+" .Params.specs.dimensions) 2 }} mm</dd></div>
-      </dl><a class="textlink" href="{{ .RelPermalink }}">{{ $t.see }}</a></div>
+        {{ range $mode := slice "dynamic" "racking" }}
+          {{ $kg := partial "store/load-kg.html" (index $item.s (printf "%s_load" $mode)) }}
+          <div><dt>{{ index $t $mode }}</dt><dd>{{ if $kg }}{{ lang.FormatNumber 0 $kg }} kg{{ else }}—{{ end }}</dd></div>
+        {{ end }}
+        <div><dt>{{ $t.height }}</dt><dd>{{ $item.height }}</dd></div>
+      </dl>
+      <p class="model-rating-note">{{ if eq $item.raw.steel_pipes "Supported" }}{{ $r.steelIntro }}{{ else if $item.s.racking_load }}{{ $r.rackNote }}{{ else }}{{ $r.noRack }}{{ end }}</p>
+      <a class="textlink" href="{{ .RelPermalink }}">{{ $t.see }}</a></div>
       <a class="object" href="{{ .RelPermalink }}">{{ partial "responsive-image.html" (dict "src" .Params.featured_image "alt" .Title "sizes" "(max-width:767px) 92vw, 48vw") }}</a>
     </div>
   {{ end }}{{ end }}
 </section>
 <section class="plant32" id="manufacturing">
-  <div class="factoryphoto"><img loading="lazy" src="{{ partial "store/art.html" "plant" }}" alt="{{ $t.factory }}"><div class="credit32">{{ (site.GetPage "/manufacturing").Params.profile.location }}</div></div>
+  {{ $processImages := slice }}
+  {{ $processAlts := slice $works.profile.alt (index $works.quality.steps 0).title $works.shipping.alt }}
+  {{ range $i, $path := slice "images/brand/plant.webp" "images/brand/resin.webp" "images/visuals-311.jpg" }}
+    {{ $photo := resources.Get $path }}
+    {{ $variants := slice }}
+    {{ $fallback := "" }}
+    {{ range slice 480 768 1024 1320 }}
+      {{ if le . $photo.Width }}
+        {{ $variant := $photo.Resize (printf "%dx webp q82" .) }}
+        {{ $fallback = $variant.RelPermalink }}
+        {{ $variants = $variants | append (printf "%s %dw" $fallback .) }}
+      {{ end }}
+    {{ end }}
+    {{ if lt $photo.Width 768 }}
+      {{ $fallback = $photo.RelPermalink }}
+      {{ $variants = $variants | append (printf "%s %dw" $fallback $photo.Width) }}
+    {{ end }}
+    {{ $processImages = $processImages | append (dict "src" $fallback "set" (delimit $variants ", ") "alt" (index $processAlts $i)) }}
+  {{ end }}
+  <div class="factoryphoto">
+    {{ with index $processImages 0 }}<img loading="lazy" decoding="async" src="{{ .src }}" srcset="{{ .set }}" sizes="(max-width:767px) 100vw, 55vw" alt="{{ .alt }}">{{ end }}
+    <div class="credit32">{{ $works.profile.location }}</div>
+  </div>
   <div class="plantbody"><div class="kicker">{{ $t.factory }}</div><h2>{{ $t.inside }}</h2>
     <div class="facts32"><strong>20,000 <i>m²</i></strong><span>{{ $t.area }}</span></div>
     <div class="process32"><div class="steps32" role="group" aria-label="{{ $t.factory }}">{{ range $i,$name := slice $t.molding $t.checks $t.dispatch }}
-      <button data-plant="{{ (resources.Get (index (slice "images/brand/plant.webp" "images/brand/resin.webp" "images/products/fold/industry-3.webp") $i)).RelPermalink }}" data-copy="{{ index $t (printf "p%d" $i) }}" aria-pressed="{{ if not $i }}true{{ else }}false{{ end }}">{{ $name }}</button>
+      {{ $img := index $processImages $i }}
+      <button data-plant="{{ $img.src }}" data-srcset="{{ $img.set }}" data-alt="{{ $img.alt }}" data-copy="{{ index $t (printf "p%d" $i) }}" aria-pressed="{{ if not $i }}true{{ else }}false{{ end }}">{{ $name }}</button>
     {{ end }}</div><p aria-live="polite" class="plantcopy">{{ $t.p0 }}</p></div>
     <a class="textlink" href="{{ "/manufacturing/" | relLangURL }}">{{ $t.factory }}</a>
   </div>
 </section>
 {{ with $guides }}
 <section class="reading wrap"><div class="between"><h2>{{ $t.guides }}</h2><a href="{{ .RelPermalink }}" class="textlink">{{ $t.allguides }}</a></div>
-  <div class="reads">{{ range $i,$page := first 3 .RegularPagesRecursive.ByDate.Reverse }}
-    <a class="read{{ if in (default "" .Params.cover_image) "products/" }} product-cover{{ end }}" href="{{ .RelPermalink }}">{{ if .Params.cover_image }}{{ partial "responsive-image.html" (dict "src" .Params.cover_image "alt" "" "sizes" (cond (eq $i 0) "(max-width:767px) 92vw, 44vw" "(max-width:767px) 33vw, 16vw") "widths" (slice 320 640 960)) }}{{ else }}<img loading="lazy" alt="" src="{{ index $scenes $i }}">{{ end }}<div><div class="tag">{{ .Date.Format "2006-01-02" }}</div><h3>{{ .LinkTitle }}</h3></div></a>
-  {{ end }}</div>
+  {{ $layout := site.GetPage "/resources/buying-guides/261222-600x400-crate-plastic-pallet-layout" }}
+  <div class="home-guides">
+    {{ with $layout }}
+      <a class="layout-feature" href="{{ .RelPermalink }}">
+        <div class="layout-preview" aria-hidden="true">
+          {{ range $spec := slice (dict "depth" 800 "last" 2 "color" "#515e6b") (dict "depth" 1000 "last" 3 "color" "#125488") }}
+            <div>{{ partial "store/crate-plan.html" $spec }}<span>1200 × {{ $spec.depth }} mm</span></div>
+          {{ end }}
+        </div>
+        <h3>{{ .LinkTitle }} {{ partial "store/icon.html" "right" }}</h3>
+      </a>
+    {{ end }}
+    <div class="home-guide-list">
+      {{ $recent := .RegularPagesRecursive.ByDate.Reverse }}
+      {{ with $layout }}{{ $recent = where $recent "RelPermalink" "ne" .RelPermalink }}{{ end }}
+      {{ range first 3 $recent }}
+        <a href="{{ .RelPermalink }}">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <h3>{{ .LinkTitle }}</h3>{{ partial "store/icon.html" "right" }}
+        </a>
+      {{ end }}
+    </div>
+  </div>
 </section>{{ end }}
 {{ end }}

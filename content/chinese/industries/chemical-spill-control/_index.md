@@ -7,7 +7,7 @@ hero:
   eyebrow: "化工搬运"
   title: "用于更安全液体搬运的塑料托盘和防泄漏产品"
   text: "化学品存储和桶装物料搬运不能只看载重。采购还需要确认围堵需求、化学接触、板面结构、叉车进入和现场安全流程。"
-  image: "/images/home/industries-5.jpg"
+  image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:
   - "桶装载荷集中，容易形成点载荷风险"
   - "防泄漏容量没有匹配实际桶数和容器结构"

@@ -43,4 +43,11 @@
       </div>
     </div>
   </div>
+  <template data-quote-fit>
+    <div class="quote-fit" hidden>
+      <label><input type="checkbox" aria-controls="quote-fit-note"> {{ $r.includeFit }}</label>
+      <p></p>
+      <textarea id="quote-fit-note" rows="3" maxlength="600" aria-label="{{ $r.includeFit }}" hidden></textarea>
+    </div>
+  </template>
 </section>

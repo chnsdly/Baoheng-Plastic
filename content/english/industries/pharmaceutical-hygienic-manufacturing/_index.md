@@ -7,7 +7,7 @@ hero:
   eyebrow: "Controlled handling"
   title: "Plastic handling products for hygienic manufacturing environments"
   text: "Pharmaceutical and hygienic production areas need pallets and containers that are easy to clean, identify, inspect, and keep within controlled zones."
-  image: "/images/home/industries-4.jpg"
+  image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:
   - "Contamination risk from damaged, porous, or hard-to-clean handling assets"
   - "Insufficient lot or area identification for controlled operations"

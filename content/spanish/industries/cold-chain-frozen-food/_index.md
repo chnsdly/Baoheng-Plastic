@@ -7,7 +7,7 @@ hero:
   eyebrow: "Manejo a baja temperatura"
   title: "Palets y cajas de plástico para cámaras frías y congelados"
   text: "Los ambientes fríos aumentan el riesgo de impacto y hacen que la tenacidad del material, la limpieza, el apilado y la disciplina de manejo sean más críticos que en almacenes a temperatura ambiente."
-  image: "/images/industry/cold-1.jpg"
+  image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:
   - "Los palets se agrietan o se vuelven frágiles por debajo del rango esperado"
   - "Hielo, humedad y lavado generan riesgos de deslizamiento e higiene"

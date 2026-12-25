@@ -21,6 +21,7 @@
         <a href="{{ $pallets }}?view=table">{{ partial "store/selection-icon.html" "compare" }}{{ $t.compare }}</a>
         <a href="{{ $pallets }}?handling=nest">{{ partial "store/selection-icon.html" "nest" }}{{ $t.nest }}</a>
         <a href="{{ $pallets }}?handling=rated">{{ partial "store/selection-icon.html" "rated" }}{{ $t.rated }}</a>
+        <a href="{{ $pallets }}?steel=optional">{{ partial "store/selection-icon.html" "steel" }}{{ (index site.Data.steel_options site.Language.Lang).label }}</a>
         <a href="{{ "/products/crates-boxes-totes/folding-crates/foldable-crates/" | relLangURL }}">{{ partial "store/selection-icon.html" "fold" }}{{ $t.fold }}</a>
       </div>
       <div class="navhelp35"><b>{{ $t.support }}</b>

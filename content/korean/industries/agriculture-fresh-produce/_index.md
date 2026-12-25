@@ -2,12 +2,12 @@
 title: "농업 및 신선 농산물"
 description: "수확, 세척, 냉각, 신선 농산물 취급 및 반송 물류용 플라스틱 크레이트, 팔레트 박스 및 팔레트"
 weight: 26
-industry_key: "농업-신선 농산물"
+industry_key: "agriculture-fresh-produce"
 hero:
   eyebrow: "농산물 물류"
   title: "신선 농산물 취급을 위한 재사용 가능한 상자 및 팔레트 박스"
   text: "신선 농산물 상자와 팔레트 박스는 충분한 통풍과 배수가 필요하며, 반복 세척과 적재를 견뎌야 하고, 비어 있을 때 공간을 절약할 수 있어야 합니다."
-  image: "/images/home/industries-7.jpg"
+  image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:
   - "일회용 또는 약한 포장은 제품 손상과 교체 비용을 증가시킵니다."
   - "통풍이 잘 되지 않으면 농산물 취급 시 냉각이나 건조 속도가 느려집니다."

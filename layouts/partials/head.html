@@ -72,6 +72,9 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- if eq .Section "industries" -}}
+  {{- with .Params.hero.image -}}{{- $imageSource = . -}}{{- end -}}
+{{- end -}}
 {{- $image := "" -}}
 {{- with $imageSource -}}
   {{- $image = partial "image-url.html" (dict "src" . "width" 1200) -}}
@@ -88,7 +91,7 @@
 {{- /* Load page-specific styles only on the routes that need them. */ -}}
 {{- $bundle := "site" -}}
 {{- $files := slice (resources.Get "css/showroom.css") -}}
-{{- if and (not .IsHome) (ne .Section "products") (ne .Kind "404") (not (in (slice "/contact" "/manufacturing" "/selection-support") .Path)) (not (and .IsSection (eq .Section "resources"))) -}}
+{{- if and (not .IsHome) (ne .Section "products") (ne .Section "industries") (ne .Kind "404") (not (in (slice "/contact" "/manufacturing" "/selection-support") .Path)) (not (and .IsSection (eq .Section "resources"))) -}}
   {{- $files = $files | append (resources.Get "scss/support.scss" | toCSS) -}}
   {{- $bundle = "site-article" -}}
 {{- end -}}
@@ -96,6 +99,9 @@
 {{- if and .IsPage (eq .Section "products") -}}
   {{- $files = $files | append (resources.Get "css/product-review.css") -}}
   {{- $bundle = "site-product" -}}
+{{- else if eq .Section "industries" -}}
+  {{- $bundle = "site-industries" -}}
+  {{- $files = $files | append (resources.Get "css/industry-page.css") -}}
 {{- else if in (slice "/contact" "/manufacturing" "/selection-support") .Path -}}
   {{- $bundle = printf "site-%s" .File.ContentBaseName -}}
   {{- if eq .Path "/selection-support" }}{{ $files = $files | append (resources.Get "css/contact-page.css") }}{{ end -}}

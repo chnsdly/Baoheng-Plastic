@@ -7,7 +7,7 @@ hero:
   eyebrow: "受控搬运"
   title: "用于洁净制造环境的塑料搬运产品"
   text: "医药和洁净生产区域使用的托盘与容器应便于清洁、识别和检查，并能按照区域要求进行隔离管理。"
-  image: "/images/home/industries-4.jpg"
+  image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:
   - "破损、多孔或难清洁的搬运资产带来污染风险"
   - "批次或区域识别不足，影响受控流程管理"

@@ -7,7 +7,7 @@ hero:
   eyebrow: "Manutention plane et propre"
   title: "Palettes en plastique pour l'impression, le papier et l'emballage"
   text: "Les opérations d'impression et d'emballage exigent souvent un support plat, des surfaces propres, un gerbage stable et des mouvements prévisibles entre production, stockage et expédition."
-  image: "/images/home/industries-6.jpg"
+  image: "/images/products/pallet/print/industry-2.webp"
 challenges:
   - "Des plateaux irréguliers affectent la stabilité des piles de papier ou d'emballages"
   - "Poussière, échardes ou humidité de palettes inadaptées créent des risques qualité"

@@ -7,7 +7,7 @@ hero:
   eyebrow: "Manejo plano y limpio"
   title: "Palets de plástico para impresión, papel y embalaje"
   text: "Las operaciones de impresión y empaque suelen necesitar soporte plano, superficies limpias, apilado estable y movimiento predecible entre producción, almacén y despacho."
-  image: "/images/home/industries-6.jpg"
+  image: "/images/products/pallet/print/industry-2.webp"
 challenges:
   - "Cubiertas irregulares afectan la estabilidad de pilas de papel o empaque"
   - "Polvo, astillas o humedad de palets inadecuados generan riesgos de calidad"

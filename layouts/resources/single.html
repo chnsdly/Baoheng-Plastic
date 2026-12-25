@@ -6,17 +6,22 @@
   {{ $sectionLabel := .Parent.Title | default $singleCopy.eyebrow }}
   {{ $cover := or .Params.cover_image .Params.featured_image }}
   {{ $coverAlt := .Params.cover_alt | default .Title }}
-  {{ $all := where .Site.RegularPages "Section" "resources" }}
+  {{ $slug := lower .File.ContentBaseName }}
+  {{ $class := partialCached "store/resource-class.html" $slug $slug }}
+  {{ $index := partialCached "store/resource-index.html" . .Language.Lang }}
   {{ $related := slice }}
-  {{ if .Params.tags }}
-    {{ range $candidate := $all }}
-      {{ if and (ne $candidate.RelPermalink $.RelPermalink) (gt (len (intersect ($candidate.Params.tags | default slice) $.Params.tags)) 0) }}
-        {{ $related = $related | append $candidate }}
+  {{ $family := slice }}
+  {{ if $class.family }}
+    {{ $family = index (partial "store/groups.html" .) (int $class.family) }}
+    {{ $seen := slice .RelPermalink }}
+    {{ range $key := slice (printf "%s/%s" $class.family $class.topic) $class.family }}
+      {{ range index $index $key }}
+        {{ if ge (len $related) 3 }}{{ break }}{{ end }}
+        {{ if in $seen .RelPermalink }}{{ continue }}{{ end }}
+        {{ $related = $related | append . }}
+        {{ $seen = $seen | append .RelPermalink }}
       {{ end }}
     {{ end }}
-  {{ end }}
-  {{ if eq (len $related) 0 }}
-    {{ $related = where $all "RelPermalink" "ne" .RelPermalink }}
   {{ end }}
 
   <article class="resource-single">
@@ -75,6 +80,11 @@
           <p>{{ $singleCopy.cta_text }}</p>
           <a class="button" href="{{ "/contact/" | relLangURL }}?intent=content-inquiry&amp;content_asset={{ .RelPermalink | urlquery }}">{{ i18n "request_quote" }}</a>
         </div>
+        {{ with $family }}
+          <a class="resource-family" href="{{ printf "/products/%s/" (index . 0) | relLangURL }}">
+            <span>{{ index . 1 }}</span>{{ partial "store/icon.html" "right" }}
+          </a>
+        {{ end }}
       </aside>
     </div>
 
@@ -85,29 +95,23 @@
             <p class="resource-single__eyebrow">{{ $singleCopy.related_eyebrow }}</p>
             <h2>{{ $singleCopy.related_title }}</h2>
           </div>
-          <div class="resources-grid resources-grid--compact">
-            {{ range first 3 (sort $related "Date" "desc") }}
+          <div class="resource-reading">
+            {{ range $related }}
               {{ $itemCover := or .Params.cover_image .Params.featured_image }}
-              {{ $itemTitle := .Title }}
-              {{ $itemAlt := .Params.cover_alt | default $itemTitle }}
-              <article class="resource-card">
-                <a class="resource-card__media" href="{{ .RelPermalink }}">
-                  {{ with $itemCover }}
+              <a class="resource-suggestion{{ if not $itemCover }} resource-suggestion--text{{ end }}" href="{{ .RelPermalink }}">
+                {{ with $itemCover }}
+                  <span class="resource-suggestion__photo{{ if in . "products/" }} resource-suggestion__photo--product{{ end }}">
                     {{ partial "responsive-image.html" (dict
-                      "src" .
-                      "alt" $itemAlt
-                      "sizes" "(min-width: 48rem) 28vw, 92vw"
-                      "widths" (slice 320 480 640 800)
+                      "src" . "alt" "" "sizes" "(max-width: 48rem) 108px, 29vw"
+                      "widths" (slice 240 480 640 880)
                     ) }}
-                  {{ else }}
-                    <span class="resource-card__placeholder" aria-hidden="true"></span>
-                  {{ end }}
-                </a>
-                <div class="resource-card__body">
-                  <p class="resource-card__meta">{{ .Date.Format (i18n "date_format") }}</p>
-                  <h3 class="resource-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                  </span>
+                {{ end }}
+                <div>
+                  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (i18n "date_format") }}</time>
+                  <h3>{{ .Title }}</h3>
                 </div>
-              </article>
+              </a>
             {{ end }}
           </div>
         </div>

@@ -139,7 +139,10 @@
   });
   clicks("[data-plant]", b => {
     mark("[data-plant]", b);
-    one(".factoryphoto img").src = b.dataset.plant;
+    const image = one(".factoryphoto img");
+    image.srcset = b.dataset.srcset;
+    image.src = b.dataset.plant;
+    image.alt = b.dataset.alt;
     one(".plantcopy").textContent = b.dataset.copy;
   });
 
@@ -392,6 +395,11 @@
       .replace(/\bthree(?=[ -]runners?\b)/g,"3").replace(/\bnine(?=[ -]legs?\b)/g,"9").replace(/[\u2010-\u2015_\-\/]/g," ")
       .replace(/\b(runner|leg|pallet|drum)s\b/g,"$1").replace(/(\d)(runner|leg)\b/g,"$1 $2")
       .trim().replace(/\s+/g," ");
+    // Index the option, never infer a rating or a standard configuration from it.
+    const steel = "steel tubes pipes steel reinforced reinforcement supports metal inserts bars optional " +
+      "可加钢管 内置钢管 钢管加固 钢管加强 钢管增强 加钢管托盘 钢管托盘 " +
+      "renforts renforcées renforcés tubes en acier en option métalliques refuerzos reforzados tubos de acero opcionales " +
+      "можно добавить стальные трубы со стальными трубами усиление усиленные сталью 강관 보강 가능";
     const shapes = [];
     const words = query.toLowerCase().replace(/(\d),(?=\d{3}(?!\d))/g,"$1").replace(/毫米|мм/g,"mm").replace(/(\d)\s*mm(?=\b|x)/g,"$1")
       .replace(/\b(\d+)(?:\s*[×x*]\s*|\s+)(\d{3,4})(?:(?:\s*[×x*]\s*|\s+)(\d{2,4}))?\b/g,(raw,l,w,h) => {
@@ -402,7 +410,7 @@
     const tokens = normalize(words.replace(/(\d)(?=[\u3400-\u9fff])|([\u3400-\u9fff])(?=\d)/g,"$1$2 ")).split(" ").filter(Boolean);
     return item => {
       const actual = (item.dims.match(/\d+/g) || []).map(Number);
-      const text = normalize(item.query + " " + item.name);
+      const text = normalize(item.query + " " + item.name + (item.steel === "optional" ? " " + steel : ""));
       return shapes.every(shape => shape.every((v,i) => actual[i] === v)) && tokens.every(k => text.includes(k));
     };
   }

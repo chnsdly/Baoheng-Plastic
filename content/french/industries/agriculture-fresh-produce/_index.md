@@ -7,7 +7,7 @@ hero:
   eyebrow: "Logistique produits frais"
   title: "Bacs et caisses-palettes réutilisables pour produits frais"
   text: "Les bacs et caisses-palettes pour produits frais doivent être ventilés, bien drainés, lavables et stables au gerbage, tout en occupant moins de place lors du retour à vide."
-  image: "/images/home/industries-7.jpg"
+  image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:
   - "Un emballage faible ou à usage unique augmente dommages produit et coût de remplacement"
   - "Une mauvaise ventilation ralentit refroidissement ou séchage"

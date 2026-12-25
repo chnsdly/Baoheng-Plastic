@@ -7,7 +7,7 @@ hero:
   eyebrow: "Circulación de huevos y aves"
   title: "Palets y cajas reutilizables para aves y huevos"
   text: "Las operaciones avícolas y de huevo necesitan sistemas lavables, repetibles y estables que reduzcan roturas, ajusten con las bandejas y simplifiquen el retorno."
-  image: "/images/home/industries-8.jpg"
+  image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:
   - "El apilado inestable de bandejas aumenta roturas y pérdidas de manejo"
   - "Los activos reutilizables deben soportar lavado y ciclos repetidos de retorno"

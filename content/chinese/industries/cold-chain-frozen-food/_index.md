@@ -7,7 +7,7 @@ hero:
   eyebrow: "低温搬运"
   title: "冷库与冷冻食品用塑料托盘和周转筐"
   text: "低温环境会放大冲击风险，因此材料韧性、清洁、堆码和搬运纪律比常温仓库更重要。"
-  image: "/images/industry/cold-1.jpg"
+  image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:
   - "托盘在低于预期的温度下使用，可能开裂或变脆"
   - "冰、水汽和清洗循环带来防滑与卫生问题"

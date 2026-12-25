@@ -7,7 +7,7 @@ hero:
   eyebrow: "Logística de frescos"
   title: "Cajas y cajas palet reutilizables para productos frescos"
   text: "Las cajas y cajas palet para productos frescos deben ventilar y drenar bien, soportar lavados y apilados repetidos y ocupar menos espacio cuando regresan vacías."
-  image: "/images/home/industries-7.jpg"
+  image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:
   - "El empaque débil o de un solo uso aumenta daño de producto y costo de reposición"
   - "La mala ventilación retrasa el enfriamiento o secado"

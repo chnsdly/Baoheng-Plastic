@@ -7,7 +7,7 @@ hero:
   eyebrow: "Flat and clean handling"
   title: "Plastic pallets for printing, paper, and packaging circulation"
   text: "Printing and packaging operations often need flat deck support, clean surfaces, stable stacking, and predictable movement between production, storage, and shipping."
-  image: "/images/home/industries-6.jpg"
+  image: "/images/products/pallet/print/industry-2.webp"
 challenges:
   - "Uneven pallet decks can affect paper or packaging stack stability"
   - "Dust, splinters, or moisture from unsuitable pallets create quality concerns"

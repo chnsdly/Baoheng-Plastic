@@ -7,7 +7,7 @@ hero:
   eyebrow: "Produce logistics"
   title: "Reusable crates and pallet boxes for fresh produce handling"
   text: "Fresh produce crates and pallet boxes need good ventilation and drainage, must withstand repeated washing and stacking, and should save space when returned empty."
-  image: "/images/home/industries-7.jpg"
+  image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:
   - "Single-use or weak packaging increases product damage and replacement cost"
   - "Poor ventilation slows cooling or drying in produce handling"

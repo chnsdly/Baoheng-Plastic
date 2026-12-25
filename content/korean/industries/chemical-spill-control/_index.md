@@ -2,12 +2,12 @@
 title: "화학 및 유출 제어"
 description: "드럼 저장, 2차 유출 방지 및 산업 안전 구역을 위한 플라스틱 유출 팔레트 및 화학물질 취급 팔레트."
 weight: 24
-industry_key: "화학물질 유출 통제"
+industry_key: "chemical-spill-control"
 hero:
   eyebrow: "화학물질 취급"
   title: "더 안전한 액체 취급을 위한 플라스틱 팔레트 및 유출 제어 제품"
   text: "화학물질 저장 및 드럼 취급은 단순한 하중 용량 이상을 필요로 합니다. 구매자는 유출 방지, 화학물질 접촉, 데크 설계, 지게차 접근 및 안전 절차를 고려해야 합니다."
-  image: "/images/home/industries-5.jpg"
+  image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:
   - "드럼 적재는 하중을 집중시키고 점 하중 위험을 발생시킵니다."
   - "유출 제어 용량이 실제 용기 구성과 일치하지 않습니다."

@@ -2,12 +2,12 @@
 title: "가금류 및 계란 취급"
 description: "가금류 농장, 계란 가공, 세척, 저장 및 유통을 위한 플라스틱 팔레트, 상자 및 계란 트레이 시스템."
 weight: 28
-industry_key: "가금류-계란-취급"
+industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "달걀 및 가금류 유통"
   title: "가금류 및 계란 취급용 재사용 플라스틱 팔레트 및 상자"
   text: "가금류 및 계란 작업에는 파손을 줄이고 트레이 적합성을 지원하며 반환 유통을 단순화하는 세척 가능하고 반복적이며 안정적인 취급 시스템이 필요합니다."
-  image: "/images/home/industries-8.jpg"
+  image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:
   - "불안정한 트레이 적재는 파손 및 취급 손실을 증가시킴."
   - "재사용 가능한 자산은 세척과 반복적인 반송 사이클을 견뎌야 합니다"

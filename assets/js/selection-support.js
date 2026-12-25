@@ -7,6 +7,22 @@
   const message = form.elements.message;
   const tip = desk.querySelector("[data-tip]"), browse = desk.querySelector("[data-browse]");
   const topic = form.querySelector("[data-topic]");
+  // Use the localized industry brief on arrival, without inserting text into the buyer's message.
+  const heading = desk.querySelector("#selection-title");
+  const contexts = JSON.parse(heading.dataset.contexts || "{}");
+  const industry = new URLSearchParams(location.search).get("industry");
+  if (industry && Object.hasOwn(contexts, industry)) {
+    const brief = contexts[industry];
+    heading.textContent = brief.title;
+    tip.textContent = brief.tip;
+    topic.textContent = brief.label;
+    form.elements.industry.value = industry;
+    for (const link of document.querySelectorAll("#langs a[lang]")) {
+      const url = new URL(link.href);
+      url.searchParams.set("industry", industry);
+      link.href = url.href;
+    }
+  }
   const initial = {tip:tip.textContent, name:product.value, ref:ref.value,
     href:browse.href, label:browse.textContent, title:topic.textContent};
   const links = Array.from(desk.querySelectorAll("[data-requirement]"));

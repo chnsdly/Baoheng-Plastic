@@ -7,7 +7,7 @@ hero:
   eyebrow: "Egg and poultry circulation"
   title: "Reusable plastic pallets and crates for poultry and egg handling"
   text: "Poultry and egg operations need washable, repeatable, and stable handling systems that reduce breakage, support tray fit, and simplify return circulation."
-  image: "/images/home/industries-8.jpg"
+  image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:
   - "Unstable tray stacking increases breakage and handling loss"
   - "Reusable assets must withstand washing and repeated return cycles"

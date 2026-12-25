@@ -7,7 +7,7 @@ hero:
   eyebrow: "蛋品与禽类周转"
   title: "禽类与鸡蛋搬运用可重复塑料托盘和周转筐"
   text: "禽类和鸡蛋工况需要可清洗、可重复、稳定的搬运系统，以降低破损、匹配蛋托并简化回收周转。"
-  image: "/images/home/industries-8.jpg"
+  image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:
   - "蛋托堆叠不稳定会增加破损和搬运损耗"
   - "可重复资产必须承受清洗和频繁回收循环"

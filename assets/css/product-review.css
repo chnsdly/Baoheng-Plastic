@@ -121,6 +121,12 @@
  .pallet-review .detail .reference-loads dd{font-size:20px}
  .fit-measures label{font-size:13px}
 }
+#inquiry .quote-fit{grid-column:1/-1;border-left:2px solid var(--r);background:#f5f5f3;padding:6px 12px 10px}
+#inquiry .quote-fit label{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:38px;font-size:14px;color:var(--k)}
+#inquiry .quote-fit input[type=checkbox]{accent-color:var(--r);width:17px;height:17px;min-height:0;flex:none;margin:0;padding:0}
+#inquiry .quote-fit p{margin:0 0 0 26px;color:#474b4e;line-height:1.5;font-size:13px;overflow-wrap:anywhere}
+#inquiry .quote-fit textarea{height:auto;min-height:84px}
+#inquiry .quote-fit [hidden],#inquiry .quote-fit[hidden]{display:none!important}
 @media print{
  @page{size:A4;margin:13mm 15mm}
  body:has(.pallet-print)>:not(main),main:has(.pallet-print)>:not(.pallet-print){display:none!important}

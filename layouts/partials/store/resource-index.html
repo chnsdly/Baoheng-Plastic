@@ -1,0 +1,12 @@
+{{- /* Date is the tie-breaker within a subject. Build once for each language. */ -}}
+{{- $index := newScratch -}}
+{{- $pages := where site.RegularPages "Section" "resources" -}}
+{{- range $pages.ByDate.Reverse -}}
+  {{- $slug := lower .File.ContentBaseName -}}
+  {{- $class := partialCached "store/resource-class.html" $slug $slug -}}
+  {{- if $class.family -}}
+    {{- $index.Add $class.family (slice .) -}}
+    {{- if $class.topic }}{{ $index.Add (printf "%s/%s" $class.family $class.topic) (slice .) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $index.Values -}}

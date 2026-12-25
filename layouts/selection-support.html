@@ -6,7 +6,11 @@
 <section class="wrap sales-contact selection-desk" aria-labelledby="selection-title">
   <div class="sales-contact__intro">
     <div class="kicker">{{ .Title }}</div>
-    <h1 id="selection-title">{{ .Params.heading }}</h1>
+    {{ $contexts := dict }}
+    {{ range (site.GetPage "/industries").Sections }}
+      {{ $contexts = merge $contexts (dict .Params.industry_key (dict "label" .LinkTitle "title" .Params.cta.title "tip" .Params.cta.text)) }}
+    {{ end }}
+    <h1 id="selection-title" data-contexts="{{ $contexts | jsonify }}">{{ .Params.heading }}</h1>
     <p class="sales-contact__lead">{{ .Params.intro }}</p>
     <div class="select-family" role="group" aria-label="{{ i18n "products" }}">
       {{ range $i,$group := $groups }}

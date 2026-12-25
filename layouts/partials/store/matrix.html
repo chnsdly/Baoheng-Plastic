@@ -15,7 +15,7 @@
   {{ range $cols }}<th scope="col">{{ .label }}</th>{{ end }}</tr></thead>
   <tbody>{{ range $items }}{{ $item := . }}{{ $active := eq .id (default "" $here) }}
   <tr data-key="{{ .id }}" {{ if $active }}class="selected"{{ end }}>
-    <th scope="row"><a href="{{ .page.RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}><span class="identity33">{{ if $.images }}<img loading="lazy" alt="" src="{{ partial "image-url.html" (dict "src" .cover "width" 110) }}">{{ end }}<span><span class="model33">{{ .name }}</span>{{ with .code }}<span class="deck-name catalog-code">{{ . }}</span>{{ end }}<small>{{ .s.dimensions }}</small></span></span></a></th>
+    <th scope="row"><a href="{{ .page.RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}><span class="identity33">{{ if $.images }}<img loading="lazy" alt="" src="{{ partial "image-url.html" (dict "src" .cover "width" 110) }}">{{ end }}<span><span class="model33">{{ .name }}</span>{{ with .code }}<span class="deck-name catalog-code">{{ . }}</span>{{ end }}{{ if .steel }}<span class="steel-note">{{ (index site.Data.steel_options .page.Language.Lang).label }}</span>{{ end }}<small>{{ .s.dimensions }}</small></span></span></a></th>
     <td class="dim33">{{ if $special }}{{ .size }}{{ else }}{{ .s.dimensions }}{{ end }}</td>
     {{ range $cols }}<td data-col="{{ .label }}">{{ if eq .key "height" }}{{ $item.height }}{{ else }}{{ $value := index $item.s .key }}{{ if and $.kilograms $value (strings.HasSuffix .key "_load") }}{{ lang.FormatNumber 0 (partial "store/load-kg.html" $value) }} kg{{ else }}{{ $value | default "—" }}{{ end }}{{ end }}</td>{{ end }}
   </tr>

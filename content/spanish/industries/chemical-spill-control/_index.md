@@ -7,7 +7,7 @@ hero:
   eyebrow: "Manejo químico"
   title: "Palets de plástico y productos de contención para manejo seguro de líquidos"
   text: "El almacenamiento químico y el manejo de tambores exigen más que capacidad de carga. El comprador debe revisar contención, contacto químico, diseño de cubierta, acceso de montacargas y procedimientos de seguridad."
-  image: "/images/home/industries-5.jpg"
+  image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:
   - "Los tambores concentran peso y generan riesgo de carga puntual"
   - "El volumen de contención no coincide con la configuración real de recipientes"

@@ -7,7 +7,7 @@ hero:
   eyebrow: "Manejo controlado"
   title: "Productos plásticos de manejo para entornos de fabricación higiénica"
   text: "Las zonas farmacéuticas y de producción higiénica necesitan palets y contenedores fáciles de limpiar, identificar e inspeccionar, con una separación clara entre áreas."
-  image: "/images/home/industries-4.jpg"
+  image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:
   - "Activos dañados, porosos o difíciles de limpiar elevan el riesgo de contaminación"
   - "Identificación insuficiente de lote o área para flujos controlados"

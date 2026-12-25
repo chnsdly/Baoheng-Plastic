@@ -46,7 +46,8 @@
     "tubes": "With tubes",
     "steelIntro": "Steel tubes are optional. The figures above are catalog values. Confirm capacity for your configuration and rack span.",
     "steelHint": "Changing this preference does not recalculate the catalog ratings.",
-    "alternatives": "Compare other pallets"
+    "alternatives": "Compare other pallets",
+    "includeFit": "Include these details in the quote request"
   },
   "zh": {
     "sizes": "托盘尺寸",
@@ -95,7 +96,8 @@
     "tubes": "加钢管",
     "steelIntro": "可选配钢管。以上载荷为目录参考值，实际承载能力需结合配置和货架跨度核实。",
     "steelHint": "选择用于询价，目录参考值不会随选项自动换算。",
-    "alternatives": "对比其他托盘"
+    "alternatives": "对比其他托盘",
+    "includeFit": "在询价中附上工况"
   },
   "fr": {
     "sizes": "Format de palette",
@@ -144,7 +146,8 @@
     "tubes": "Avec tubes",
     "steelIntro": "Tubes en acier en option. Les charges sont indicatives. Vérifiez la capacité selon la configuration et la portée entre appuis.",
     "steelHint": "Le choix des renforts ne modifie pas les valeurs du catalogue.",
-    "alternatives": "Comparer d’autres palettes"
+    "alternatives": "Comparer d’autres palettes",
+    "includeFit": "Joindre ces informations à la demande de devis"
   },
   "es": {
     "sizes": "Medidas del palé",
@@ -193,7 +196,8 @@
     "tubes": "Con tubos de acero",
     "steelIntro": "Los tubos de acero son opcionales. Las cargas son orientativas. Verifique la capacidad según la configuración y la distancia entre apoyos.",
     "steelHint": "La opción elegida no modifica las cargas de referencia.",
-    "alternatives": "Comparar otros palets"
+    "alternatives": "Comparar otros palets",
+    "includeFit": "Incluir estos datos en la solicitud de precio"
   },
   "ru": {
     "sizes": "Размер поддона",
@@ -242,7 +246,8 @@
     "tubes": "С трубами",
     "steelIntro": "Возможно усиление стальными трубами. Нагрузки указаны для справки. Уточните их для выбранной комплектации и пролёта между опорами.",
     "steelHint": "Выбор усиления не меняет справочные значения нагрузок.",
-    "alternatives": "Сравнить другие поддоны"
+    "alternatives": "Сравнить другие поддоны",
+    "includeFit": "Добавить эти данные в запрос цены"
   },
   "ko": {
     "sizes": "팔레트 규격",
@@ -291,6 +296,7 @@
     "tubes": "강관 포함",
     "steelIntro": "강관 보강은 선택 사항입니다. 위 하중은 카탈로그 참고값입니다. 사양과 지지대 간격에 따른 허용 하중을 확인하세요.",
     "steelHint": "보강 방식을 선택해도 카탈로그의 참고 하중은 바뀌지 않습니다.",
-    "alternatives": "다른 팔레트 비교"
+    "alternatives": "다른 팔레트 비교",
+    "includeFit": "견적 요청에 사용 조건 포함"
   }
 }

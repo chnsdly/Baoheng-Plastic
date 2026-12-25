@@ -1,0 +1,36 @@
+{
+  "families": [
+    ["3", "(waste|wheeled|commercial)-bins?(-|$)"],
+    ["1", "pallet-box|bulk-container|pallet-collar"],
+    ["0", "egg-tray-pallet"],
+    ["2", "crate|drying-tray|freez(er|ing)-tray|tray-rack|poultry|plastic-tank|tote"],
+    ["0", "pallet|shuttle|forklift|rack|dockboard|trailer-floor|retail-load|receiver-acceptance|load-carrier"]
+  ],
+  "topics": [
+    ["bin-handling", "tow(ing)?-|push-route|lift-interface|spares-replacement|collection-day"],
+    ["bin-storage", "bin-lid|lock-collection|liner-fit|capacity-planning|stream-identification|cleaning-route"],
+    ["bulk-transport", "casters|tipper|manual-handling|return-space|pallet-collar|loaded-stacking"],
+    ["bulk-design", "pallet-box|washwater|drop-door"],
+    ["tank", "plastic-tank"],
+    ["tray", "drying-tray|freezer-tray|freezing-tray"],
+    ["returnable", "tote|crate|poultry"],
+    ["racking", "rack|shuttle|asrs|deflection|steel-reinforcement|flow-lane|perimeter-base"],
+    ["automation", "conveyor|automatic|automation|sensor|positioner|u-frame|inverter|inverting"],
+    ["lifting", "forklift|fork-entry|reach-truck|pallet-jack|load-center|manual-handling|tail-lift|dockboard|trailer-floor"],
+    ["distribution", "transport|container|shipping|air-freight|empty-return|export|handoff|slip-sheet"],
+    ["packaging", "stretch|strapping|edge-lip|load-state|stacking|stack-height|deck-support|drum|footprint|palletizing"],
+    ["hygiene", "food|sanitation|traceability|allergen|color-coding|foreign-material|gmp|drainage|closed-deck"],
+    ["environment", "freezer|cold-room|reefer|outdoor|fire-safety|anti-static|chemical|spill-containment"],
+    ["compliance", "eu-|ppwr|recycled-content|records|compliance|custody"],
+    ["inspection", "inspection|acceptance|checks|retirement|test|change-control|sizing-method|loss-control|pilot-program"],
+    ["procurement", "selection|rfq|buying-guide|vs-|warehouse-upgrade"]
+  ],
+  "empty": {
+    "en": "No articles found. Try a shorter search or clear the filters.",
+    "zh": "没有找到相关文章。请缩短关键词，或清除筛选条件。",
+    "es": "No hay artículos que coincidan. Pruebe con menos palabras o borre los filtros.",
+    "fr": "Aucun article trouvé. Utilisez moins de mots ou effacez les filtres.",
+    "ru": "Статьи не найдены. Сократите запрос или сбросьте фильтры.",
+    "ko": "검색 결과가 없습니다. 검색어를 줄이거나 필터를 초기화해 보세요."
+  }
+}

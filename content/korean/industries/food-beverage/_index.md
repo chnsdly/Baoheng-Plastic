@@ -2,7 +2,7 @@
 title: "식음료"
 description: "식품 및 음료 제조, 위생 구역, 냉장 보관, 색상 코드 처리용 세척 가능한 플라스틱 팔레트와 상자"
 weight: 22
-industry_key: "식음료"
+industry_key: "food-beverage"
 hero:
   eyebrow: "위생적인 취급"
   title: "식품 제조용 세척 가능한 플라스틱 팔레트 및 용기"

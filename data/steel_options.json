@@ -1,0 +1,26 @@
+{
+  "en": {
+    "label": "Optional steel tubes",
+    "filter": "Reinforcement"
+  },
+  "zh": {
+    "label": "可加钢管",
+    "filter": "加固方式"
+  },
+  "fr": {
+    "label": "Tubes en acier en option",
+    "filter": "Renfort"
+  },
+  "es": {
+    "label": "Tubos de acero opcionales",
+    "filter": "Refuerzo"
+  },
+  "ru": {
+    "label": "Можно добавить стальные трубы",
+    "filter": "Усиление"
+  },
+  "ko": {
+    "label": "강관 보강 가능",
+    "filter": "보강 방식"
+  }
+}

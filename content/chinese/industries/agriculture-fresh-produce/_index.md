@@ -7,7 +7,7 @@ hero:
   eyebrow: "鲜果蔬物流"
   title: "用于鲜果蔬搬运的可重复周转筐和围板箱"
   text: "鲜果蔬周转筐和围板箱需要通风、排水，能够反复清洗和堆叠，并在空箱回收时尽量少占空间。"
-  image: "/images/home/industries-7.jpg"
+  image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:
   - "一次性或强度不足的包装增加产品损耗和替换成本"
   - "通风不足会拖慢预冷或晾干流程"

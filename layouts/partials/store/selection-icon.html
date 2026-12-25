@@ -5,6 +5,8 @@
     <path d="m2 5 10-3 10 3-10 3zM2 5l2 4 8 2.5L20 9l2-4M3 12l1 2 8 2.5 8-2.5 1-2M3 17l1 2 8 2.5 8-2.5 1-2"/>
   {{- else if eq . "rated" -}}
     <path d="M3 3v18M21 3v18M3 9h18M3 18h18M6 9V4h6v5m0 0V4h6v5m-12 9v-5h8v5"/>
+  {{- else if eq . "steel" -}}
+    <circle cx="5" cy="13" r="3"/><circle cx="12" cy="17" r="3"/><path d="m3.5 10.4 11-6.3a3 3 0 0 1 4.2 3.8L10.5 14.4m3 5.2 7-5a3 3 0 0 0-3-5.2M6.5 15.6 10 13.5"/>
   {{- else if eq . "fold" -}}
     <path d="m3 13 9-3 9 3v5l-9 3-9-3zM3 13l9 3 9-3m-9 3v5M12 2v5M9 5l3 3 3-3"/>
   {{- else if eq . "guides" -}}

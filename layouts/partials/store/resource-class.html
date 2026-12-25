@@ -1,0 +1,12 @@
+{{- /* Match the shared source slug, independent of translated tags and titles.
+      Family keys correspond to the order in store/groups.html. */ -}}
+{{- $rules := site.Data.resource_topics -}}
+{{- $family := "" -}}
+{{- $topic := "" -}}
+{{- range $rules.families -}}
+  {{- if findRE (index . 1) $ 1 }}{{ $family = index . 0 }}{{ break }}{{ end -}}
+{{- end -}}
+{{- range $rules.topics -}}
+  {{- if findRE (index . 1) $ 1 }}{{ $topic = index . 0 }}{{ break }}{{ end -}}
+{{- end -}}
+{{- return (dict "family" $family "topic" $topic) -}}

@@ -7,7 +7,7 @@ hero:
   eyebrow: "平整洁净搬运"
   title: "用于印刷、纸张和包装周转的塑料托盘"
   text: "印刷与包装工况通常需要平整板面、洁净表面、稳定堆垛，以及生产、仓储和发货之间可预测的搬运效率。"
-  image: "/images/home/industries-6.jpg"
+  image: "/images/products/pallet/print/industry-2.webp"
 challenges:
   - "托盘板面不平会影响纸张或包装堆垛稳定性"
   - "灰尘、木屑或潮湿托盘会带来质量隐患"

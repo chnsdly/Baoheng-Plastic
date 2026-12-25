@@ -101,6 +101,53 @@
       generated = line;
     }
   });
+  // Keep optional load details separate from typed notes. Only a buyer's
+  // explicit choice adds them to the existing message, never to a public URL.
+  const quote = document.querySelector("#inquiry form");
+  if (quote) {
+    const box = one("[data-quote-fit]").content.firstElementChild.cloneNode(true);
+    const attach = box.querySelector("input"), preview = box.querySelector("p");
+    const editor = box.querySelector("textarea"), message = quote.elements.message;
+    const limit = message.maxLength;
+    let source = "";
+    function mergedNotes() {
+      const extra = editor.value.trim();
+      if (!extra || message.value.split("\n").includes(extra)) return message.value;
+      return [message.value, extra].filter(Boolean).join("\n");
+    }
+    function sync() {
+      editor.hidden = !attach.checked;
+      preview.hidden = attach.checked;
+      preview.textContent = editor.value.trim() || source;
+      message.setCustomValidity(!box.hidden && attach.checked && mergedNotes().length > limit
+        ? quote.dataset.length : "");
+    }
+    quote.querySelector(".lead-form__request").before(box);
+    attach.addEventListener("change", () => {
+      if (attach.checked && !editor.value.trim()) editor.value = source;
+      sync();
+    });
+    editor.addEventListener("input", sync);
+    message.addEventListener("input", sync);
+    quote.addEventListener("formdata", event => {
+      if (!box.hidden && attach.checked) event.formData.set("message", mergedNotes());
+    });
+    for (const link of document.querySelectorAll("[data-quote],[data-help]")) {
+      link.addEventListener("click", event => {
+        if (!event.defaultPrevented || !quote.closest("dialog").open) return;
+        refresh();
+        box.hidden = !link.hasAttribute("data-quote") || printable.hidden;
+        // A new configuration needs a new opt-in. Returning to the same one
+        // preserves edits even when the buyer opens the fit-check draft.
+        if (!box.hidden && source !== note) {
+          source = note;
+          editor.value = source;
+          attach.checked = false;
+        }
+        sync();
+      });
+    }
+  }
   const printButton = document.querySelector("[data-print-sheet]");
   const share = document.querySelector("[data-copy-link]");
   const fallback = document.querySelector("[data-copy-fallback]");

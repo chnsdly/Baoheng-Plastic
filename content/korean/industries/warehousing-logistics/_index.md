@@ -2,7 +2,7 @@
 title: "창고 및 물류"
 description: "랙, 지게차 이동, 바닥 적재, 창고 배포 및 반품 물류를 위한 플라스틱 팔레트 선택"
 weight: 21
-industry_key: "창고-물류"
+industry_key: "warehousing-logistics"
 hero:
   eyebrow: "창고 팔레트 선택"
   title: "랙, 지게차 및 창고 유통용 플라스틱 팔레트"

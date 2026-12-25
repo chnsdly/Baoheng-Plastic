@@ -172,9 +172,41 @@ async function checkDraft(page, product) {
   assert.equal(await fit(), draft);
   await close();
   assert.equal(await open(".mainproduct [data-quote]", "product-detail"), "");
-  await message.fill("Separate quotation note.");
+  const extra = dialog.locator(".quote-fit");
+  const attach = extra.locator("input"), editor = extra.locator("textarea");
+  const payload = () => dialog.locator("form").evaluate(form=>new FormData(form).get("message"));
+  assert.ok(await extra.isVisible());
+  assert.ok(!await attach.isChecked());
+  assert.match(await extra.innerText(), /1000 kg/);
+  assert.match(await extra.innerText(), /950 mm/);
+  const note = "Separate quotation note.";
+  await message.fill(note);
+  assert.equal(await payload(), note);
+  await attach.check();
+  const changed = await editor.inputValue() + " (confirmed)";
+  await editor.fill(changed);
+  assert.equal(await payload(), note + "\n" + changed);
+  assert.equal(await payload(), note + "\n" + changed);
+  await checkWidths(page, "quote load note");
+  await close();
+  assert.equal(await fit(), draft);
+  assert.ok(await extra.isHidden());
+  assert.equal(await payload(), draft);
+  await close();
+  assert.equal(await open(".review-close [data-quote]", "product-detail"), note);
+  assert.ok(await attach.isChecked());
+  assert.equal(await editor.inputValue(), changed);
+  await attach.uncheck();
+  assert.equal(await payload(), note);
+  await attach.check();
+  assert.equal(await payload(), note + "\n" + changed);
   await close();
   await page.locator("#fit-check [data-span]").fill("975");
+  assert.equal(await open(".mainproduct [data-quote]", "product-detail"), note);
+  assert.ok(!await attach.isChecked());
+  assert.match(await extra.innerText(), /975 mm/);
+  assert.equal(await payload(), note);
+  await close();
   assert.equal(await fit(), draft.replace("950 mm", "975 mm"));
   await close();
   await page.locator("#fit-check [data-span]").fill("950");
@@ -198,6 +230,16 @@ async function checkDraft(page, product) {
     await close();
   }
   await pick("tubes").check();
+  assert.equal(await open(".mainproduct [data-quote]", "product-detail"), note);
+  assert.ok((await extra.innerText()).includes(await label("tubes")));
+  assert.ok(!await attach.isChecked());
+  await attach.check();
+  await message.fill("A".repeat(4499));
+  assert.ok(await message.evaluate(el=>el.validity.customError));
+  await attach.uncheck();
+  assert.ok(!await message.evaluate(el=>el.validity.customError));
+  await message.fill(note);
+  await close();
 }
 
 async function checkPrint(page, product) {
@@ -248,6 +290,11 @@ async function checkLanguage(browser, lang) {
     await checkOpenings(page.locator(".fork-info > div:has(strong)"));
     const missingUrl = await checkComparison(page);
     assert.ok(missingUrl.startsWith(origin + prefix + "/products/pallets/"));
+    // A plain quote should not suggest load data the buyer never entered.
+    await page.locator(".mainproduct [data-quote]").click();
+    assert.ok(await page.locator("#inquiry").isVisible());
+    assert.ok(await page.locator(".quote-fit").isHidden());
+    await page.locator("#inquiry [data-close]").click();
     await checkFit(page);
     await checkWidths(page, "racking");
     await checkDraft(page, product);

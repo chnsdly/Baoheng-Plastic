@@ -96,9 +96,8 @@ body .lead-form button:disabled{opacity:.65;cursor:wait}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .header #drawer a.btn{color:white;justify-content:center}
 body.editorial main header{position:static;z-index:auto}
-.editorial .industry-detail__media{box-shadow:none}
 .editorial main .page-eyebrow{font:500 12px/1.45 Arial,sans-serif;letter-spacing:.09em;color:var(--r);text-transform:uppercase}
-.editorial main :is(.basic-page__title,.industry-detail h1,.industry-overview h1,.section-head h2){font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.12}
+.editorial main :is(.basic-page__title,.section-head h2){font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.12}
 .editorial main .button{font-weight:400;border-radius:0;box-shadow:none}
 .basic-page,.container--narrow{padding-block:clamp(24px,4vw,75px)}
 .editorial .container--narrow{max-width:850px}
@@ -114,29 +113,22 @@ html:not(:lang(en)) .loads dt:after{content:none}
 .editorial main .resource-single__main,.editorial main .resource-single__body{min-width:0;overflow-wrap:anywhere}
 .editorial main .resource-single__body table{display:block;min-width:0;width:100%;overflow-x:auto;max-width:100%;overscroll-behavior-inline:contain}
 .editorial main .resource-single__body img{height:auto}
-.editorial main :is(.industry-detail__hero,.industry-overview__hero,.resource-single__hero,.resource-cta) :is(.resource-single__eyebrow,.resource-single__meta,.page-eyebrow,.resource-cta__eyebrow){color:#e7e7e7}
+.editorial main :is(.resource-single__hero,.resource-cta) :is(.resource-single__eyebrow,.resource-single__meta,.page-eyebrow,.resource-cta__eyebrow){color:#e7e7e7}
 .editorial main .resource-cta{background:var(--k);color:#fff;padding:26px;border:none}
 .editorial main .resource-cta p:not(.resource-cta__eyebrow){color:#e6e7e8}
 .editorial main .resource-cta h2{color:white;font-weight:400}
 .editorial main .resource-single__title{font-weight:400;letter-spacing:-.03em;line-height:1.1}
-.editorial main :is(.industry-detail__hero,.industry-overview__hero) .button--secondary{background:white;color:var(--k)}
 .editorial main .resource-single__body :is(h2,h3){font-weight:400}
 .editorial main .section-head{margin-bottom:28px}
 
 
-/* Contextual reading links stay legible on dark industry sections. */
-.editorial .industry-resource-strip__links a{
- display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px;
- padding:15px 0;border:0;border-top:1px solid #56585b;background:transparent;
- color:#fff;font:400 17px/1.45 Arial,sans-serif;box-shadow:none
-}
-.editorial .industry-resource-strip__links a:after{content:"↗";font-size:18px;color:#eee}
-.editorial .industry-resource-strip__links a:hover,
-.editorial .industry-resource-strip__links a:focus-visible{color:#fff;background:#303133;text-decoration:underline;text-underline-offset:5px}
-.editorial .industry-resource-strip__links a:focus-visible{outline:2px solid white;outline-offset:3px}
-.editorial .industry-resource-strip__links{gap:0;border-bottom:1px solid #56585b}
-.editorial .industry-resource-strip h2{font:400 clamp(24px,2.45vw,38px)/1.13 var(--serif);margin-top:10px}
-.editorial .industry-resource-strip .page-eyebrow{color:#eee}
+#matches[hidden]+.resource-no-match,#matches:not(:empty)+.resource-no-match{display:none}
+.resource-no-match{padding:24px 0;line-height:1.6}
+.resource-no-match a{color:var(--r);margin-top:12px}
+.tile .steel-note,.identity33 .steel-note{display:block;color:#305951;font:500 13px/1.4 Arial,sans-serif;letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere}
+.tile .steel-note{margin-bottom:8px}
+.identity33 .steel-note{margin-top:4px;font-size:12px}
+.steel-note:before{content:"+";font-weight:600;margin-right:.35em}
 
 /* Keep keyboard focus, validation messages and scroll in the same container. */
 #inquiry{padding:0;overscroll-behavior:contain;scroll-padding-block:24px;max-height:92vh;max-height:92dvh}

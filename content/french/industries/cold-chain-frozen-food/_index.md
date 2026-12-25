@@ -7,7 +7,7 @@ hero:
   eyebrow: "Manutention basse température"
   title: "Palettes et bacs en plastique pour chambres froides et surgelés"
   text: "Les environnements froids augmentent les risques d'impact et rendent la ténacité matière, le nettoyage, le gerbage et la discipline de manutention plus importants qu'en entrepôt ambiant."
-  image: "/images/industry/cold-1.jpg"
+  image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:
   - "Les palettes fissurent ou deviennent cassantes sous la plage de température prévue"
   - "Glace, humidité et lavages créent des risques de glissement et d'hygiène"
