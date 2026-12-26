@@ -89,7 +89,8 @@ async function checkComparison(page) {
 async function checkFit(page, missing = false) {
   const panel = page.locator("#fit-check");
   const mass = panel.locator("[data-mass]"), span = panel.locator("[data-span]");
-  assert.ok(await mass.isHidden(), "Load tool is initially collapsed");
+  assert.ok(await mass.isVisible(), "Load tool should be visible before jumping to it");
+  assert.equal(await page.locator("details#fit-check, #fit-check summary").count(), 0);
   assert.ok(await page.evaluate(() => {
     const before = (a,b) => document.querySelector(a).compareDocumentPosition(document.querySelector(b)) & Node.DOCUMENT_POSITION_FOLLOWING;
     return Boolean(before(".mainproduct",".sheet33") && before(".sheet33","#fit-check") &&
@@ -97,11 +98,8 @@ async function checkFit(page, missing = false) {
   }), "Specs should precede the load tool and comparison");
   const jump = page.locator('.review-tools a[href="#fit-check"]');
   await jump.click();
+  await page.waitForURL("**/#fit-check");
   assert.ok(await mass.isVisible());
-  await panel.locator("summary").click();
-  assert.ok(await mass.isHidden());
-  await jump.click();
-  assert.ok(await mass.isVisible(), "Repeated anchor clicks reopen the tool");
   const result = panel.locator("[data-fit-result]");
   const state = async expected => {
     const actual = await result.getAttribute("data-state");
@@ -154,9 +152,8 @@ async function checkFit(page, missing = false) {
   assert.ok(await span.evaluate(el => el === document.activeElement));
   await span.fill("950");
   await state("within");
-  await panel.locator("summary").click();
-  assert.ok(await mass.isHidden());
-  await panel.locator("summary").press("Enter");
+  await jump.click();
+  assert.ok(await mass.isVisible() && await span.isVisible());
   assert.equal(await span.inputValue(), "950");
   assert.equal(await mass.inputValue(), "1000");
   await mode("dynamic", "900");

@@ -36,16 +36,8 @@
 .pallet-review .galmain:has(+ .tray33 [data-pic="1"][aria-current="true"]) img{mix-blend-mode:normal}
 .pallet-review .series-caption{margin-block-end:0}
 .fit-panel{background:#f2f3f2;border-block:1px solid var(--rule);scroll-margin-top:80px}
-.fit-trigger{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 22px;padding-block:24px;list-style:none;cursor:pointer}
-.fit-trigger::-webkit-details-marker{display:none}
-.fit-trigger span{font-size:21px;line-height:1.3;font-weight:500}
-.fit-trigger small{font-size:14px;line-height:1.45;color:#52575a;text-wrap:pretty}
-.fit-trigger:after{content:"";width:18px;height:18px;color:var(--r);background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
-.fit-panel[open] .fit-trigger:after{background-size:100% 1.5px,0 0}
-.fit-panel[open] .fit-trigger small{visibility:hidden}
-.fit-trigger:hover span{color:var(--r)}
-.fit-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.18fr);column-gap:9%;padding-block:24px clamp(44px,4.3vw,76px);align-items:start;border-top:1px solid var(--rule)}
-.fit-copy h2,.review-close h2{margin:14px 0 17px;font:400 clamp(32px,3.05vw,52px)/1.1 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+.fit-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.18fr);column-gap:9%;padding-block:clamp(44px,4.3vw,76px);align-items:start}
+.fit-copy h2,.review-close h2{margin:0 0 17px;font:400 clamp(32px,3.05vw,52px)/1.1 var(--serif);letter-spacing:-.035em;text-wrap:balance}
 .fit-copy p,.review-close p{color:#4b5052;margin-bottom:18px;font-size:16px;line-height:1.6;max-width:62ch}
 .fit-copy .textlink{display:inline-flex;align-items:center;gap:10px;margin-top:4px}
 .fit-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #bfc2c0;background:#fff;font-size:15px}
@@ -86,7 +78,6 @@
 .fork-info span{color:#585d60;font-size:14px;line-height:1.55}
 .fork-info>div+div{border-left:1px solid var(--rule);padding-left:22px}
 .review-close{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8%;padding-block:clamp(40px,5vw,76px);border-top:1px solid var(--rule)}
-.review-close h2{margin-top:0}
 .review-close .btn{margin-top:4px}
 .review-links a{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:68px;border-bottom:1px solid var(--rule);font-size:clamp(16px,1.3vw,22px);line-height:1.4;padding-block:14px}
 .review-links a:first-child{border-top:1px solid var(--rule)}
@@ -120,14 +111,9 @@
  .pallet-review .detail .reference-loads>div:first-child{padding-left:0}
  .pallet-review .detail .reference-loads>div:last-child{padding-right:0}
  .pallet-review .detail h1{margin:9px 0 7px}
- .fit-trigger{grid-template-columns:1fr auto;gap:4px 18px;padding-block:18px}
- .fit-trigger span{font-size:18px}
- .fit-trigger small{grid-column:1;font-size:13px}
- .fit-trigger:after{grid-column:2;grid-row:1/3}
- .fit-panel[open] .fit-trigger small{display:none}
  .fit-grid,.review-close{grid-template-columns:minmax(0,1fr);row-gap:22px;padding-block:34px}
- .fit-grid{padding-top:16px}
- .fit-copy h2,.review-close h2{font-size:30px;margin:9px 0 12px}
+ .fit-copy h2,.review-close h2{font-size:30px;margin-bottom:12px}
+ .review-close h2{margin-top:9px}
  .fit-copy p,.review-close p{font-size:15px;margin-bottom:12px}
  .fit-options button{padding:9px 5px;font-size:14px}
  .fit-measures{gap:12px;margin-block:17px}

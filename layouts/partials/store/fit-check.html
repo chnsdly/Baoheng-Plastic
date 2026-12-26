@@ -1,9 +1,5 @@
 {{ $p := .p }}{{ $r := .r }}{{ $t := .t }}
-<details class="fit-panel" id="fit-check">
-  <summary class="wrap fit-trigger">
-    <span>{{ $r.check }}</span>
-    <small>{{ $r.lift }} · {{ $r.rack }} · {{ $r.floor }}</small>
-  </summary>
+<section class="fit-panel" id="fit-check" aria-labelledby="fit-heading">
   <div class="wrap fit-grid">
     <div class="fit-copy">
       <h2 id="fit-heading">{{ $r.use }}</h2>
@@ -53,4 +49,4 @@
       <textarea id="quote-fit-note" rows="3" maxlength="600" aria-label="{{ $r.includeFit }}" hidden></textarea>
     </div>
   </template>
-</details>
+</section>

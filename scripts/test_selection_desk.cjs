@@ -59,7 +59,7 @@ async function check(page,lang){
   await page.setViewportSize({width:390,height:844});
   await open("products/pallets/rackable-plastic-pallets/3-runner_1208/");
   const mass=page.locator("[data-mass]"), more=page.locator(".fit-alternatives");
-  await page.locator("#fit-check summary").click();
+  assert.ok(await mass.isVisible(), "Weight field is visible on initial mobile load");
   await mass.fill("950");
   assert.equal(await page.locator("[data-fit-result]").getAttribute("data-state"),"over");
   assert.ok(await more.isVisible(),lang+" missing alternative");
@@ -77,7 +77,7 @@ async function check(page,lang){
   }
   await open("products/pallets/nestable-plastic-pallets/nine-leg_1311/");
   assert.equal(await page.locator(".fit-steel").count(),0);
-  await page.locator("#fit-check summary").click();
+  assert.ok(await mass.isVisible(), "Weight field is visible without the steel option");
   await page.locator("[data-use-case=racking]").click();
   assert.equal(await page.locator("[data-fit-result]").getAttribute("data-state"),"missing");
   assert.ok(await more.isVisible());

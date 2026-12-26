@@ -82,7 +82,7 @@
 <section class="plant32" id="manufacturing">
   {{ $processImages := slice }}
   {{ $processAlts := slice $works.profile.alt (index $works.quality.steps 0).title $works.shipping.alt }}
-  {{ range $i, $path := slice "photo-source/visuals-11.jpg" "images/brand/resin.webp" "images/visuals-311.jpg" }}
+  {{ range $i, $path := slice "images/brand/pallet-robot.webp" "images/brand/resin.webp" "images/visuals-311.jpg" }}
     {{ $photo := resources.Get $path }}
     {{ $variants := slice }}
     {{ $fallback := "" }}
