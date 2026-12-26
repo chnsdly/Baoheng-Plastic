@@ -1,0 +1,24 @@
+{{- /* Make one set for the initial photo and for user-selected gallery views.
+       Native WebP is passed through. No enlarged images are built by Hugo. */ -}}
+{{- $data := partialCached "store/photo-source.html" .src .src -}}
+{{- $image := $data.resource -}}
+{{- $widths := .widths | default (slice 360 480 640 768 960 1120) -}}
+{{- $src := $data.raw -}}{{- $set := slice -}}
+{{- $width := 0 -}}{{- $height := 0 -}}
+{{- if $image -}}
+  {{- range sort (uniq $widths) -}}
+    {{- $w := math.Min . $image.Width | int -}}
+    {{- if eq $w $width }}{{ continue }}{{ end -}}
+    {{- $variant := $image -}}
+    {{- $version := $data.version -}}
+    {{- if or (lt $w $image.Width) (ne $image.MediaType.SubType "webp") -}}
+      {{- $q := cond (le $w 480) 83 (cond (ge $w 1100) 82 85) -}}
+      {{- $variant = $image.Resize (printf "%dx webp q%d" $w $q) -}}
+      {{- $version = "" -}}
+    {{- end -}}
+    {{- $width = $variant.Width -}}{{- $height = $variant.Height -}}
+    {{- $src = printf "%s%s" $variant.RelPermalink $version -}}
+    {{- $set = $set | append (printf "%s %dw" $src $width) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "src" $src "set" (delimit $set ", ") "width" $width "height" $height) -}}

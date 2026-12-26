@@ -135,7 +135,7 @@
     {{- with $item.s.steel_pipes -}}
       {{- $attrs = $attrs | append (dict "@type" "PropertyValue" "name" (i18n "spec.label.steel_pipes") "value" .) -}}
     {{- end -}}
-    {{- $entity := dict "@type" "Product" "@id" $productID "name" $item.title "description" $desc "url" .Permalink "manufacturer" (dict "@id" $orgID) "image" (slice (partial "image-url.html" $item.cover)) "material" $item.s.material "additionalProperty" $attrs -}}
+    {{- $entity := dict "@type" "Product" "@id" $productID "name" $item.title "description" $desc "url" .Permalink "manufacturer" (dict "@id" $orgID) "image" (slice (partial "image-url.html" (dict "src" $item.cover "photo" true))) "material" $item.s.material "additionalProperty" $attrs -}}
     {{- with $item.code }}{{ $entity = merge $entity (dict "model" .) }}{{ end -}}
     {{- $graph = $graph | append $entity -}}
   {{- end -}}

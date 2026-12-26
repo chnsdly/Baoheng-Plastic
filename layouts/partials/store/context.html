@@ -4,7 +4,7 @@
 {{ if not $guideKey }}{{ $guideKey = cond (eq $p.kind "series") "260913" (cond (strings.HasPrefix .page.Path "/products/waste-bins") "261103" "261205") }}{{ end }}
 {{ with .scene }}
   <section class="wrap context35 {{ if not $.pallet }}seriesScene35{{ end }}">
-    <figure>{{ partial "responsive-image.html" (dict "photo" true "src" . "alt" (printf "%s · %s" $p.page.Parent.LinkTitle $t.reference) "sizes" "(max-width:767px) 90vw, 45vw") }}<figcaption>{{ $t.reference }}</figcaption></figure>
+    <figure>{{ partial "responsive-image.html" (dict "photo" true "widths" (slice 480 640 768 960 1024) "src" . "alt" (printf "%s · %s" $p.page.Parent.LinkTitle $t.reference) "sizes" "(max-width:767px) 90vw, 45vw") }}<figcaption>{{ $t.reference }}</figcaption></figure>
     <div><div class="kicker">{{ $t.context }}</div><h2>{{ index (dict "runner" $t.rack "leg" $t.return "double" $t.stack "perimeter" $t.stackable) $p.base | default (index (dict "spill" $t.spill "food" $t.food "print" $t.print "blow-molding" $t.nest "foldable-crates" $t.fold) $p.type) | default $t.before }}</h2>
       <p>{{ index $.copy "form" | default $t.requirements }}</p>
       <div class="links35">{{ with site.GetPage "/resources/buying-guides" }}

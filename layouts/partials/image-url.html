@@ -10,6 +10,10 @@
 {{- end -}}
 
 {{- $data := partial "image-resource.html" (dict "src" $src) -}}
+{{- if and (reflect.IsMap .) .photo -}}
+  {{- $data = partialCached "store/photo-source.html" $src $src -}}
+  {{- if not .width }}{{ $width = 1600 }}{{ end -}}
+{{- end -}}
 {{- $url := "" -}}
 {{- with $data.resource -}}
   {{- $img := . -}}

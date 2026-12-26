@@ -1,0 +1,22 @@
+{{- /* Opt in only from store templates. If the original changes, retire its
+       enhanced copy automatically. Framing and article images use the original. */ -}}
+{{- $data := partial "image-resource.html" . -}}
+{{- $path := $data.path -}}
+{{- $image := $data.resource -}}
+{{- if eq $path "images/brand/plant.webp" -}}
+  {{- $path = "images/visuals-11.jpg" -}}
+  {{- $image = resources.Get "photo-source/visuals-11.jpg" -}}
+{{- else if and (not $image) (strings.HasPrefix $path "images/") -}}
+  {{- $image = resources.Get (replace $path "images/" "photo-source/" 1) -}}
+{{- end -}}
+{{- $version := $data.version -}}
+{{- with index site.Data.photo_sources $path -}}
+  {{- if and $image (eq (crypto.SHA256 $image.Content) .) -}}
+    {{- $asset := replaceRE "[.][^.]+$" ".webp" (replace $path "images/" "clarity/" 1) -}}
+    {{- with resources.Get $asset -}}
+      {{- $image = . -}}
+      {{- $version = printf "?v=%.12s" (crypto.SHA256 .Content) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "resource" $image "version" $version "path" $path "raw" $data.raw "isRemote" $data.isRemote) -}}

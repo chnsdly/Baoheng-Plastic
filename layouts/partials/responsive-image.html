@@ -14,18 +14,16 @@
 {{- $orig := $imageData.resource -}}
 
 {{- $photo := .photo | default false -}}
-{{- if and $photo (not $imageData.isRemote) -}}
-  {{- if eq $imageData.path "images/brand/plant.webp" -}}
-    {{- $orig = resources.Get "photo-source/visuals-11.jpg" -}}
-  {{- else if and (not $orig) (strings.HasPrefix $imageData.path "images/") -}}
-    {{- $orig = resources.Get (replace $imageData.path "images/" "photo-source/" 1) -}}
-  {{- end -}}
+{{- $photoSet := dict -}}
+{{- if $photo -}}
+  {{- $photoSet = partialCached "store/photo-set.html" (dict "src" $src "widths" $widths) $src $widths -}}
 {{- end -}}
-
-{{- if $orig -}}
-  {{- if and $photo (le $orig.Width 1200) -}}
-    {{- $widths = $widths | append $orig.Width -}}
-  {{- end -}}
+{{- if and $photo $photoSet.width -}}
+<img src="{{ $photoSet.src }}" srcset="{{ $photoSet.set }}" sizes="{{ $sizes }}"
+  width="{{ $photoSet.width }}" height="{{ $photoSet.height }}" alt="{{ $alt }}"
+  {{ with $class }}class="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async"
+  {{ if or (eq $fetch "high") (eq $fetch "low") }}fetchpriority="{{ $fetch }}"{{ end }}>
+{{- else if $orig -}}
   {{- $widths = sort (uniq $widths) -}}
   {{- $finalWidths := slice -}}
   {{- range $widths -}}
@@ -43,8 +41,8 @@
   {{- $largestURL := "" -}}
   {{- range $finalWidths -}}
     {{- $img := $orig -}}
-    {{- if not (and (eq . $orig.Width) (eq $orig.MediaType.SubType "webp") (or $photo (strings.HasPrefix $imageData.path "images/brand/"))) -}}
-      {{- $img = $orig.Resize (printf "%dx webp q%d" . (cond $photo 87 82)) -}}
+    {{- if not (and (eq . $orig.Width) (eq $orig.MediaType.SubType "webp") (strings.HasPrefix $imageData.path "images/brand/")) -}}
+      {{- $img = $orig.Resize (printf "%dx webp q82" .) -}}
     {{- end -}}
     {{- $largestURL = $img.RelPermalink -}}
     {{- if and $imageData.version (eq $img.Width $orig.Width) -}}

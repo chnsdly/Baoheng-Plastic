@@ -25,8 +25,8 @@
   <h2>{{ $p.title }}</h2>
   <p>{{ $p.s.dimensions }} · {{ $p.s.material }} · {{ $p.s.process }} · {{ $p.s.weight }}</p>
   <div class="print-images">
-    <img src="{{ partial "image-url.html" (dict "src" $p.cover "versioned" true) }}" alt="{{ $p.title }}" width="1024" height="768" loading="lazy">
-    {{ with .draw }}<img src="{{ partial "image-url.html" (dict "src" . "versioned" true) }}" alt="{{ $r.drawing }}" width="1024" height="768" loading="lazy">{{ end }}
+    <img src="{{ partial "image-url.html" (dict "src" $p.cover "versioned" true "photo" true) }}" alt="{{ $p.title }}" width="1024" height="768" loading="lazy">
+    {{ with .draw }}<img src="{{ partial "image-url.html" (dict "src" . "versioned" true "photo" true) }}" alt="{{ $r.drawing }}" width="1024" height="768" loading="lazy">{{ end }}
   </div>
   <div class="print-stats">{{ range $mode := slice "static" "dynamic" "racking" }}
     {{ $value := partial "store/load-kg.html" (index $p.s (printf "%s_load" $mode)) }}

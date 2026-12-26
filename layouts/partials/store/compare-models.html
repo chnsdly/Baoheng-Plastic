@@ -22,7 +22,7 @@
           {{ $code = printf "%s L" (index (findRE "^[0-9]+" $item.id) 0) }}
         {{ end }}
         <tr data-family="{{ $item.id }}" data-dims="{{ $size }}" data-name="{{ $item.name }}" data-query="{{ $code }} {{ $size }} {{ $item.s.material }}{{ with $item.variant }} {{ .caption }}{{ end }}"
-          {{ if $item.models }}data-model-code="{{ $code }}" {{ with or .image .imag }}data-preview-src="{{ partial "image-url.html" (dict "src" . "width" 480) }}"{{ end }}{{ end }}>
+          {{ if $item.models }}data-model-code="{{ $code }}" {{ with or .image .imag }}data-preview-src="{{ partial "image-url.html" (dict "src" . "width" 480 "photo" true) }}"{{ end }}{{ end }}>
           <th scope="row"><a href="{{ $href }}">{{ $item.name }}{{ with $item.variant }} <br><small>{{ .caption }}</small>{{ end }}</a></th>
           <td><a href="{{ $href }}" class="catalog-code">{{ $code }}</a></td>
           <td>{{ $size | default $t.confirm }}</td>

@@ -41,17 +41,13 @@
 <section class="editor" id="industries"><div class="wrap">
   <div class="kicker">{{ $t.uses }}</div><div class="between morehome35"><h2>{{ $t.inuse }}</h2><a class="textlink" href="{{ "/industries/" | relLangURL }}">{{ $t.alluses }}</a></div>
   {{ $scenes := slice }}
-  {{ $compact := slice }}
   {{ range slice "images/industry/warehouse-illustration.webp" "images/industry/food-1.jpg" "images/industry/high-1.jpg" "images/industry/cold-1.jpg" }}
-    {{ $scene := resources.Get . }}
-    {{ $compact = $compact | append (dict "url" ($scene.Resize "560x webp q85").RelPermalink "width" $scene.Width) }}
-    {{ if ne $scene.MediaType.SubType "webp" }}{{ $scene = $scene.Resize (printf "%dx webp q89" $scene.Width) }}{{ end }}
-    {{ $scenes = $scenes | append $scene.RelPermalink }}
+    {{ $scenes = $scenes | append (partialCached "store/photo-set.html" (dict "src" . "widths" (slice 480 640 768 960 1120 1366 1536)) . "scene") }}
   {{ end }}
-  <div class="industry"><div class="scene"><img alt="" loading="lazy" decoding="async" src="{{ index $scenes 0 }}" srcset="{{ (index $compact 0).url }} 560w, {{ index $scenes 0 }} {{ (index $compact 0).width }}w" sizes="(max-width:767px) 100vw, 58vw" id="scenePhoto"><small class="scene-source">{{ $t.sceneLabel }}</small></div>
+  <div class="industry"><div class="scene">{{ with index $scenes 0 }}<img alt="" loading="lazy" decoding="async" src="{{ .src }}" srcset="{{ .set }}" sizes="(max-width:767px) 100vw, (max-width:1050px) 600px, (min-width:1400px) 768px, 56vw" id="scenePhoto">{{ end }}<small class="scene-source">{{ $t.sceneLabel }}</small></div>
     <div class="usepanel">{{ range $i,$path := slice "/industries/warehousing-logistics" "/industries/food-beverage" "/resources/insights/2609-automation-ready-plastic-pallet-specification" "/industries/cold-chain-frozen-food" }}
       {{ with site.GetPage $path }}
-      <div class="applicationRow"><button aria-controls="scene-{{ $i }}" data-use="{{ index $scenes $i }}" data-small="{{ (index $compact $i).url }}" data-width="{{ (index $compact $i).width }}" aria-expanded="{{ if not $i }}true{{ else }}false{{ end }}">{{ if eq $i 2 }}{{ $t.automation }}{{ else }}{{ .LinkTitle }}{{ end }}<span></span></button>
+      <div class="applicationRow"><button aria-controls="scene-{{ $i }}" data-use="{{ (index $scenes $i).src }}" data-srcset="{{ (index $scenes $i).set }}" aria-expanded="{{ if not $i }}true{{ else }}false{{ end }}">{{ if eq $i 2 }}{{ $t.automation }}{{ else }}{{ .LinkTitle }}{{ end }}<span></span></button>
         <div id="scene-{{ $i }}" {{ if $i }}hidden{{ end }}><p>{{ index $t (printf "u%d" $i) }}</p><a class="textlink" href="{{ .RelPermalink }}">{{ if eq $i 2 }}{{ $t.conveyorGuide }}{{ else }}{{ i18n "header_view_industry" }}{{ end }}</a></div>
       </div>{{ end }}
     {{ end }}</div>
@@ -83,21 +79,8 @@
   {{ $processImages := slice }}
   {{ $processAlts := slice $works.profile.alt (index $works.quality.steps 0).title $works.shipping.alt }}
   {{ range $i, $path := slice "images/brand/pallet-robot.webp" "images/brand/resin.webp" "images/visuals-311.jpg" }}
-    {{ $photo := resources.Get $path }}
-    {{ $variants := slice }}
-    {{ $fallback := "" }}
-    {{ range slice 480 768 1024 1320 1600 2048 }}
-      {{ if le . $photo.Width }}
-        {{ $variant := $photo.Resize (printf "%dx webp q87" .) }}
-        {{ if le . 1320 }}{{ $fallback = $variant.RelPermalink }}{{ end }}
-        {{ $variants = $variants | append (printf "%s %dw" $variant.RelPermalink .) }}
-      {{ end }}
-    {{ end }}
-    {{ if lt $photo.Width 768 }}
-      {{ $fallback = $photo.RelPermalink }}
-      {{ $variants = $variants | append (printf "%s %dw" $fallback $photo.Width) }}
-    {{ end }}
-    {{ $processImages = $processImages | append (dict "src" $fallback "set" (delimit $variants ", ") "alt" (index $processAlts $i)) }}
+    {{ $img := partialCached "store/photo-set.html" (dict "src" $path "widths" (slice 480 768 1024 1320 1600 2048)) $path "factory" }}
+    {{ $processImages = $processImages | append (dict "src" $img.src "set" $img.set "alt" (index $processAlts $i)) }}
   {{ end }}
   <div class="factoryphoto">
     {{ with index $processImages 0 }}<img loading="lazy" decoding="async" src="{{ .src }}" srcset="{{ .set }}" sizes="(max-width:767px) 182vw, (max-width:1100px) 1150px, (min-width:2140px) 2048px, 96vw" alt="{{ .alt }}">{{ end }}

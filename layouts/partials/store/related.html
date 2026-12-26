@@ -19,7 +19,7 @@
   <div>
     {{ range first 3 (sort . "rank") }}{{ with .item }}
       <a href="{{ .page.RelPermalink }}">
-        {{ partial "responsive-image.html" (dict "src" .cover "alt" "" "sizes" "84px" "widths" (slice 110 168)) }}
+        {{ partial "responsive-image.html" (dict "src" .cover "alt" "" "sizes" "84px" "photo" true "widths" (slice 110 168)) }}
         <span>{{ .name }}{{ with .code }}<small class="catalog-code">{{ . }}</small>{{ end }}{{ with .s.dimensions }}<small>{{ . }}</small>{{ end }}</span>
         {{ partial "store/icon.html" "next" }}
       </a>

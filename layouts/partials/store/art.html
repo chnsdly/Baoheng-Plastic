@@ -1,1 +1,3 @@
-{{- return (resources.Get (printf "images/brand/%s.webp" .)).RelPermalink -}}
+{{- $path := printf "images/brand/%s.webp" . -}}
+{{- $data := partialCached "store/photo-source.html" $path $path -}}
+{{- return (printf "%s%s" $data.resource.RelPermalink $data.version) -}}

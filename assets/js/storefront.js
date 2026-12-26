@@ -131,7 +131,7 @@
     mark(".applicationRow [data-use]", b, "aria-expanded");
     all(".applicationRow [data-use]").forEach(el => el.nextElementSibling.hidden = el !== b);
     const scene = one("#scenePhoto");
-    scene.srcset = b.dataset.small + " 560w, " + b.dataset.use + " " + b.dataset.width + "w";
+    scene.srcset = b.dataset.srcset;
     scene.src = b.dataset.use;
     one(".scene-source", scene.parentElement).hidden = b.getAttribute("aria-controls") !== "scene-0";
   });
@@ -196,15 +196,12 @@
       index = choices.indexOf(el);
       const image = one("img", main);
       main.href = el.href;
-      if (index === 0 && firstSource.srcset) {
-        if (!image.hasAttribute("srcset")) {
-          image.setAttribute("srcset", firstSource.srcset);
-          image.src = firstSource.src;
-        }
-      } else if (image.src !== el.href || image.hasAttribute("srcset")) {
-        image.removeAttribute("srcset");
-        image.src = el.href;
-      }
+      const srcset = index === 0 ? firstSource.srcset : el.dataset.srcset;
+      const src = index === 0 ? firstSource.src : el.href;
+      if (srcset) {
+        if (image.getAttribute("srcset") !== srcset) image.srcset = srcset;
+      } else image.removeAttribute("srcset");
+      if (image.src !== src) image.src = src;
       if (options.length) {
         const model = el.dataset.option;
         product = detail.dataset.product + " · " + model;
@@ -376,7 +373,7 @@
       if (product) {
         one(".itemref strong", dialog).textContent = product;
         one(".itemref span", dialog).textContent = one(".dims35,.detailsize", detail)?.textContent || "";
-        if (main) one(".itemref img", dialog).src = one("[data-pic]", detail)?.href || main.href;
+        if (main) one(".itemref img", dialog).src = cover.currentSrc || cover.src;
       }
       dialog.showModal();
       dialog.scrollTop = 0;

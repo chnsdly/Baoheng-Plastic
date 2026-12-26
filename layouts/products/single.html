@@ -22,15 +22,15 @@
 <section class="wrap mainproduct {{ if $models }}series35{{ end }}{{ if $review }} pallet-review{{ end }}" data-product="{{ $p.title }}" data-model="{{ $p.id }}" data-code="{{ $p.code }}" data-dims="{{ $p.s.dimensions }}">
   <div class="media">
     {{ with $gallery }}
-      <a class="galmain" data-zoom href="{{ partial "image-url.html" (dict "src" (index . 0) "versioned" true) }}" aria-label="{{ $t.zoom }}">
-        {{ partial "responsive-image.html" (dict "photo" true "widths" (slice 360 480 640 768 1024) "src" (index . 0) "alt" $p.title "sizes" "(max-width:767px) 93vw, (min-width:1600px) 700px, 45vw" "loading" "eager" "fetch" "high") }}
+      <a class="galmain" data-zoom href="{{ partial "image-url.html" (dict "src" (index . 0) "versioned" true "photo" true) }}" aria-label="{{ $t.zoom }}">
+        {{ partial "responsive-image.html" (dict "photo" true "widths" (slice 360 480 640 768 960 1120) "src" (index . 0) "alt" $p.title "sizes" "(max-width:767px) 93vw, (min-width:1600px) 700px, 45vw" "loading" "eager" "fetch" "high") }}
         <span>{{ partial "store/icon.html" "zoom" }}</span>
       </a>
       {{ if and (not $models) (gt (len .) 1) }}
         <div class="tray33"><div class="thumbs">
         {{ range $k,$src := . }}
-          <a data-pic="{{ $k }}" {{ with index $media.names $src }}data-pic-name="{{ . }}"{{ end }} {{ if in $shared $src }}data-shared="{{ (index site.Data.catalog $.Language.Lang).seriesPhoto }}"{{ end }} href="{{ partial "image-url.html" (dict "src" $src "versioned" true) }}" aria-current="{{ if not $k }}true{{ else }}false{{ end }}" aria-label="{{ with index $media.names $src }}{{ . }}{{ if in $shared $src }} · {{ (index site.Data.catalog $.Language.Lang).seriesPhoto }}{{ end }}{{ else }}{{ i18n "product_gallery" }} {{ add $k 1 }}{{ end }}">
-            <img src="{{ partial "image-url.html" (dict "src" $src "width" 140) }}" loading="lazy" alt="">
+          <a data-pic="{{ $k }}" {{ if $k }}data-srcset="{{ (partialCached "store/photo-set.html" (dict "src" $src) $src "gallery").set }}"{{ end }} {{ with index $media.names $src }}data-pic-name="{{ . }}"{{ end }} {{ if in $shared $src }}data-shared="{{ (index site.Data.catalog $.Language.Lang).seriesPhoto }}"{{ end }} href="{{ partial "image-url.html" (dict "src" $src "versioned" true "photo" true) }}" aria-current="{{ if not $k }}true{{ else }}false{{ end }}" aria-label="{{ with index $media.names $src }}{{ . }}{{ if in $shared $src }} · {{ (index site.Data.catalog $.Language.Lang).seriesPhoto }}{{ end }}{{ else }}{{ i18n "product_gallery" }} {{ add $k 1 }}{{ end }}">
+            <img src="{{ partial "image-url.html" (dict "src" $src "width" 140 "photo" true) }}" loading="lazy" alt="">
           </a>
         {{ end }}</div><span class="photono33">1 / {{ len . }}</span></div>
         {{ if $shared }}<p class="series-caption" aria-live="polite" hidden></p>{{ end }}
@@ -46,7 +46,7 @@
     {{ if $models }}
       <div class="choose35" role="group" aria-label="{{ $t.model }}"><span>{{ $t.model }}</span><div>
       {{ range $n,$m := $models }}{{ with or $m.image $m.imag }}
-        <a href="{{ partial "image-url.html" (dict "src" . "versioned" true) }}" data-option="{{ $m.title }}" data-size="{{ index site.Data.model_sizes $m.title | default $t.confirm }}" aria-current="{{ if not $n }}true{{ else }}false{{ end }}">{{ $m.title }}</a>
+        <a href="{{ partial "image-url.html" (dict "src" . "versioned" true "photo" true) }}" data-option="{{ $m.title }}" {{ if $n }}data-srcset="{{ (partialCached "store/photo-set.html" (dict "src" .) . "gallery").set }}"{{ end }} data-size="{{ index site.Data.model_sizes $m.title | default $t.confirm }}" aria-current="{{ if not $n }}true{{ else }}false{{ end }}">{{ $m.title }}</a>
       {{ end }}{{ end }}
       </div></div>
       <div class="dims35" aria-live="polite">{{ with index $models 0 }}{{ index site.Data.model_sizes .title | default $t.confirm }}{{ end }}</div>
@@ -121,8 +121,8 @@
     </dl>{{ if eq $p.raw.steel_pipes "Supported" }}<p class="tube-note">{{ $r.steel }}</p>{{ end }}</div>
   {{ end }}
   {{ with $draw }}<div class="drawing">
-    <div class="between"><h2>{{ i18n "spec.label.dimensions" }}</h2><a href="{{ partial "image-url.html" (dict "src" . "versioned" true) }}" class="textlink" data-zoom>{{ $t.zoom }}</a></div>
-    <a href="{{ partial "image-url.html" (dict "src" . "versioned" true) }}" data-zoom>{{ partial "responsive-image.html" (dict "photo" true "widths" (slice 360 480 640 768 1024) "src" . "alt" (printf "%s · %s" $p.title $r.drawing) "sizes" "(max-width:767px) 90vw, 44vw") }}</a>
+    <div class="between"><h2>{{ i18n "spec.label.dimensions" }}</h2><a href="{{ partial "image-url.html" (dict "src" . "versioned" true "photo" true) }}" class="textlink" data-zoom>{{ $t.zoom }}</a></div>
+    <a href="{{ partial "image-url.html" (dict "src" . "versioned" true "photo" true) }}" data-zoom>{{ partial "responsive-image.html" (dict "photo" true "widths" (slice 360 480 640 768 960 1120) "src" . "alt" (printf "%s · %s" $p.title $r.drawing) "sizes" "(max-width:767px) 90vw, 44vw") }}</a>
   </div>{{ end }}
   {{ if eq $p.id "3-runner_1210" }}
   <div class="fork-info">
