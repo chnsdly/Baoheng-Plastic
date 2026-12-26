@@ -6,7 +6,7 @@ industry_key: "agriculture-fresh-produce"
 hero:
   eyebrow: "Logística de frescos"
   title: "Cajas y contenedores para frutas y verduras"
-  text: "Las cajas y cajas palet para productos frescos deben ventilar y drenar bien, soportar lavados y apilados repetidos y ocupar menos espacio cuando regresan vacías."
+  text: "Deje libres las aberturas para que circule el aire durante el preenfriamiento. Al volver vacías, las cajas encajables o plegables ocupan menos espacio."
   image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:
   - "El empaque débil o de un solo uso aumenta daño de producto y costo de reposición"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/fold/smdd86a-hero.jpg"
     summary: "Para producto agrícola a granel y logística cerrada donde el volumen del contenedor importa."
 related_resources:
-  - title: "Cálculo de espacio de retorno para cajas palet plegables"
-    url: "/resources/insights/2621-foldable-pallet-box-return-space-calculation/"
-  - title: "Guía de logística de retorno de vacíos"
-    url: "/resources/insights/2618-plastic-pallet-empty-return-logistics-playbook/"
+  - title: "Cómo elegir la ventilación para el preenfriamiento"
+    url: "/resources/insights/260821-produce-crate-precooling-ventilation/"
+  - title: "Probar el apilado en carga y el encajado en vacío"
+    url: "/resources/buying-guides/260902-stack-nest-produce-crate-route-changeover/"
 cta:
-  title: "Describa cómo manipula los productos frescos"
-  text: "Incluya tipo de producto, tamaño de gaveta, pasos de cosecha/empaque/lavado, retorno, temperatura y cantidad."
+  title: "¿Cuánto pesa cada caja llena?"
+  text: "Indique la fruta u hortaliza, el peso por caja y el número de niveles."
 ---

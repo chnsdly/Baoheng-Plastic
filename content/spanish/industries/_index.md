@@ -73,9 +73,10 @@ detail:
   risks_title: "Qué suele fallar"
   factors_eyebrow: "Factores de selección"
   factors_title: "Datos a confirmar antes de cotizar"
+  recommended_link: "Ver productos recomendados"
   recommended_eyebrow: "Productos recomendados"
   recommended_title: "Familias de producto para evaluar primero"
   recommended_intro: "Consulte estas familias de productos y confirme después el modelo según la carga, las dimensiones, el material, la temperatura, la estantería y el equipo de manipulación."
   resources_eyebrow: "Recursos de compra"
-  resources_title: "Guías útiles para esta aplicación"
+  resources_title: "Guías prácticas"
 ---

@@ -2,17 +2,21 @@
 {{ $contactURL := printf "%s?industry=%s" ("/selection-support/" | relLangURL) .Params.industry_key }}
 <article class="wrap sectors">
   {{ with .Params.hero }}
+    {{ $warehouse := eq $.Params.industry_key "warehousing-logistics" }}
     <header class="sector-hero">
       <div>
         <p class="sector-label">{{ .eyebrow }}</p>
         <h1>{{ .title | default $.Title }}</h1>
         <p class="sector-copy">{{ .text | default $.Description }}</p>
         <div class="sector-actions">
-          <a class="btn" href="#industry-products">{{ i18n "browse_products" }}{{ partial "store/icon.html" "right" }}</a>
+          <a class="btn" href="#industry-products">{{ $copy.recommended_link }}{{ partial "store/icon.html" "right" }}</a>
           <a class="textlink" href="{{ $contactURL }}">{{ i18n "product_selection_support" }}</a>
         </div>
       </div>
-      {{ partial "responsive-image.html" (dict "photo" true "src" .image "alt" "" "widths" (slice 480 768 1024 1366 1600) "sizes" "(max-width:780px) 94vw, 44vw" "loading" "eager" "fetch" "high") }}
+      <div class="sector-visual">
+        {{ partial "responsive-image.html" (dict "photo" true "src" (cond $warehouse "/images/industry/warehouse-illustration.webp" .image) "alt" "" "widths" (slice 480 768 1024 1366 1600) "sizes" "(max-width:780px) 94vw, 44vw" "loading" "eager" "fetch" "high") }}
+        {{ if $warehouse }}<small class="scene-source">{{ (index site.Data.storefront site.Language.Lang).sceneLabel }}</small>{{ end }}
+      </div>
     </header>
   {{ end }}
   <section id="industry-products">

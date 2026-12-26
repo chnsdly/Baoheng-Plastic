@@ -6,7 +6,7 @@ industry_key: "cold-chain-frozen-food"
 hero:
   eyebrow: "Manejo a baja temperatura"
   title: "Palés y cajas para cámaras frigoríficas"
-  text: "Los ambientes fríos aumentan el riesgo de impacto y hacen que la tenacidad del material, la limpieza, el apilado y la disciplina de manejo sean más críticos que en almacenes a temperatura ambiente."
+  text: "La misma carga requiere comprobaciones distintas a temperatura ambiente y en una estantería de congelación. Empiece por la temperatura mínima de uso."
   image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:
   - "Los palets se agrietan o se vuelven frágiles por debajo del rango esperado"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/nestable-crates-hero.jpg"
     summary: "Para distribución refrigerada y congelada donde lavado y circulación reutilizable son importantes."
 related_resources:
-  - title: "Selección de palets para congelador"
+  - title: "Cómo elegir palés para congelación"
     url: "/resources/insights/2608-freezer-grade-plastic-pallet-selection-framework/"
-  - title: "Planificación de altura de apilado en cadena de frío"
-    url: "/resources/insights/2622-plastic-pallet-stack-height-floor-storage-planning/"
+  - title: "Cómo ajustar las bandejas a las guías de congelación"
+    url: "/resources/buying-guides/261117-freezer-tray-rack-interface/"
 cta:
-  title: "Describa sus requisitos de almacenamiento en frío"
-  text: "Incluya rango de temperatura, carga, luz de estantería, duración de almacenamiento, tipo de montacargas, limpieza y cantidad."
+  title: "¿Qué temperatura mínima alcanza la cámara?"
+  text: "Indique la temperatura mínima, el peso por palé y el tiempo en cámara."
 ---

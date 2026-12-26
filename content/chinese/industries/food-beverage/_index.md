@@ -6,7 +6,7 @@ industry_key: "food-beverage"
 hero:
   eyebrow: "卫生搬运"
   title: "食品生产用可清洗托盘与容器"
-  text: "食品与饮料生产及配送通常需要易清洁表面、可控材料、颜色分区和稳定的搬运表现。"
+  text: "托盘洗完后，水能不能排干？选型时留意板面、底脚和加强筋之间的积水点。"
   image: "/images/industry/food-1.jpg"
 challenges:
   - "木托盘在洁净区域容易带来吸湿和卫生隐患"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/drying-trays-hero.jpg"
     summary: "适合需要通风、堆叠和反复清洗的食品加工流程。"
 related_resources:
-  - title: "食品仓库塑料托盘清洁 SOP"
+  - title: "食品仓托盘清洗后怎么验收？"
     url: "/resources/insights/2611-plastic-pallet-sanitation-sop-for-food-warehouses/"
-  - title: "闭面塑料托盘选型"
-    url: "/resources/insights/2620-closed-deck-plastic-pallet-selection/"
+  - title: "排水孔和加强筋会影响干燥吗？"
+    url: "/resources/insights/2627-plastic-pallet-drainage-drying-after-washing/"
 cta:
-  title: "告诉我们卫生与搬运要求"
-  text: "请说明食品类别、清洗方式、温度、载重、颜色要求和采购数量。"
+  title: "现场怎么清洗？"
+  text: "告诉我们清洗方式、水温和晾干时间。"
 ---

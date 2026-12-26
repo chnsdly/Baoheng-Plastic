@@ -89,6 +89,19 @@ async function checkComparison(page) {
 async function checkFit(page, missing = false) {
   const panel = page.locator("#fit-check");
   const mass = panel.locator("[data-mass]"), span = panel.locator("[data-span]");
+  assert.ok(await mass.isHidden(), "Load tool is initially collapsed");
+  assert.ok(await page.evaluate(() => {
+    const before = (a,b) => document.querySelector(a).compareDocumentPosition(document.querySelector(b)) & Node.DOCUMENT_POSITION_FOLLOWING;
+    return Boolean(before(".mainproduct",".sheet33") && before(".sheet33","#fit-check") &&
+      before("#fit-check","#comparison") && before("#comparison",".review-close"));
+  }), "Specs should precede the load tool and comparison");
+  const jump = page.locator('.review-tools a[href="#fit-check"]');
+  await jump.click();
+  assert.ok(await mass.isVisible());
+  await panel.locator("summary").click();
+  assert.ok(await mass.isHidden());
+  await jump.click();
+  assert.ok(await mass.isVisible(), "Repeated anchor clicks reopen the tool");
   const result = panel.locator("[data-fit-result]");
   const state = async expected => {
     const actual = await result.getAttribute("data-state");
@@ -141,6 +154,11 @@ async function checkFit(page, missing = false) {
   assert.ok(await span.evaluate(el => el === document.activeElement));
   await span.fill("950");
   await state("within");
+  await panel.locator("summary").click();
+  assert.ok(await mass.isHidden());
+  await panel.locator("summary").press("Enter");
+  assert.equal(await span.inputValue(), "950");
+  assert.equal(await mass.inputValue(), "1000");
   await mode("dynamic", "900");
   await state("over");
   assert.doesNotMatch(await page.locator("[data-print-use] p").textContent(), /950 mm/);
@@ -294,6 +312,16 @@ async function checkLanguage(browser, lang) {
     await page.locator(".mainproduct [data-quote]").click();
     assert.ok(await page.locator("#inquiry").isVisible());
     assert.ok(await page.locator(".quote-fit").isHidden());
+    const form = page.locator("#inquiry form");
+    assert.ok(await form.locator("input[name=qty]").isHidden());
+    await form.locator(".lead-extra summary").click();
+    await form.locator("input[name=qty]").fill("200");
+    await page.locator("#inquiry").evaluate(el => { el.scrollTop = el.scrollHeight; });
+    assert.ok(await page.locator("#inquiry [data-close]").evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.height >= 44 && rect.width >= 44 && rect.top >= 0 && rect.bottom <= innerHeight &&
+        document.elementFromPoint(rect.left+22,rect.top+22) === el;
+    }), "Mobile close button must remain reachable when scrolled");
     await page.locator("#inquiry [data-close]").click();
     await checkFit(page);
     await checkWidths(page, "racking");
@@ -308,6 +336,8 @@ async function checkLanguage(browser, lang) {
     assert.equal(await page.locator(".fit-steel").count(), 0);
     await checkFit(page, true);
     await checkWidths(page, "missing rack rating");
+    await page.goto(url + "#fit-check");
+    assert.ok(await page.locator("#fit-check [data-mass]").isVisible());
     assert.deepEqual(errors, []);
     console.log(lang + " · load boundaries, missing rack data, 8 same-size models, fork openings, tube requests, inquiry drafts, print and 390/1440px · OK");
   } catch (error) {

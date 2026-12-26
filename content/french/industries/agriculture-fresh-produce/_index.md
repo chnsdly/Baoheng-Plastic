@@ -6,7 +6,7 @@ industry_key: "agriculture-fresh-produce"
 hero:
   eyebrow: "Logistique produits frais"
   title: "Bacs et caisses-palettes pour fruits et légumes"
-  text: "Les bacs et caisses-palettes pour produits frais doivent être ventilés, bien drainés, lavables et stables au gerbage, tout en occupant moins de place lors du retour à vide."
+  text: "Au prérefroidissement, laissez circuler l’air entre les bacs. Au retour, les bacs emboîtables ou pliables prennent moins de place."
   image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:
   - "Un emballage faible ou à usage unique augmente dommages produit et coût de remplacement"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/fold/smdd86a-hero.jpg"
     summary: "Pour produits agricoles vrac et boucles logistiques où le volume conteneur compte."
 related_resources:
-  - title: "Calcul d'espace retour pour caisses-palettes pliables"
-    url: "/resources/insights/2621-foldable-pallet-box-return-space-calculation/"
-  - title: "Guide logistique de retour des vides"
-    url: "/resources/insights/2618-plastic-pallet-empty-return-logistics-playbook/"
+  - title: "Choisir les ouvertures de ventilation pour le prérefroidissement"
+    url: "/resources/insights/260821-produce-crate-precooling-ventilation/"
+  - title: "Essayer le gerbage à plein et l’emboîtement à vide"
+    url: "/resources/buying-guides/260902-stack-nest-produce-crate-route-changeover/"
 cta:
-  title: "Décrivez la manutention de vos produits frais"
-  text: "Incluez type de produit, dimensions de bac, étapes récolte/emballage/lavage, flux retour, température et quantité."
+  title: "Combien pèse un bac plein ?"
+  text: "Précisez le type de fruit ou de légume, le poids par bac et le nombre de niveaux."
 ---

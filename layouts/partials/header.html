@@ -15,21 +15,34 @@
       {{ partial "store/quote.html" . }}
       <button data-drop="drawer" aria-label="{{ i18n "menu" }}" aria-controls="drawer" aria-expanded="false" class="menu">{{ partial "store/icon.html" "menu" }}</button>
     </div>
-    <div class="drop" hidden id="families"><div class="navgrid35">
-      <div><b><a href="{{ "/products/" | relLangURL }}">{{ i18n "products" }}</a></b>{{ partial "store/groups-nav.html" . }}</div>
-      <div><b>{{ $t.choose }}</b>
-        <a href="{{ $pallets }}?view=table">{{ partial "store/selection-icon.html" "compare" }}{{ $t.compare }}</a>
-        <a href="{{ $pallets }}?handling=nest">{{ partial "store/selection-icon.html" "nest" }}{{ $t.nest }}</a>
-        <a href="{{ $pallets }}?handling=rated">{{ partial "store/selection-icon.html" "rated" }}{{ $t.rated }}</a>
-        <a href="{{ $pallets }}?steel=optional">{{ partial "store/selection-icon.html" "steel" }}{{ (index site.Data.steel_options site.Language.Lang).label }}</a>
-        <a href="{{ "/products/crates-boxes-totes/folding-crates/foldable-crates/" | relLangURL }}">{{ partial "store/selection-icon.html" "fold" }}{{ $t.fold }}</a>
+    <div class="drop" hidden id="families">
+      <div class="navgrid35">
+        <div>
+          <b>{{ $t.range }}</b>
+          <div class="nav-family-grid">
+            {{ range $i,$group := partial "store/groups.html" . }}
+              <div>
+                <a class="category" href="{{ printf "/products/%s/" (index $group 0) | relLangURL }}">{{ partial "store/family-icon.html" $i }}{{ index $group 1 }}</a>
+                {{ if eq $i 2 }}<a class="fold-shortcut" href="{{ "/products/crates-boxes-totes/folding-crates/foldable-crates/" | relLangURL }}">{{ $t.fold }} {{ partial "store/icon.html" "right" }}</a>{{ end }}
+              </div>
+            {{ end }}
+          </div>
+        </div>
+        <div class="nav-shortcuts">
+          <b>{{ $t.palletFilters }}</b>
+          <a href="{{ $pallets }}?handling=nest">{{ partial "store/selection-icon.html" "nest" }}{{ $t.nest }}</a>
+          <a href="{{ $pallets }}?handling=rated">{{ partial "store/selection-icon.html" "rated" }}{{ $t.rated }}</a>
+          <a href="{{ $pallets }}?steel=optional">{{ partial "store/selection-icon.html" "steel" }}{{ (index site.Data.steel_options site.Language.Lang).label }}</a>
+          <a href="{{ $pallets }}?view=table">{{ partial "store/selection-icon.html" "compare" }}{{ $t.palletCompare }}</a>
+        </div>
       </div>
-      <div class="navhelp35"><b>{{ $t.support }}</b>
-        <a href="{{ "/resources/buying-guides/" | relLangURL }}">{{ partial "store/selection-icon.html" "guides" }}{{ $t.guides }}</a>
-        <a href="{{ "/selection-support/" | relLangURL }}">{{ partial "store/selection-icon.html" "support" }}{{ i18n "product_selection_support" }}</a>
-        <a class="assist" href="{{ "/contact/" | relLangURL }}">{{ $t.talk }} {{ partial "store/icon.html" "right" }}</a>
+      <div class="navhelp35">
+        <a href="{{ "/products/" | relLangURL }}">{{ $t.catalogueLink }} {{ partial "store/icon.html" "right" }}</a>
+        <a href="{{ "/resources/buying-guides/" | relLangURL }}">{{ $t.guides }}</a>
+        <a href="{{ "/selection-support/" | relLangURL }}">{{ i18n "product_selection_support" }}</a>
+        <a href="{{ "/contact/" | relLangURL }}">{{ i18n "contact_us" }}</a>
       </div>
-    </div></div>
+    </div>
     <div class="drop" hidden id="industry35">{{ partial "store/sectors.html" . }}</div>
     <div class="drop" hidden id="langs">
       {{ range site.Sites }}{{ $lang := .Language }}{{ $to := .Home.RelPermalink }}
@@ -38,9 +51,9 @@
       {{ end }}
     </div>
     <nav class="drop navmob35" hidden id="drawer" aria-label="{{ i18n "menu" }}">
-      <details><summary>{{ i18n "products" }}</summary>
-        <a href="{{ "/products/" | relLangURL }}">{{ $t.range }} {{ partial "store/icon.html" "right" }}</a>
-        {{ partial "store/groups-nav.html" . }}
+      <details open><summary>{{ i18n "products" }}</summary>
+        <div class="drawer-families">{{ partial "store/groups-nav.html" . }}</div>
+        <a class="drawer-catalog" href="{{ "/products/" | relLangURL }}">{{ $t.catalogueLink }} {{ partial "store/icon.html" "right" }}</a>
         <a href="{{ $pallets }}?view=table">{{ partial "store/selection-icon.html" "compare" }}{{ $t.compare }}</a>
       </details>
       <details><summary>{{ $t.industries }}</summary>{{ partial "store/sectors.html" . }}</details>

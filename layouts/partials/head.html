@@ -95,13 +95,13 @@
   {{- $files = $files | append (resources.Get "scss/support.scss" | toCSS) -}}
   {{- $bundle = "site-article" -}}
 {{- end -}}
-{{- $files = $files | append (resources.Get "css/storefront.css") (resources.Get "css/structure.css") (resources.Get "css/foundation.css") -}}
+{{- $files = $files | append (resources.Get "css/storefront.css") (resources.Get "css/structure.css") (resources.Get "css/foundation.css") (resources.Get "css/inquiry.css") -}}
 {{- if and .IsPage (eq .Section "products") -}}
   {{- $files = $files | append (resources.Get "css/product-review.css") -}}
   {{- $bundle = "site-product" -}}
 {{- else if eq .Section "products" -}}
   {{- $bundle = "site-catalog" -}}
-  {{- $files = $files | append (resources.Get "css/catalog-page.css") -}}
+  {{- $files = $files | append (resources.Get "css/catalog-page.css") (resources.Get "css/catalog-framing.css") -}}
 {{- else if .IsHome -}}
   {{- $bundle = "site-home" -}}
   {{- $files = $files | append (resources.Get "css/home-page.css") -}}

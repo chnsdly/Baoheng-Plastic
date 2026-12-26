@@ -5,8 +5,8 @@ weight: 25
 industry_key: "printing-packaging"
 hero:
   eyebrow: "Ровное и чистое обращение"
-  title: "Палеты с ровным настилом для бумаги и упаковки"
-  text: "Операции печати и упаковки часто нуждаются в ровной платформе, чистых поверхностях, стабильном штабелировании и предсказуемом перемещении между производством, хранением и отправкой."
+  title: "Палеты для печати и упаковки"
+  text: "Для доставки бумаги и подачи в машину могут потребоваться разные палеты. Проверьте, нужны ли пазы для опорных штанг при смене стапеля."
   image: "/images/products/pallet/print/industry-2.webp"
 challenges:
   - "Неровные поверхности поддонов могут повлиять на устойчивость бумаги или стопки упаковки."
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/rectangular-container-hero.jpg"
     summary: "Для компонентов упаковки, полуфабрикатов и внутреннего движения материалов."
 related_resources:
-  - title: "Планирование высоты штабеля пластиковых поддонов"
-    url: "/resources/insights/2622-plastic-pallet-stack-height-floor-storage-planning/"
-  - title: "Совместимость с упаковочной пленкой для пластиковых поддонов"
-    url: "/resources/insights/2636-plastic-pallet-stretch-wrapper-compatibility/"
+  - title: "Можно ли менять палеты с пазами на плоские?"
+    url: "/resources/buying-guides/261226-flat-vs-grooved-printing-press-pallets/"
+  - title: "Как проверить проход обвязочной ленты"
+    url: "/resources/buying-guides/261029-plastic-pallet-strapping-machine-compatibility/"
 cta:
-  title: "Расскажите нам о своей деятельности по печати или упаковке."
-  text: "Укажите тип продукта, высоту штабеля, предпочтение колоды, размер поддона, нагрузку, частоту циркуляции и количество."
+  title: "Нужна замена палеты для печатной машины?"
+  text: "Укажите формат листа, высоту стапеля и способ его смены."
 ---

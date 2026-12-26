@@ -73,9 +73,10 @@ detail:
   risks_title: "보통 문제가 되는 점"
   factors_eyebrow: "선택 요인"
   factors_title: "견적 전에 확인할 세부사항"
+  recommended_link: "추천 제품 보기"
   recommended_eyebrow: "추천 제품"
   recommended_title: "우선 평가할 제품군"
   recommended_intro: "이 제품군을 검토한 후 적재량, 크기, 재질, 온도, 랙 및 취급 장비에 맞춰 최종 모델을 확인하세요."
   resources_eyebrow: "구매 자료"
-  resources_title: "이 응용 분야에 유용한 가이드"
+  resources_title: "관련 가이드"
 ---

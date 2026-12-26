@@ -1,0 +1,14 @@
+/* One field order across the sales page, selection support and product dialogs. */
+.lead-form .lead-extra summary span{font:inherit;color:inherit;padding-block:8px}
+.lead-form :is(.lead-form__request,.lead-extra summary) small{font-size:12px;color:#626365;white-space:nowrap}
+.lead-form .lead-extra summary:after{flex:none}
+body form.lead-form .lead-extra label:has(input){display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+@media(max-width:620px){
+  /* Keep the title and the close control in reach as the form scrolls. */
+  #inquiry{width:100vw;max-width:100vw;max-height:96dvh;scroll-padding-block:86px 20px}
+  #inquiry .close{position:sticky;top:6px;right:auto;margin:0 6px -44px auto;width:44px;height:44px;font-size:28px}
+  #inquiry .dialogbody{padding-inline:17px;padding-top:0;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  #inquiry .dialogbody h2{position:sticky;top:0;max-width:none;z-index:1;background:#fff;margin:0 -17px 14px;padding:13px 58px 13px 17px;min-height:56px;border-bottom:1px solid var(--rule);font-size:23px;line-height:1.25}
+  #inquiry .itemref{margin-top:0;margin-bottom:14px;padding-top:0;border-top:0}
+  #inquiry .lead-form label input:not([type=hidden],[type=checkbox]){min-height:44px}
+}

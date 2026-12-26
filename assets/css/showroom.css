@@ -1691,25 +1691,31 @@ main>.crumb a[href="#range"],main>.crumb a[href="#range"]+svg{display:none}
 .detail .actions{margin-top:14px}
 }
 /* v3.5 */
-.header #families{inset:100% 0 auto;width:100%;padding:28px 4% 31px;box-shadow:0 25px 40px #13161921;border-top:2px solid var(--r)}
-.navgrid35{display:grid;grid-template-columns:1fr 1.07fr 1fr;gap:5%}
-.header .drop :is(.navgrid35,.navgrid35>div,.sector35):hover{background:transparent}
-.navgrid35>div+div{border-left:1px solid #e2e4e5;padding-left:12%}
-.navgrid35 b{display:block;font:400 25px/1.18 var(--serif);margin-bottom:12px;letter-spacing:-.03em}
-.header .drop:is(#families,#industry35) :is(a,button){gap:8px;min-height:40px;padding:8px 0;line-height:1.38;font-size:15px;justify-content:start;background:none;letter-spacing:0}
-.header .drop:is(#families,#industry35) :is(a,button):hover{background:none}
-.header .drop#families b a{display:inline-flex;width:auto;font:inherit;min-height:0;padding:0;letter-spacing:inherit}
-.header .drop#families .navgrid35>div>a{gap:14px;min-height:48px;padding:6px 0}
-.header .drop#families .navhelp35 .assist{border-top:1px solid var(--rule);margin-top:9px;padding-top:14px;color:var(--r);gap:8px}
-.header .drop#families .navhelp35 .ic{width:16px;height:16px}
+.header #families{inset:100% 0 auto;width:100%;padding:26px 4% 12px;box-shadow:0 20px 36px #1416191a;border-top:2px solid var(--r)}
+.navgrid35{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:5%}
+.navgrid35 b{display:block;color:var(--m);font:500 13px/1.4 Arial,sans-serif;letter-spacing:.035em;margin-bottom:10px}
+.header .drop:is(#families,#industry35) a{gap:10px;min-height:40px;padding:8px 0;line-height:1.4;font-size:15px;justify-content:start;background:none;letter-spacing:0}
+.nav-family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%}
+.nav-family-grid>div{min-width:0;min-height:81px;position:relative}
+.nav-family-grid>div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+.header .drop#families .category{font-size:clamp(18px,1.4vw,22px);font-weight:600;gap:14px;min-height:65px;padding:16px 0 8px;text-wrap:balance}
+.header .drop#families .category svg{width:40px;height:40px}
+.header .drop#families .fold-shortcut{margin:-9px 0 2px 54px;width:fit-content;min-height:30px;padding:4px 0;font-size:14px;color:var(--m)}
+.header #families .ic{height:16px;width:16px}
+.nav-shortcuts{border-left:1px solid var(--rule);padding-left:12%}
+.header .drop#families .nav-shortcuts a{gap:14px;min-height:43px}
+.nav-shortcuts a:last-child{font-weight:600}
+.navhelp35{display:flex;align-items:center;flex-wrap:wrap;gap:0 32px;margin-top:18px;border-top:1px solid var(--rule);padding-top:8px}
+.header .drop#families .navhelp35 a{width:auto;font-size:14px;color:#505456}
+.header .drop#families .navhelp35 a:first-child{color:var(--r);margin-right:auto}
 .mast .product-symbol,.mast .selection-symbol{flex:none;color:#54595b;pointer-events:none;transition:color .16s}
 .mast a:is(:hover,:focus-visible) :is(.product-symbol,.selection-symbol){color:var(--r)}
 .mast .product-symbol{width:34px;height:34px}
 .mast .selection-symbol{width:22px;height:22px}
 .header #drawer a:has(>svg){gap:12px;justify-content:flex-start}
 .header #drawer .selection-symbol{margin:0 6px}
-.header .drop#industry35{inset:100% auto auto 0;width:max-content;min-width:240px;max-width:min(360px,95vw);max-height:calc(100dvh - 90px);overflow-y:auto;padding:9px 10px 8px;box-shadow:0 16px 35px #15161924;border-top:2px solid var(--r)}
-.header .drop#industry35 a{font-size:15px;min-height:39px;padding:8px 13px;line-height:1.45;white-space:normal}
+.header .drop#industry35{inset:100% auto auto 0;width:max-content;min-width:258px;max-width:min(360px,95vw);max-height:calc(100dvh - 90px);overflow-y:auto;padding:9px 10px 8px;box-shadow:0 16px 35px #15161924;border-top:2px solid var(--r)}
+.header .drop#industry35 a{font-size:15px;min-height:43px;padding:9px 13px;line-height:1.45;white-space:normal}
 .header .drop#industry35 a:is(:hover,:focus-visible){color:var(--r);background:#f5f6f6}
 .header .drop#industry35 .moreIndustries{color:var(--r);margin-top:6px;padding-top:12px;justify-content:space-between;border-top:1px solid var(--rule)}
 .header .drop#industry35 .ic{width:16px;height:16px}

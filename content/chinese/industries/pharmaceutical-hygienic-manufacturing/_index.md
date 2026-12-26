@@ -6,7 +6,7 @@ industry_key: "pharmaceutical-hygienic-manufacturing"
 hero:
   eyebrow: "受控搬运"
   title: "洁净车间用托盘与容器"
-  text: "医药和洁净生产区域使用的托盘与容器应便于清洁、识别和检查，并能按照区域要求进行隔离管理。"
+  text: "先划清托盘的使用区域，再选便于清洗、检查和识别的结构。"
   image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:
   - "破损、多孔或难清洁的搬运资产带来污染风险"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/3-runner/1210-hero.jpg"
     summary: "适合仍需货架兼容和刚性表现的洁净仓储区域。"
 related_resources:
-  - title: "塑料托盘追溯与标签系统"
+  - title: "GMP 区域托盘放行记录"
+    url: "/resources/insights/260722-plastic-pallet-gmp-release-records/"
+  - title: "托盘标签与批次追踪"
     url: "/resources/insights/2615-plastic-pallet-traceability-labeling-system/"
-  - title: "来料检验计划"
-    url: "/resources/insights/2617-plastic-pallet-incoming-inspection-plan/"
 cta:
-  title: "告诉我们洁净区域的使用要求"
-  text: "请提供区域类型、材料偏好、清洗方式、颜色分区、追溯要求和载重数据。"
+  title: "托盘在哪些区域流转？"
+  text: "请说明使用区域、清洗方法和标识要求。"
 ---

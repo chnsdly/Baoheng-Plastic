@@ -6,7 +6,7 @@ industry_key: "agriculture-fresh-produce"
 hero:
   eyebrow: "Логистика производства"
   title: "Ящики и контейнеры для овощей и фруктов"
-  text: "Ящики и поддоны для свежих продуктов нуждаются в хорошей вентиляции и дренаже, должны выдерживать многократную мойку и штабелирование, а также должны экономить место при возврате пустыми."
+  text: "При предварительном охлаждении важен свободный проход воздуха. На обратном пути пустые ящики занимают меньше места, если их можно сложить или вложить друг в друга."
   image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:
   - "Одноразовая или слабая упаковка увеличивает повреждение продукта и стоимость замены."
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/fold/smdd86a-hero.jpg"
     summary: "Для оптовой продукции, сельского хозяйства и замкнутой логистики, где объем контейнера имеет значение."
 related_resources:
-  - title: "Расчет места возврата складной коробки для поддонов"
-    url: "/resources/insights/2621-foldable-pallet-box-return-space-calculation/"
-  - title: "Пособие по логистике возврата пустых грузов"
-    url: "/resources/insights/2618-plastic-pallet-empty-return-logistics-playbook/"
+  - title: "Вентиляция ящиков при предварительном охлаждении"
+    url: "/resources/insights/260821-produce-crate-precooling-ventilation/"
+  - title: "Как проверить штабелирование и вложение ящиков"
+    url: "/resources/buying-guides/260902-stack-nest-produce-crate-route-changeover/"
 cta:
-  title: "Расскажите нам о своей работе с продукцией."
-  text: "Укажите тип продукта, размер ящика, этапы сбора/упаковки/мойки, обратный поток, температуру и количество."
+  title: "Сколько весит полный ящик?"
+  text: "Укажите вид овощей или фруктов, вес одного ящика и число ярусов."
 ---

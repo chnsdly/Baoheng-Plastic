@@ -6,7 +6,7 @@ industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "蛋品与禽类周转"
   title: "禽蛋运输用托盘与周转筐"
-  text: "禽类和鸡蛋工况需要可清洗、可重复、稳定的搬运系统，以降低破损、匹配蛋托并简化回收周转。"
+  text: "装蛋要看蛋托能否排齐、叠稳。运活禽要看筐体通风和清洗是否方便。"
   image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:
   - "蛋托堆叠不稳定会增加破损和搬运损耗"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/nine-leg/1210-hero.jpg"
     summary: "适合轻型搬运和回收物流，通过套叠降低空托体积。"
 related_resources:
-  - title: "仓库分色隔离管理"
-    url: "/resources/insights/2619-plastic-pallet-color-coding-warehouse-segregation/"
-  - title: "塑料托盘丢失控制与回收计划"
-    url: "/resources/insights/2613-plastic-pallet-loss-control-return-program/"
+  - title: "蛋托与托盘怎么做配套验收？"
+    url: "/resources/buying-guides/260914-egg-tray-pallet-system-acceptance/"
+  - title: "活禽运输箱怎么验收？"
+    url: "/resources/buying-guides/261003-live-poultry-transport-container-acceptance/"
 cta:
-  title: "告诉我们蛋托和搬运方式"
-  text: "请提供蛋托尺寸、托盘尺寸、清洗方式、堆码高度、回收周期和目标数量。"
+  title: "运鸡蛋还是活禽？"
+  text: "请提供蛋托或运输筐尺寸，以及每层的摆放数量。"
 ---

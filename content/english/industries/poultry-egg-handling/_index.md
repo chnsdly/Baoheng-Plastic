@@ -6,7 +6,7 @@ industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "Egg and poultry circulation"
   title: "Pallets and crates for poultry and eggs"
-  text: "Poultry and egg operations need washable, repeatable, and stable handling systems that reduce breakage, support tray fit, and simplify return circulation."
+  text: "For eggs, check tray alignment and stack stability. For live poultry, check crate ventilation and access for cleaning."
   image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:
   - "Unstable tray stacking increases breakage and handling loss"
@@ -34,12 +34,12 @@ recommended_products:
     image: "/images/products/pallet/nine-leg/1210-hero.jpg"
     summary: "For lightweight movement and return logistics where nesting reduces empty volume."
 related_resources:
-  - title: "Color Coding Warehouse Segregation"
-    url: "/resources/insights/2619-plastic-pallet-color-coding-warehouse-segregation/"
-  - title: "Plastic Pallet Loss Control Return Program"
-    url: "/resources/insights/2613-plastic-pallet-loss-control-return-program/"
+  - title: "Testing an egg tray and pallet system"
+    url: "/resources/buying-guides/260914-egg-tray-pallet-system-acceptance/"
+  - title: "Inspecting live poultry transport crates"
+    url: "/resources/buying-guides/261003-live-poultry-transport-container-acceptance/"
 cta:
-  title: "Tell us about your egg trays and handling process"
-  text: "Include tray size, pallet footprint, washing method, stack height, return cycle, and target quantity."
+  title: "Eggs or live poultry?"
+  text: "Send the tray or crate dimensions and the number of units per layer."
 ---
 

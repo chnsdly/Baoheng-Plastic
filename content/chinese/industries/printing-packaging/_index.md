@@ -5,8 +5,8 @@ weight: 25
 industry_key: "printing-packaging"
 hero:
   eyebrow: "平整洁净搬运"
-  title: "印刷与包装用平面托盘"
-  text: "印刷与包装工况通常需要平整板面、洁净表面、稳定堆垛，以及生产、仓储和发货之间可预测的搬运效率。"
+  title: "印刷与包装用托盘"
+  text: "送纸到机旁和直接上机用的托盘，板面可能不同。先看换纸时托纸杆是否需要插入槽内。"
   image: "/images/products/pallet/print/industry-2.webp"
 challenges:
   - "托盘板面不平会影响纸张或包装堆垛稳定性"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/rectangular-container-hero.jpg"
     summary: "适合包装配件、半成品和内部物料移动。"
 related_resources:
-  - title: "塑料托盘堆码高度规划"
-    url: "/resources/insights/2622-plastic-pallet-stack-height-floor-storage-planning/"
-  - title: "塑料托盘与缠绕膜机兼容性"
-    url: "/resources/insights/2636-plastic-pallet-stretch-wrapper-compatibility/"
+  - title: "印刷机平面托盘和开槽托盘能互换吗？"
+    url: "/resources/buying-guides/261226-flat-vs-grooved-printing-press-pallets/"
+  - title: "纸箱打包时，打包带从哪里穿过？"
+    url: "/resources/buying-guides/261029-plastic-pallet-strapping-machine-compatibility/"
 cta:
-  title: "告诉我们印刷或包装产品的搬运方式"
-  text: "请提供产品类型、堆码高度、板面偏好、托盘尺寸、载重、周转频率和采购数量。"
+  title: "现有托盘能换型号吗？"
+  text: "请提供纸张尺寸、纸堆高度和换纸方式。"
 ---

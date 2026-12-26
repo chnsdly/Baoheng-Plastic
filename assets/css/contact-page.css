@@ -16,11 +16,10 @@
 .sales-contact h2{font-size:clamp(28px,2.5vw,40px)}
 .sales-contact__lead{max-width:51ch;font-size:var(--deck-size);line-height:1.58;color:#4b5052;text-wrap:pretty}
 .sales-contact__links{margin-top:clamp(22px,2vw,34px);border-bottom:1px solid var(--rule)}
-.sales-contact__links a{display:grid;grid-template-columns:23px minmax(0,1fr) 18px;align-items:center;gap:14px;border-top:1px solid var(--rule);padding:14px 0;font-size:clamp(17px,1.4vw,21px);line-height:1.38}
+.sales-contact__links a{display:grid;grid-template-columns:23px minmax(0,1fr);align-items:center;gap:14px;border-top:1px solid var(--rule);padding:14px 0;font-size:clamp(17px,1.4vw,21px);line-height:1.38}
 .sales-contact__links small{display:block;font-size:13px;color:var(--m);line-height:1.45;margin-bottom:3px}
 .sales-contact__links svg:first-child{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round}
 .sales-contact__links img{filter:brightness(0) invert(.16)}
-.sales-contact__links .ic{color:var(--r);font-size:17px}
 .sales-contact__links bdi{font-variant-numeric:tabular-nums}
 .sales-contact__links a:is(:hover,:focus-visible){color:var(--r)}
 .sales-contact__links a:focus-visible{outline:2px solid var(--r);outline-offset:3px}

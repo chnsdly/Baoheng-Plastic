@@ -6,7 +6,7 @@ industry_key: "food-beverage"
 hero:
   eyebrow: "Manutention hygiénique"
   title: "Palettes et bacs lavables pour l’agroalimentaire"
-  text: "Les opérations alimentaires ont souvent besoin de surfaces nettoyables, de matières contrôlées, de séparation par couleur et d'une manutention stable de la production à la distribution."
+  text: "Où l’eau reste-t-elle après lavage ? Examinez le plateau, les pieds et les espaces entre les nervures."
   image: "/images/industry/food-1.jpg"
 challenges:
   - "Les palettes bois posent des risques d'humidité et d'hygiène en zone propre"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/drying-trays-hero.jpg"
     summary: "Pour flux alimentaires demandant ventilation, gerbage et nettoyage répété."
 related_resources:
-  - title: "SOP nettoyage palettes en entrepôt alimentaire"
+  - title: "Contrôler les palettes après lavage en entrepôt alimentaire"
     url: "/resources/insights/2611-plastic-pallet-sanitation-sop-for-food-warehouses/"
-  - title: "Sélection de palettes plastique à plateau fermé"
-    url: "/resources/insights/2620-closed-deck-plastic-pallet-selection/"
+  - title: "Évacuation de l’eau et séchage des palettes"
+    url: "/resources/insights/2627-plastic-pallet-drainage-drying-after-washing/"
 cta:
-  title: "Décrivez vos exigences d'hygiène et de manutention"
-  text: "Indiquez catégorie alimentaire, méthode de nettoyage, température, charge, exigences couleur et quantité."
+  title: "Comment lavez-vous les palettes ?"
+  text: "Indiquez le mode de lavage, la température de l’eau et le temps de séchage."
 ---

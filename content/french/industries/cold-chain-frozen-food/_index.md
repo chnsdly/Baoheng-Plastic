@@ -6,7 +6,7 @@ industry_key: "cold-chain-frozen-food"
 hero:
   eyebrow: "Manutention basse température"
   title: "Palettes et bacs pour le stockage au froid"
-  text: "Les environnements froids augmentent les risques d'impact et rendent la ténacité matière, le nettoyage, le gerbage et la discipline de manutention plus importants qu'en entrepôt ambiant."
+  text: "Une même charge à température ambiante et sur rack en chambre froide demande deux vérifications distinctes. Partez de la température minimale."
   image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:
   - "Les palettes fissurent ou deviennent cassantes sous la plage de température prévue"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/nestable-crates-hero.jpg"
     summary: "Pour distribution réfrigérée et surgelée où lavage et circulation réutilisable sont importants."
 related_resources:
-  - title: "Sélection de palettes pour congélateur"
+  - title: "Choisir une palette pour la congélation"
     url: "/resources/insights/2608-freezer-grade-plastic-pallet-selection-framework/"
-  - title: "Planification du gerbage en chaîne du froid"
-    url: "/resources/insights/2622-plastic-pallet-stack-height-floor-storage-planning/"
+  - title: "Vérifier les appuis des plateaux sur les glissières"
+    url: "/resources/buying-guides/261117-freezer-tray-rack-interface/"
 cta:
-  title: "Décrivez vos besoins en chambre froide"
-  text: "Incluez plage de température, charge, portée de rayonnage, durée de stockage, type de chariot, méthode de nettoyage et quantité."
+  title: "Quelle est la température minimale ?"
+  text: "Précisez cette température, la charge par palette et la durée de stockage."
 ---

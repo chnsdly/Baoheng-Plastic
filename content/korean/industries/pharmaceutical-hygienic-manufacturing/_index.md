@@ -6,7 +6,7 @@ industry_key: "pharmaceutical-hygienic-manufacturing"
 hero:
   eyebrow: "제어된 취급"
   title: "청정 생산 구역용 팔레트와 용기"
-  text: "제약 및 위생 생산 구역은 청소하기 쉽고, 식별 및 검사 가능하며, 관리 구역 내에 유지할 수 있는 팔렛과 용기가 필요합니다."
+  text: "팔레트가 오가는 구역부터 구분하세요. 세척과 검사가 쉽고 구역별 표시를 알아보기 쉬운 구조를 고르세요."
   image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:
   - "손상되었거나 다공성, 청소하기 힘든 취급 자산으로 인한 오염 위험"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/3-runner/1210-hero.jpg"
     summary: "랙 호환성과 강성이 여전히 요구되는 위생적인 창고 구역용."
 related_resources:
-  - title: "플라스틱 팔레트 추적 및 라벨링 시스템"
+  - title: "GMP 구역 팔레트 반입 승인 기록"
+    url: "/resources/insights/260722-plastic-pallet-gmp-release-records/"
+  - title: "팔레트 라벨과 로트 추적"
     url: "/resources/insights/2615-plastic-pallet-traceability-labeling-system/"
-  - title: "입고 검사 계획"
-    url: "/resources/insights/2617-plastic-pallet-incoming-inspection-plan/"
 cta:
-  title: "귀하의 청정 구역 요구 사항에 대해 알려주십시오"
-  text: "지역 유형, 재료 선호도, 청소 방법, 색상 코드, 추적 가능성 및 하중 데이터를 포함합니다."
+  title: "어떤 구역에서 사용하나요?"
+  text: "사용 구역, 세척 방법, 표시 요건을 알려 주세요."
 ---

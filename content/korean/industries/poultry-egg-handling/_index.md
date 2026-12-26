@@ -6,7 +6,7 @@ industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "달걀 및 가금류 유통"
   title: "가금류와 계란 운송용 팔레트와 상자"
-  text: "가금류 및 계란 작업에는 파손을 줄이고 트레이 적합성을 지원하며 반환 유통을 단순화하는 세척 가능하고 반복적이며 안정적인 취급 시스템이 필요합니다."
+  text: "계란은 트레이가 가지런히 놓이고 안정적으로 쌓이는지 확인하세요. 살아 있는 가금류를 운반할 때는 상자의 통풍과 세척 편의성을 살펴보세요."
   image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:
   - "불안정한 트레이 적재는 파손 및 취급 손실을 증가시킴."
@@ -34,12 +34,12 @@ recommended_products:
     image: "/images/products/pallet/nine-leg/1210-hero.jpg"
     summary: "경량 이동 및 반송 물류용으로 중첩 시 빈 공간 감소"
 related_resources:
-  - title: "색상 코드 창고 분리"
-    url: "/resources/insights/2619-plastic-pallet-color-coding-warehouse-segregation/"
-  - title: "플라스틱 팔레트 손실 관리 반환 프로그램."
-    url: "/resources/insights/2613-plastic-pallet-loss-control-return-program/"
+  - title: "계란 트레이와 팔레트의 호환성 시험"
+    url: "/resources/buying-guides/260914-egg-tray-pallet-system-acceptance/"
+  - title: "가금류 운송 상자 검수"
+    url: "/resources/buying-guides/261003-live-poultry-transport-container-acceptance/"
 cta:
-  title: "계란 트레이 및 취급 과정에 대해 알려주세요"
-  text: "트레이 크기, 팔레트 규격, 세척 방법, 적재 높이, 반송 주기, 목표 수량을 포함합니다"
+  title: "계란을 운반하나요, 가금류를 운반하나요?"
+  text: "트레이 또는 상자 크기와 한 층에 놓는 수량을 알려 주세요."
 ---
 

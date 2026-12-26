@@ -37,21 +37,21 @@
 
   <div style="display:none;"><input name="website" autocomplete="off"></div>
 
-  {{ if ne $type "download" }}
-  <label class="lead-form__request"><span data-topic>{{ if eq $intent "selection-support" }}{{ $t.requirements }}{{ else }}{{ $t.order }}{{ end }}</span>
-    <textarea name="message" rows="2" maxlength="4500" placeholder="{{ if eq $intent "selection-support" }}{{ $t.helpHint }}{{ else }}{{ $messagePlaceholder | default $t.orderHint }}{{ end }}"></textarea>
-  </label>
-  <label class="lead-form__quantity">{{ $t.qty }}<input name="qty" maxlength="80" placeholder="{{ $t.optional }}"></label>
-  {{ end }}
   <label>{{ i18n "contact_form_name_required" }}<input name="name" maxlength="200" required autocomplete="name"></label>
   <label>{{ i18n "country_required" }}<input name="country" maxlength="120" required autocomplete="country-name"></label>
   <label>{{ i18n "contact_form_email_required" }}<input name="email" maxlength="320" type="email" required autocomplete="email"></label>
   <label>{{ i18n "contact_form_phone_required" }}<input name="phone" maxlength="100" type="tel" required autocomplete="tel"></label>
+  {{ if ne $type "download" }}
+  <label class="lead-form__request"><span data-topic>{{ if eq $intent "selection-support" }}{{ $t.requirements }}{{ else }}{{ $t.order }}{{ end }}</span> <small>({{ $t.optional }})</small>
+    <textarea name="message" rows="2" maxlength="4500" placeholder="{{ if eq $intent "selection-support" }}{{ $t.helpHint }}{{ else }}{{ $messagePlaceholder | default $t.orderHint }}{{ end }}"></textarea>
+  </label>
+  {{ end }}
   <details class="lead-extra">
-    <summary>{{ if ne $type "download" }}{{ $t.application }} · {{ end }}{{ i18n "company" }} <span>({{ $t.optional }})</span></summary>
+    <summary><span>{{ if ne $type "download" }}{{ $t.qty }} · {{ end }}{{ i18n "company" }}{{ if ne $type "download" }} · {{ $t.application }}{{ end }} <small>({{ $t.optional }})</small></span></summary>
     <div>
-      {{ if ne $type "download" }}<label>{{ $t.application }}<input name="application" maxlength="240"></label>{{ end }}
+      {{ if ne $type "download" }}<label class="lead-form__quantity">{{ $t.qty }}<input name="qty" maxlength="80"></label>{{ end }}
       <label>{{ i18n "company" }}<input name="company" maxlength="250" autocomplete="organization"></label>
+      {{ if ne $type "download" }}<label>{{ $t.application }}<input name="application" maxlength="240"></label>{{ end }}
     </div>
   </details>
   {{ if eq $type "download" }}<label class="lead-form__message">{{ i18n "contact_form_message" }}<textarea name="message" maxlength="5000" rows="3"></textarea></label>{{ end }}

@@ -5,8 +5,8 @@ weight: 25
 industry_key: "printing-packaging"
 hero:
   eyebrow: "Manutention plane et propre"
-  title: "Palettes à plateau plein pour papier et emballages"
-  text: "Les opérations d'impression et d'emballage exigent souvent un support plat, des surfaces propres, un gerbage stable et des mouvements prévisibles entre production, stockage et expédition."
+  title: "Palettes pour l’impression et l’emballage"
+  text: "La palette de transport peut différer de celle du margeur. Vérifiez si les barres de soutien doivent entrer dans des rainures au changement de pile."
   image: "/images/products/pallet/print/industry-2.webp"
 challenges:
   - "Des plateaux irréguliers affectent la stabilité des piles de papier ou d'emballages"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/rectangular-container-hero.jpg"
     summary: "Pour composants d'emballage, semi-finis et mouvements internes de matières."
 related_resources:
-  - title: "Planification de hauteur de gerbage"
-    url: "/resources/insights/2622-plastic-pallet-stack-height-floor-storage-planning/"
-  - title: "Compatibilité avec filmeuse stretch"
-    url: "/resources/insights/2636-plastic-pallet-stretch-wrapper-compatibility/"
+  - title: "Palettes de presse planes ou rainurées ?"
+    url: "/resources/buying-guides/261226-flat-vs-grooved-printing-press-pallets/"
+  - title: "Vérifier le passage du feuillard sur la ligne"
+    url: "/resources/buying-guides/261029-plastic-pallet-strapping-machine-compatibility/"
 cta:
-  title: "Décrivez vos produits imprimés ou emballés"
-  text: "Incluez type de produit, hauteur de pile, préférence plateau, dimensions palette, charge, fréquence de circulation et quantité."
+  title: "Vous remplacez une palette de presse ?"
+  text: "Indiquez le format des feuilles, la hauteur de pile et le mode de changement de pile."
 ---

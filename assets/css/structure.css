@@ -4,7 +4,23 @@
 .mast .nav>[aria-current]{color:#fff}
 .mast .header .fallback,.mast .fallback{display:flex;flex-wrap:wrap;gap:12px 22px;padding-bottom:18px}
 .mast .fallback a{padding:6px 0}
-.mast .header #drawer{padding:9px 20px 20px;max-height:calc(100dvh - 78px)}
+/* Fill the window but align every row with the page content. */
+.mast .header #drawer{
+  inset:100% calc(-1 * var(--pad)) auto;width:auto;max-width:none;
+  padding:6px var(--pad) calc(20px + env(safe-area-inset-bottom));
+  max-height:calc(100dvh - 64px);overflow-y:auto
+}
+.mast .header #drawer .drawer-families{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.mast .header #drawer .drawer-families .category{font-size:15px;font-weight:600;gap:8px;min-height:64px;padding:9px 0;overflow-wrap:anywhere}
+.mast .header #drawer .drawer-families svg{width:29px;height:29px}
+.mast .header #drawer .drawer-catalog{padding-left:0;color:var(--r)}
+.mast .header #drawer .drawer-catalog .ic{height:16px;width:16px}
+.mast .header #drawer .drawer-catalog+a{padding-left:0}
+@media(max-width:359px){
+  .mast .header #drawer .drawer-families{gap:0 10px}
+  .mast .header #drawer .drawer-families .category{font-size:14px;gap:6px}
+  .mast .header #drawer .drawer-families svg{width:22px}
+}
 .mast .header #drawer>:is(a:not(.btn),details>summary),.mast #drawer summary{font-size:16px;min-height:48px;padding-inline:0;cursor:pointer}
 .mast #drawer summary:after{font:400 20px/1 Arial;color:var(--m)}
 .mast #drawer summary::-webkit-details-marker{display:none}

@@ -59,6 +59,7 @@ async function check(page,lang){
   await page.setViewportSize({width:390,height:844});
   await open("products/pallets/rackable-plastic-pallets/3-runner_1208/");
   const mass=page.locator("[data-mass]"), more=page.locator(".fit-alternatives");
+  await page.locator("#fit-check summary").click();
   await mass.fill("950");
   assert.equal(await page.locator("[data-fit-result]").getAttribute("data-state"),"over");
   assert.ok(await more.isVisible(),lang+" missing alternative");
@@ -76,6 +77,7 @@ async function check(page,lang){
   }
   await open("products/pallets/nestable-plastic-pallets/nine-leg_1311/");
   assert.equal(await page.locator(".fit-steel").count(),0);
+  await page.locator("#fit-check summary").click();
   await page.locator("[data-use-case=racking]").click();
   assert.equal(await page.locator("[data-fit-result]").getAttribute("data-state"),"missing");
   assert.ok(await more.isVisible());
@@ -83,7 +85,9 @@ async function check(page,lang){
   await mass.fill("950");await more.click();await page.locator("#filters:not([inert])").waitFor();
   assert.equal(await choices.count(),1);
   assert.equal(await choices.first().getAttribute("data-key"),"3-runner_1311");
-  await choices.first().click();await page.locator('.fit-steel').waitFor();
+  await choices.first().click();
+  await page.locator('.review-tools a[href="#fit-check"]').click();
+  await page.locator('.fit-steel').waitFor();
   await page.locator("[data-use-case=racking]").click();
   await page.locator(".fit-steel label").last().click();
   await mass.fill("990");

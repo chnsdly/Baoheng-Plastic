@@ -6,7 +6,7 @@ industry_key: "warehousing-logistics"
 hero:
   eyebrow: "Warehouse pallet selection"
   title: "Plastic pallets for warehouse racking and transport"
-  text: "Choose a pallet that matches the unit load, rack span, forklift or pallet jack, floor-stacking method, and empty-return plan. The right construction affects safety, service life, and total handling cost."
+  text: "For racking, start with the beam span and weight per pallet. If empties travel back often, check whether they can nest."
   image: "/images/home/industries-1.jpg"
 challenges:
   - "Racking load is quoted without beam span or deflection expectation"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/nine-leg/1210-hero.jpg"
     summary: "For one-way movement, export shipping, and empty return cost control."
 related_resources:
-  - title: "Nestable vs Rackable Plastic Pallets"
+  - title: "Nestable or rackable pallets?"
     url: "/resources/insights/2606-nestable-vs-rackable-plastic-pallets/"
-  - title: "Rack Deflection Acceptance Criteria"
+  - title: "How much deflection is acceptable on a rack?"
     url: "/resources/insights/2623-plastic-pallet-rack-deflection-acceptance-criteria/"
 cta:
-  title: "Tell us about your warehouse requirements"
-  text: "Include load per pallet, rack span, storage duration, forklift type, stacking height, and target quantity."
+  title: "Will the pallet fit your racks?"
+  text: "Send the pallet dimensions, weight per pallet and beam span."
 ---

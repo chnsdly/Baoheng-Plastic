@@ -44,6 +44,7 @@ async function serve(route) {
     }
 
     await go("pallets/rackable-plastic-pallets/3-runner_1210");
+    assert.equal(await page.locator(".thumbs a").count(),3);
     await page.locator(".thumbs").evaluate(el => el.style.maxWidth="115px");
     await drag(main,-100);
     assert.equal(await photo(),"1");
@@ -53,7 +54,7 @@ async function serve(route) {
     await drag(main,100);
     assert.equal(await photo(),"0");
     await drag(main,100);
-    assert.equal(await photo(),"3");
+    assert.equal(await photo(),"2");
     assert(await page.locator(".thumbs").evaluate(el => el.scrollLeft > 0));
     await main.tap();
     await viewer.waitFor();

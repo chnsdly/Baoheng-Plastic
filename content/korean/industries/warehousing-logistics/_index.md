@@ -6,7 +6,7 @@ industry_key: "warehousing-logistics"
 hero:
   eyebrow: "창고 팔레트 선택"
   title: "창고 랙 보관과 운반용 플라스틱 팔레트"
-  text: "유닛 적재, 랙 간격, 지게차 또는 팔레트 잭, 바닥 적재 방식 및 빈팔레트 회수 계획에 맞는 팔레트를 선택하세요. 올바른 구조는 안전, 사용 수명 및 총 취급 비용에 영향을 줍니다."
+  text: "랙에 보관한다면 지지대 간격과 팔레트당 무게를 먼저 확인하세요. 빈 팔레트를 자주 회수한다면 겹쳐 넣을 수 있는지도 살펴보세요."
   image: "/images/home/industries-1.jpg"
 challenges:
   - "랙 허용 하중은 빔 스팬이나 처짐 기대치 없이 인용됩니다"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/nine-leg/1210-hero.jpg"
     summary: "일방향 이동, 수출 배송 및 빈 회수 비용 관리를 위해"
 related_resources:
-  - title: "적층형 vs 랙 가능 플라스틱 팔레트"
+  - title: "겹쳐 넣는 팔레트와 랙용 팔레트 비교"
     url: "/resources/insights/2606-nestable-vs-rackable-plastic-pallets/"
-  - title: "랙 처짐 허용 기준"
+  - title: "랙 보관 시 허용 처짐은 얼마인가요?"
     url: "/resources/insights/2623-plastic-pallet-rack-deflection-acceptance-criteria/"
 cta:
-  title: "창고 요구 사항에 대해 알려주세요"
-  text: "팔레트당 하중, 랙 스팬, 저장 기간, 지게차 유형, 적재 높이 및 목표 수량 포함"
+  title: "기존 랙에 맞는 팔레트가 필요한가요?"
+  text: "팔레트 크기, 적재 하중, 지지대 간격을 알려 주세요."
 ---

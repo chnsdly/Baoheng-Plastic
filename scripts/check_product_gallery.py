@@ -89,6 +89,14 @@ def check(path, text, sitemap):
     if not page.cover or page.thumbs and page.options:
         raise ValueError(f"Missing cover or mixed gallery types on {path}")
     photos = page.thumbs or page.options or [page.cover]
+    if path.endswith("/rackable-plastic-pallets/3-runner_1210/"):
+        if [Path(src).stem for src in photos] != ["1210-hero", "1210-showcase", "showcase-1"]:
+            raise ValueError(f"Expected product, dimensions and steel layout only on {path}")
+        if any(Path(src).stem == "showcase-2" for src in sitemap.get(path, set())):
+            raise ValueError(f"Removed stack photo in sitemap for {path}")
+    if path.endswith("/rackable-plastic-pallets/3-runner_1208/"):
+        if "showcase-2" not in {Path(src).stem for src in photos}:
+            raise ValueError(f"Shared stack photo removed on {path}")
     if photos[0] != page.cover or page.cover not in page.zoom or set(page.zoom) - set(photos):
         raise ValueError(f"Cover or enlarged photo not in gallery on {path}")
     if len({verify(photo) for photo in photos}) != len(photos):

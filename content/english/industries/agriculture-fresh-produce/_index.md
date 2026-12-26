@@ -6,7 +6,7 @@ industry_key: "agriculture-fresh-produce"
 hero:
   eyebrow: "Produce logistics"
   title: "Crates and pallet boxes for fresh produce"
-  text: "Fresh produce crates and pallet boxes need good ventilation and drainage, must withstand repeated washing and stacking, and should save space when returned empty."
+  text: "Keep vents clear for precooling. For the return trip, nesting or folding empty crates saves space."
   image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:
   - "Single-use or weak packaging increases product damage and replacement cost"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/fold/smdd86a-hero.jpg"
     summary: "For bulk produce, agriculture, and closed-loop logistics where container volume matters."
 related_resources:
-  - title: "Foldable Pallet Box Return Space Calculation"
-    url: "/resources/insights/2621-foldable-pallet-box-return-space-calculation/"
-  - title: "Empty Return Logistics Playbook"
-    url: "/resources/insights/2618-plastic-pallet-empty-return-logistics-playbook/"
+  - title: "Choosing crate vents for precooling"
+    url: "/resources/insights/260821-produce-crate-precooling-ventilation/"
+  - title: "Testing how full crates stack and empty crates nest"
+    url: "/resources/buying-guides/260902-stack-nest-produce-crate-route-changeover/"
 cta:
-  title: "Tell us about your produce handling"
-  text: "Include product type, crate size, harvest/packing/washing steps, return flow, temperature, and quantity."
+  title: "How much goes in each crate?"
+  text: "Tell us the type of produce, weight per crate and number of layers."
 ---

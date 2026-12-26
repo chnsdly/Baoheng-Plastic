@@ -6,7 +6,7 @@ industry_key: "cold-chain-frozen-food"
 hero:
   eyebrow: "Low-temperature handling"
   title: "Plastic pallets and crates for cold storage"
-  text: "Cold environments increase impact risk and make material toughness, cleaning, stacking, and handling discipline more important than in ambient warehouses."
+  text: "A pallet that works at room temperature may have different limits on a freezer rack. Start with the lowest operating temperature."
   image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:
   - "Pallets crack or become brittle when used below the expected temperature range"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/nestable-crates-hero.jpg"
     summary: "For chilled and frozen distribution where washing and reusable circulation are important."
 related_resources:
-  - title: "Freezer Grade Plastic Pallet Selection"
+  - title: "Selecting pallets for freezer use"
     url: "/resources/insights/2608-freezer-grade-plastic-pallet-selection-framework/"
-  - title: "Cold Chain Stack Height Planning"
-    url: "/resources/insights/2622-plastic-pallet-stack-height-floor-storage-planning/"
+  - title: "Matching freezer trays to rack rails"
+    url: "/resources/buying-guides/261117-freezer-tray-rack-interface/"
 cta:
-  title: "Tell us about your cold-storage requirements"
-  text: "Include temperature range, load, rack span, storage duration, forklift type, cleaning method, and quantity."
+  title: "How cold does the store get?"
+  text: "Send the minimum temperature, load per pallet and storage time."
 ---

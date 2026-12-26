@@ -6,7 +6,7 @@ industry_key: "chemical-spill-control"
 hero:
   eyebrow: "Manejo químico"
   title: "Palés de retención para bidones y líquidos"
-  text: "El almacenamiento químico y el manejo de tambores exigen más que capacidad de carga. El comprador debe revisar contención, contacto químico, diseño de cubierta, acceso de montacargas y procedimientos de seguridad."
+  text: "Compruebe la capacidad del cubeto según el número y el volumen de los bidones. Verifique también que el material sea compatible con el líquido."
   image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:
   - "Los tambores concentran peso y generan riesgo de carga puntual"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/rectangular-tank-hero.jpg"
     summary: "Para líquidos o materiales donde importan el formato del contenedor y el acceso de limpieza."
 related_resources:
-  - title: "Selección de borde y superficie antideslizante"
-    url: "/resources/insights/2624-plastic-pallet-anti-slip-edge-lip-selection/"
-  - title: "Plan de inspección de recepción"
-    url: "/resources/insights/2617-plastic-pallet-incoming-inspection-plan/"
+  - title: "Cómo dimensionar el cubeto de retención"
+    url: "/resources/insights/2639-spill-containment-pallet-selection-checks/"
+  - title: "Cómo comprobar la compatibilidad química"
+    url: "/resources/insights/2634-plastic-pallet-chemical-compatibility-exposure-guide/"
 cta:
-  title: "Describa los productos químicos y los recipientes"
-  text: "Incluya tipo de recipiente, contacto líquido o químico, carga, necesidad de contención, frecuencia de movimiento y destino."
+  title: "¿Qué contienen los bidones?"
+  text: "Indique el líquido, el tamaño del bidón y la capacidad de retención necesaria."
 ---

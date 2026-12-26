@@ -9,7 +9,7 @@
 .sector-copy{font-size:var(--deck-size);max-width:60ch;margin-top:18px}
 .sectors-intro,.sector-hero,.sector-check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:var(--space)}
 .sectors-intro{margin-bottom:var(--space);align-items:end}
-.sector-hero>img{width:100%;aspect-ratio:1.58;max-height:430px;height:auto;object-fit:cover}
+.sector-hero .sector-visual img{width:100%;aspect-ratio:1.58;max-height:430px;height:auto;object-fit:cover}
 .sector-actions,.sector-support{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap}
 .sector-actions{margin-top:24px}
 .sector-actions .btn .ic{transform:rotate(90deg)}
@@ -52,7 +52,7 @@
 .sector-support p{margin-top:12px;color:#e5e5e3;max-width:71ch}
 @media(max-width:1020px){
  .sectors-index{grid-template-columns:repeat(2,minmax(0,1fr))}
- .sector-hero>img{aspect-ratio:1.05}
+ .sector-hero .sector-visual img{aspect-ratio:1.05}
 }
 @media(max-width:780px){
  .sectors{padding-top:4px;--gap:18px;--space:32px}
@@ -62,7 +62,7 @@
  .sector-copy{margin-top:14px}
  .sector-actions{gap:14px 18px;margin-top:18px}
  .sector-actions .btn{padding:13px 15px}
- .sector-hero>img{aspect-ratio:2.05;max-height:260px}
+ .sector-hero .sector-visual img{aspect-ratio:2.05;max-height:260px}
  .sector-support{display:block}
  .sector-support .btn{margin-top:22px}
 }

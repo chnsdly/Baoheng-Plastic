@@ -73,9 +73,10 @@ detail:
   risks_title: "What usually goes wrong"
   factors_eyebrow: "Selection factors"
   factors_title: "Details to confirm before quoting"
+  recommended_link: "View recommended products"
   recommended_eyebrow: "Recommended products"
   recommended_title: "Product families to evaluate first"
   recommended_intro: "Review these product families, then confirm the final model against the load, dimensions, material, temperature, rack, and handling equipment."
   resources_eyebrow: "Buying resources"
-  resources_title: "Useful guides for this application"
+  resources_title: "Related guides"
 ---

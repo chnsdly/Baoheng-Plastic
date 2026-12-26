@@ -14,10 +14,12 @@
         </div>
       </div>
       <div>
-        {{ partial "responsive-image.html" (dict "photo" true
-          "src" .Params.featured_image "alt" $profile.alt "class" "works-press"
-          "sizes" "(min-width: 1540px) 665px, (min-width: 901px) 44vw, 92vw"
-          "widths" (slice 480 768 1024 1320 1600) "loading" "eager" "fetch" "high") }}
+        <div class="works-photo works-press">
+          {{ partial "responsive-image.html" (dict "photo" true
+            "src" .Params.featured_image "alt" $profile.alt
+            "sizes" "(min-width: 1540px) 955px, (min-width: 901px) 64vw, 133vw"
+            "widths" (slice 480 768 1024 1320 1600 2048) "loading" "eager" "fetch" "high") }}
+        </div>
         <nav class="works-index" aria-label="{{ $t.factory }}">
           <a href="#molding"><span>01</span>{{ $t.molding }}</a>
           <a href="#checks"><span>02</span>{{ $t.checks }}</a>
@@ -37,10 +39,12 @@
       <div class="works-methods">
         {{ range .Params.processes.items }}
           <div>
-            {{ partial "responsive-image.html" (dict "photo" true
-              "src" .image "alt" .alt
-              "sizes" "(min-width: 1540px) 422px, (min-width: 761px) 28vw, 92vw"
-              "widths" (slice 420 640 860)) }}
+            <div class="works-photo{{ with .crop }} works-{{ . }}{{ end }}">
+              {{ partial "responsive-image.html" (dict "photo" true
+                "src" .image "alt" .alt
+                "sizes" (cond (isset . "crop") "(min-width: 1540px) 570px, (min-width: 761px) 38vw, 125vw" "(min-width: 1540px) 422px, (min-width: 761px) 28vw, 92vw")
+                "widths" (slice 420 640 860)) }}
+            </div>
             <h3>{{ .title }}</h3>
             <p>{{ .text }}</p>
           </div>
@@ -76,10 +80,12 @@
             {{ range .points }}<li>{{ . }}</li>{{ end }}
           </ul>
         </div>
-        {{ partial "responsive-image.html" (dict "photo" true
-          "src" "/images/visuals-311.jpg" "alt" .alt
-          "sizes" "(min-width: 1540px) 665px, (min-width: 901px) 44vw, 92vw"
-          "widths" (slice 480 760 960 1200)) }}
+        <div class="works-photo works-load">
+          {{ partial "responsive-image.html" (dict "photo" true
+            "src" "/images/visuals-311.jpg" "alt" .alt
+            "sizes" "(min-width: 1540px) 1024px, (min-width: 901px) 68vw, 142vw"
+            "widths" (slice 480 760 1024)) }}
+        </div>
       {{ end }}
     </section>
 

@@ -6,7 +6,7 @@ industry_key: "chemical-spill-control"
 hero:
   eyebrow: "Manutention chimique"
   title: "Palettes de rétention pour fûts et liquides"
-  text: "Le stockage chimique et la manutention de fûts demandent plus que la capacité de charge. Il faut considérer rétention, contact chimique, plateau, accès chariot et procédures de sécurité."
+  text: "Vérifiez le volume de rétention selon le nombre et la capacité des fûts, puis la compatibilité du matériau avec le liquide."
   image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:
   - "Les charges de fûts concentrent le poids et créent un risque de charge ponctuelle"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/rectangular-tank-hero.jpg"
     summary: "Pour liquides ou matières où format du conteneur et accès nettoyage sont importants."
 related_resources:
-  - title: "Sélection lèvres et surfaces antidérapantes"
-    url: "/resources/insights/2624-plastic-pallet-anti-slip-edge-lip-selection/"
-  - title: "Plan d'inspection à réception"
-    url: "/resources/insights/2617-plastic-pallet-incoming-inspection-plan/"
+  - title: "Dimensionner le bac de rétention"
+    url: "/resources/insights/2639-spill-containment-pallet-selection-checks/"
+  - title: "Vérifier la compatibilité chimique"
+    url: "/resources/insights/2634-plastic-pallet-chemical-compatibility-exposure-guide/"
 cta:
-  title: "Décrivez les produits chimiques et les contenants"
-  text: "Incluez type de contenant, contact liquide ou chimique, charge, besoin de rétention, fréquence de mouvement et destination."
+  title: "Que contiennent vos fûts ?"
+  text: "Indiquez le liquide, la taille des fûts et le volume de rétention requis."
 ---

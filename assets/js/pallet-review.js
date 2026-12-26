@@ -2,6 +2,13 @@
 (() => {
   const panel = document.querySelector("#fit-check");
   if (!panel) return;
+  // Open before the browser follows the anchor, even on a repeated jump.
+  document.querySelector('.review-tools a[href="#fit-check"]')?.addEventListener("click", event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) panel.open = true;
+  });
+  const revealFit = () => { if (location.hash === "#fit-check") panel.open = true; };
+  window.addEventListener("hashchange", revealFit);
+  revealFit();
   const one = sel => panel.querySelector(sel);
   const modes = Array.from(panel.querySelectorAll("[data-use-case]"));
   const data = one(".fit-fields").dataset;
@@ -122,7 +129,7 @@
       message.setCustomValidity(!box.hidden && attach.checked && mergedNotes().length > limit
         ? quote.dataset.length : "");
     }
-    quote.querySelector(".lead-form__request").before(box);
+    quote.querySelector(".lead-form__request").after(box);
     attach.addEventListener("change", () => {
       if (attach.checked && !editor.value.trim()) editor.value = source;
       sync();

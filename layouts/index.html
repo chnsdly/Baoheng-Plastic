@@ -17,7 +17,7 @@
       <div class="actions"><a class="btn white" href="#range">{{ $t.explore }}</a><a class="textlink" href="{{ "/selection-support/" | relLangURL }}">{{ $t.help }}</a></div>
     </div>
     <div class="herofoot">
-      <div role="group" class="chapters" aria-label="{{ i18n "product_gallery" }}"><button data-scene="0" aria-label="01 {{ $t.warehouse }}" aria-pressed="true">01 <small>{{ $t.warehouse }}</small></button><span></span><button data-scene="1" aria-label="02 {{ $t.closeup }}" aria-pressed="false">02 <small>{{ $t.closeup }}</small></button></div>
+      <div role="group" class="chapters" aria-label="{{ i18n "product_gallery" }}"><button data-scene="0" aria-label="01 {{ $t.warehouse }}" aria-pressed="true">01</button><span></span><button data-scene="1" aria-label="02 {{ $t.closeup }}" aria-pressed="false">02</button></div>
       <a class="modelnote full-range" href="{{ "/products/" | relLangURL }}"><span>{{ $t.catalogueLink }}</span>{{ partial "store/icon.html" "right" }}</a>
     </div>
   </div>
@@ -33,7 +33,7 @@
   </div>
 </section>
 <nav class="wrap quick-sizes" aria-label="{{ (index site.Data.pallet_review .Language.Lang).sizes }}">
-  <span>{{ (index site.Data.pallet_review .Language.Lang).sizes }} (mm)</span>
+  <span>{{ $t.findSize }} (mm)</span>
   {{ range slice "1200 × 1000" "1200 × 800" "1100 × 1100" }}
     <a href="{{ $pallets }}?footprint={{ . | urlquery }}">{{ . }} {{ partial "store/icon.html" "right" }}</a>
   {{ end }}
@@ -42,17 +42,17 @@
   <div class="kicker">{{ $t.uses }}</div><div class="between morehome35"><h2>{{ $t.inuse }}</h2><a class="textlink" href="{{ "/industries/" | relLangURL }}">{{ $t.alluses }}</a></div>
   {{ $scenes := slice }}
   {{ $compact := slice }}
-  {{ range slice "images/products/pallet/3-runner/industry-3.webp" "images/industry/food-1.jpg" "images/industry/high-1.jpg" "images/industry/cold-1.jpg" }}
+  {{ range slice "images/industry/warehouse-illustration.webp" "images/industry/food-1.jpg" "images/industry/high-1.jpg" "images/industry/cold-1.jpg" }}
     {{ $scene := resources.Get . }}
     {{ $compact = $compact | append (dict "url" ($scene.Resize "560x webp q85").RelPermalink "width" $scene.Width) }}
     {{ if ne $scene.MediaType.SubType "webp" }}{{ $scene = $scene.Resize (printf "%dx webp q89" $scene.Width) }}{{ end }}
     {{ $scenes = $scenes | append $scene.RelPermalink }}
   {{ end }}
-  <div class="industry"><div class="scene"><img alt="" loading="lazy" decoding="async" src="{{ index $scenes 0 }}" srcset="{{ (index $compact 0).url }} 560w, {{ index $scenes 0 }} {{ (index $compact 0).width }}w" sizes="(max-width:767px) 100vw, 58vw" id="scenePhoto"></div>
+  <div class="industry"><div class="scene"><img alt="" loading="lazy" decoding="async" src="{{ index $scenes 0 }}" srcset="{{ (index $compact 0).url }} 560w, {{ index $scenes 0 }} {{ (index $compact 0).width }}w" sizes="(max-width:767px) 100vw, 58vw" id="scenePhoto"><small class="scene-source">{{ $t.sceneLabel }}</small></div>
     <div class="usepanel">{{ range $i,$path := slice "/industries/warehousing-logistics" "/industries/food-beverage" "/resources/insights/2609-automation-ready-plastic-pallet-specification" "/industries/cold-chain-frozen-food" }}
       {{ with site.GetPage $path }}
       <div class="applicationRow"><button aria-controls="scene-{{ $i }}" data-use="{{ index $scenes $i }}" data-small="{{ (index $compact $i).url }}" data-width="{{ (index $compact $i).width }}" aria-expanded="{{ if not $i }}true{{ else }}false{{ end }}">{{ if eq $i 2 }}{{ $t.automation }}{{ else }}{{ .LinkTitle }}{{ end }}<span></span></button>
-        <div id="scene-{{ $i }}" {{ if $i }}hidden{{ end }}><p>{{ index $t (printf "u%d" $i) }}</p><a class="textlink" href="{{ .RelPermalink }}">{{ if eq $i 2 }}{{ i18n "read_article" }}{{ else }}{{ i18n "header_view_industry" }}{{ end }}</a></div>
+        <div id="scene-{{ $i }}" {{ if $i }}hidden{{ end }}><p>{{ index $t (printf "u%d" $i) }}</p><a class="textlink" href="{{ .RelPermalink }}">{{ if eq $i 2 }}{{ $t.conveyorGuide }}{{ else }}{{ i18n "header_view_industry" }}{{ end }}</a></div>
       </div>{{ end }}
     {{ end }}</div>
   </div>
@@ -100,7 +100,7 @@
     {{ $processImages = $processImages | append (dict "src" $fallback "set" (delimit $variants ", ") "alt" (index $processAlts $i)) }}
   {{ end }}
   <div class="factoryphoto">
-    {{ with index $processImages 0 }}<img loading="lazy" decoding="async" src="{{ .src }}" srcset="{{ .set }}" sizes="(max-width:767px) 125vw, (min-width:1600px) 1100px, 69vw" alt="{{ .alt }}">{{ end }}
+    {{ with index $processImages 0 }}<img loading="lazy" decoding="async" src="{{ .src }}" srcset="{{ .set }}" sizes="(max-width:767px) 182vw, (max-width:1100px) 1150px, (min-width:2140px) 2048px, 96vw" alt="{{ .alt }}">{{ end }}
     <div class="credit32">{{ $works.profile.location }}</div>
   </div>
   <div class="plantbody"><div class="kicker">{{ $t.factory }}</div><h2>{{ $t.inside }}</h2>
@@ -127,13 +127,13 @@
       </a>
     {{ end }}
     <div class="home-guide-list">
-      {{ $recent := .RegularPagesRecursive.ByDate.Reverse }}
-      {{ with $layout }}{{ $recent = where $recent "RelPermalink" "ne" .RelPermalink }}{{ end }}
-      {{ range first 3 $recent }}
+      {{ range site.Data.resource_topics.home_guides }}
+        {{ with site.GetPage (printf "/resources/buying-guides/%s" .) }}
         <a href="{{ .RelPermalink }}">
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
           <h3>{{ .LinkTitle }}</h3>{{ partial "store/icon.html" "right" }}
         </a>
+        {{ end }}
       {{ end }}
     </div>
   </div>

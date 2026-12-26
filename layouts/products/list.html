@@ -39,7 +39,7 @@
 {{ end }}
 {{ $items = sort $items "rank" }}
 {{ if $pallets }}{{ partial "store/filters.html" (dict "items" $items "t" $t) }}{{ end }}
-<section id="results" data-unit="{{ i18n "products" }}" class="wrap other35 {{ if $pallets }}pallet-results{{ end }}" data-cat="{{ $cat }}">
+<section id="results" data-unit="{{ if eq .Language.Lang "zh" }}个型号{{ else }}{{ i18n "products" }}{{ end }}" class="wrap other35 {{ if $pallets }}pallet-results{{ end }}" data-cat="{{ $cat }}">
   {{ if $pallets }}
   <div class="bar enhanced" inert><div><b id="count" aria-live="polite">{{ len $items }} {{ i18n "products" }}</b>
     <div class="viewmodes"><button data-view="grid" aria-pressed="true">{{ $t.grid }}</button><button data-view="table" aria-pressed="false">{{ $t.compare }}</button></div>

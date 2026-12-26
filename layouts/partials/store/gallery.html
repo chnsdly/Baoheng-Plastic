@@ -23,6 +23,7 @@
       {{- $name = (index site.Data.pallet_review $lang).drawing -}}
     {{- else if index $rules.series $asset -}}
       {{- if eq $p.id "nine-leg_1311" }}{{ continue }}{{ end -}}
+      {{- if and (eq $p.id "3-runner_1210") (eq $asset "pallet/3-runner/showcase-2") }}{{ continue }}{{ end -}}
       {{- $shared = $shared | append $src -}}
       {{- $name = index $labels (index $rules.series $asset) -}}
     {{- else if index $rules.components $asset -}}

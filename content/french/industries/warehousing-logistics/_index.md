@@ -6,7 +6,7 @@ industry_key: "warehousing-logistics"
 hero:
   eyebrow: "Sélection palettes entrepôt"
   title: "Palettes en plastique pour racks et manutention"
-  text: "La palette doit être adaptée à la charge unitaire, à la portée du rayonnage, au chariot ou au transpalette, au gerbage au sol et au retour à vide. Sa construction influence directement la sécurité, la durée de vie et le coût global de manutention."
+  text: "Sur rack, vérifiez la portée entre appuis et la charge par palette. Pour des retours fréquents à vide, regardez si les palettes sont emboîtables."
   image: "/images/home/industries-1.jpg"
 challenges:
   - "La charge en rayonnage est cotée sans portée de poutre ni attente de flèche"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/nine-leg/1210-hero.jpg"
     summary: "Pour flux aller simple, export et maîtrise du volume de retour à vide."
 related_resources:
-  - title: "Palettes emboîtables ou rackables"
+  - title: "Palettes emboîtables ou pour racks ?"
     url: "/resources/insights/2606-nestable-vs-rackable-plastic-pallets/"
-  - title: "Critères d'acceptation de la flèche en rayonnage"
+  - title: "Quelle flèche accepter sur rack ?"
     url: "/resources/insights/2623-plastic-pallet-rack-deflection-acceptance-criteria/"
 cta:
-  title: "Décrivez les besoins de votre entrepôt"
-  text: "Incluez charge par palette, portée de rayonnage, durée de stockage, type de chariot, hauteur de gerbage et quantité cible."
+  title: "La palette convient-elle à vos racks ?"
+  text: "Précisez les dimensions de la palette, la charge et la portée entre appuis."
 ---

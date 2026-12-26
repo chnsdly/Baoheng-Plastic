@@ -1,0 +1,8 @@
+/* Match the visual weight of the six photographed three-runner models.
+   Keep the original proportions and leave the product gallery untouched. */
+#results #cards [data-key="3-runner_1111"] figure img{scale:1.13;translate:-.8% 1%}
+#results #cards [data-key="3-runner_1208"] figure img{scale:1.04;translate:-.7% .4%}
+#results #cards [data-key="3-runner_1210"] figure img{scale:1.07;translate:-.7% .2%}
+#results #cards [data-key="3-runner_1212"] figure img{scale:1.07;translate:-.4% .8%}
+#results #cards [data-key="3-runner_1311"] figure img{scale:1.07;translate:-.2% 1.3%}
+#results #cards [data-key="3-runner_1412"] figure img{scale:.98;translate:-1% 0}

@@ -6,7 +6,7 @@ industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "Circulation œufs et volaille"
   title: "Palettes et caisses pour volailles et œufs"
-  text: "Les opérations volaille et œufs ont besoin de systèmes lavables, répétables et stables qui réduisent la casse, s'adaptent aux plateaux et simplifient le retour."
+  text: "Pour les œufs, vérifiez l’alignement et la stabilité des plateaux empilés. Pour les volailles vivantes, contrôlez l’aération et l’accès pour le lavage."
   image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:
   - "Un gerbage instable des plateaux augmente casse et pertes de manutention"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/nine-leg/1210-hero.jpg"
     summary: "Pour mouvements légers et logistique retour où l'emboîtement réduit le volume vide."
 related_resources:
-  - title: "Codage couleur pour séparation entrepôt"
-    url: "/resources/insights/2619-plastic-pallet-color-coding-warehouse-segregation/"
-  - title: "Programme de contrôle perte et retour palettes"
-    url: "/resources/insights/2613-plastic-pallet-loss-control-return-program/"
+  - title: "Tester les plateaux à œufs sur leur palette"
+    url: "/resources/buying-guides/260914-egg-tray-pallet-system-acceptance/"
+  - title: "Contrôler les caisses de transport de volailles"
+    url: "/resources/buying-guides/261003-live-poultry-transport-container-acceptance/"
 cta:
-  title: "Décrivez vos plateaux et votre méthode de manutention"
-  text: "Incluez dimensions de plateau, empreinte palette, méthode de lavage, hauteur de gerbage, cycle retour et quantité cible."
+  title: "Œufs ou volailles vivantes ?"
+  text: "Indiquez les dimensions des plateaux ou des caisses et leur nombre par couche."
 ---

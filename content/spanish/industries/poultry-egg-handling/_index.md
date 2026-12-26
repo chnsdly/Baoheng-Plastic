@@ -6,7 +6,7 @@ industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "Circulación de huevos y aves"
   title: "Palés y cajas para aves y huevos"
-  text: "Las operaciones avícolas y de huevo necesitan sistemas lavables, repetibles y estables que reduzcan roturas, ajusten con las bandejas y simplifiquen el retorno."
+  text: "Para huevos, compruebe la alineación de las bandejas y la estabilidad de la pila. Para aves vivas, revise la ventilación y la facilidad de lavado."
   image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:
   - "El apilado inestable de bandejas aumenta roturas y pérdidas de manejo"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/nine-leg/1210-hero.jpg"
     summary: "Para movimiento liviano y logística de retorno donde el anidado reduce volumen vacío."
 related_resources:
-  - title: "Codificación por color para segregación de almacén"
-    url: "/resources/insights/2619-plastic-pallet-color-coding-warehouse-segregation/"
-  - title: "Programa de control de pérdida y retorno de palets"
-    url: "/resources/insights/2613-plastic-pallet-loss-control-return-program/"
+  - title: "Cómo probar las bandejas de huevos sobre el palé"
+    url: "/resources/buying-guides/260914-egg-tray-pallet-system-acceptance/"
+  - title: "Inspección de cajas de transporte de aves"
+    url: "/resources/buying-guides/261003-live-poultry-transport-container-acceptance/"
 cta:
-  title: "Describa sus bandejas y el proceso de manipulación"
-  text: "Incluya tamaño de bandeja, huella de palet, método de lavado, altura de pila, ciclo de retorno y cantidad objetivo."
+  title: "¿Huevos o aves vivas?"
+  text: "Indique las medidas de las bandejas o cajas y cuántas coloca por capa."
 ---

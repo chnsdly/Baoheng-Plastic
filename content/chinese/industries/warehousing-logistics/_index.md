@@ -5,8 +5,8 @@ weight: 21
 industry_key: "warehousing-logistics"
 hero:
   eyebrow: "仓储托盘选型"
-  title: "仓储上架与搬运用塑料托盘"
-  text: "选择托盘时应核对单托载重、货架跨度、叉车或液压车、地面堆码方式和空托回收计划。产品结构会直接影响使用安全、寿命和总体搬运成本。"
+  title: "仓储用塑料托盘"
+  text: "先看货物放在地面还是货架上，再确认每托多重。上货架，还要量两根横梁之间的净距。"
   image: "/images/home/industries-1.jpg"
 challenges:
   - "只给货架载重，不说明横梁跨度和允许挠度"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/nine-leg/1210-hero.jpg"
     summary: "适合一次性流转、出口发货和需要控制空托回运体积的项目。"
 related_resources:
-  - title: "套叠式 vs 上架型塑料托盘"
+  - title: "套叠托盘和上架托盘怎么选？"
     url: "/resources/insights/2606-nestable-vs-rackable-plastic-pallets/"
-  - title: "货架挠度验收标准"
+  - title: "上架后，托盘下弯多少能接受？"
     url: "/resources/insights/2623-plastic-pallet-rack-deflection-acceptance-criteria/"
 cta:
-  title: "告诉我们仓库的使用要求"
-  text: "请提供单托载重、货架跨度、存储时长、叉车类型、堆码高度和目标采购数量。"
+  title: "托盘能上现有货架吗？"
+  text: "请提供托盘尺寸、单托重量和横梁跨度。"
 ---

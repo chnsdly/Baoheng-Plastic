@@ -107,12 +107,8 @@
 <div class="height-compare"><section class="wrap spec compareCrates"><div><h2>{{ $t.compareheight }}</h2><p>{{ $t.footprint }} · 550 × 350 mm</p></div><div><div class="heading35"><span>{{ $t.model }}</span><span>{{ $t.height }}</span></div>
 {{ range slice "28-BF" "31-BF" }}<button data-pick="{{ . }}"><span>{{ . }}</span><span>{{ index (split (index site.Data.model_sizes .) " × ") 2 }}</span></button>{{ end }}</div></section></div>
 {{ end }}
-{{ if $review }}
-  {{ partial "store/fit-check.html" (dict "p" $p "t" $t "r" $r "compare" $compare) }}
-{{ end }}
-{{ with $media.scene }}
-  {{ partial "store/context.html" (dict "page" $p.page "p" $p "t" $t "copy" $copy "pallet" $isPallet "scene" .) }}
-{{ end }}
+{{ $context := dict "page" $p.page "p" $p "t" $t "copy" $copy "pallet" $isPallet "scene" $media.scene }}
+{{ if and $media.scene (not $review) }}{{ partial "store/context.html" $context }}{{ end }}
 {{ $intro := .Params.detail_intro | default (index $copy "detailsMarkdown") | default .Params.detail_description }}
 {{ if or $p.s $intro }}
 <div class="sheet33"><section class="wrap spec">
@@ -139,6 +135,9 @@
   {{ with $intro }}<details class="spec-notes"><summary>{{ $t.support }}</summary>{{ $.RenderString (dict "display" "block") . }}</details>{{ end }}
 </section></div>
 {{ end }}
+{{ if $review }}
+  {{ partial "store/fit-check.html" (dict "p" $p "t" $t "r" $r "compare" $compare) }}
+{{ end }}
 {{ if $compare }}
 <section class="wrap related sizes compare33" id="comparison">
   <div class="lead33"><h2>{{ $t.compare }}</h2>
@@ -157,6 +156,7 @@
 <nav class="wrap collection-links"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.LinkTitle }}</a><a href="{{ "/products/" | relLangURL }}">{{ i18n "view_all_products" }}</a></nav>
 {{ end }}
 {{ if $review }}
+  {{ if $media.scene }}{{ partial "store/context.html" $context }}{{ end }}
   {{ partial "store/pallet-sheet.html" (dict "p" $p "t" $t "r" $r "draw" $draw) }}
 {{ end }}
 <dialog id="viewer" class="large" aria-label="{{ i18n "product_gallery" }}"><button class="close" data-close aria-label="{{ $t.close }}">×</button><div class="zoom"><div class="lightTitle">{{ $p.title }}</div><div class="canvas"><button data-scale aria-label="{{ $t.zoom }}"><img alt="{{ $p.title }}"></button></div><div class="lightTools"><button data-prev>‹ {{ i18n "pagination_previous" }}</button><button data-scale>{{ $t.zoom }}</button><button data-next>{{ i18n "pagination_next" }} ›</button></div></div></dialog>

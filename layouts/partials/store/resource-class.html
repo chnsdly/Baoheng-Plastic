@@ -9,4 +9,9 @@
 {{- range $rules.topics -}}
   {{- if findRE (index . 1) $ 1 }}{{ $topic = index . 0 }}{{ break }}{{ end -}}
 {{- end -}}
-{{- return (dict "family" $family "topic" $topic) -}}
+{{- /* Keep the primary family for the article's product link. Multi-product
+      guides also belong in searches and recommendations for the other families. */ -}}
+{{- $families := slice -}}
+{{- with $family }}{{ $families = slice . }}{{ end -}}
+{{- with index $rules.additional_families $ }}{{ $families = union $families . }}{{ end -}}
+{{- return (dict "family" $family "families" $families "topic" $topic) -}}

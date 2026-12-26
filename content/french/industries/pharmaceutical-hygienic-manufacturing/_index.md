@@ -6,7 +6,7 @@ industry_key: "pharmaceutical-hygienic-manufacturing"
 hero:
   eyebrow: "Manutention contrôlée"
   title: "Palettes et bacs pour zones de production propres"
-  text: "Les zones pharmaceutiques et de production hygiénique ont besoin de palettes et de conteneurs faciles à nettoyer, identifier et inspecter, avec une séparation claire entre les zones."
+  text: "Identifiez les zones où la palette circulera. Choisissez des surfaces faciles à nettoyer et à inspecter, avec un marquage adapté à chaque zone."
   image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:
   - "Des actifs endommagés, poreux ou difficiles à nettoyer augmentent le risque contamination"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/3-runner/1210-hero.jpg"
     summary: "Pour zones d'entrepôt hygiéniques qui exigent aussi compatibilité rayonnage et rigidité."
 related_resources:
-  - title: "Système de traçabilité et étiquetage des palettes"
+  - title: "Fiche de libération des palettes en zone BPF"
+    url: "/resources/insights/260722-plastic-pallet-gmp-release-records/"
+  - title: "Étiquetage et suivi des lots"
     url: "/resources/insights/2615-plastic-pallet-traceability-labeling-system/"
-  - title: "Plan d'inspection à réception"
-    url: "/resources/insights/2617-plastic-pallet-incoming-inspection-plan/"
 cta:
-  title: "Décrivez les exigences de votre zone propre"
-  text: "Incluez type de zone, préférence matière, méthode de nettoyage, codage couleur, traçabilité et données de charge."
+  title: "Quelles zones la palette traverse-t-elle ?"
+  text: "Précisez les zones, le procédé de nettoyage et le marquage requis."
 ---

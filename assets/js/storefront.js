@@ -89,6 +89,7 @@
   let family = 0;
   function selectFamily(i) {
     family = (i + categories.length) % categories.length;
+    one(".quick-sizes").hidden = family !== 0;
     const current = categories[family], label = one(".fTitle", current).textContent;
     categories.forEach(el => el.classList.toggle("highlight", el === current));
     all("[data-art]").forEach((el, n) => el.classList.toggle("show", n === family));
@@ -132,6 +133,7 @@
     const scene = one("#scenePhoto");
     scene.srcset = b.dataset.small + " 560w, " + b.dataset.use + " " + b.dataset.width + "w";
     scene.src = b.dataset.use;
+    one(".scene-source", scene.parentElement).hidden = b.getAttribute("aria-controls") !== "scene-0";
   });
   clicks("[data-design]", b => {
     mark("[data-design]", b);
@@ -347,7 +349,7 @@
       const saved = drafts.get(key);
       orderFields.forEach((name,i) => { fields[name].value = saved?.[i] ?? (name === "message" ? note : ""); });
       const extra = one(".lead-extra",form);
-      if (extra) extra.open = Boolean(fields.application?.value);
+      if (extra) extra.open = Boolean(fields.qty?.value || fields.company?.value || fields.application?.value);
       draftKey = key;
     }
     dialog.addEventListener("close", () => {
@@ -658,7 +660,7 @@
     group.value = initial.get("group") || "";
     function filterArticles() {
       const words = term.value.toLowerCase().trim().split(/\s+/);
-      const filtered = entries.filter(item => (!group.value || group.value === item.group)
+      const filtered = entries.filter(item => (!group.value || item.groups.includes(group.value))
         && words.every(w => [item.title,item.terms,item.label].join(" ").toLowerCase().includes(w)));
       const active = !!(term.value || group.value);
       latest.hidden = one(".pagenav").hidden = active;

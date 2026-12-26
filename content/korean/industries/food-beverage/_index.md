@@ -6,7 +6,7 @@ industry_key: "food-beverage"
 hero:
   eyebrow: "위생적인 취급"
   title: "식품 생산용 세척식 팔레트와 용기"
-  text: "식음료 작업에서는 종종 청소 가능한 표면, 제어된 재질 선정, 색상 구역, 생산 및 유통 중 안정적인 취급이 필요합니다."
+  text: "세척 후 어디에 물이 고이나요? 상판과 받침부, 보강 리브 사이를 살펴보세요."
   image: "/images/industry/food-1.jpg"
 challenges:
   - "목재 팔레트는 청정 취급 구역에서 위생 및 습기 문제를 발생시킵니다."
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/drying-trays-hero.jpg"
     summary: "공기 흐름, 적재, 반복 청소가 필요한 식품 가공 작업에 적합합니다."
 related_resources:
-  - title: "플라스틱 팔레트 위생 SOP"
+  - title: "식품 창고에서 세척 후 팔레트 검사"
     url: "/resources/insights/2611-plastic-pallet-sanitation-sop-for-food-warehouses/"
-  - title: "폐쇄형 데크 플라스틱 팔레트 선택"
-    url: "/resources/insights/2620-closed-deck-plastic-pallet-selection/"
+  - title: "배수 구조가 건조에 미치는 영향"
+    url: "/resources/insights/2627-plastic-pallet-drainage-drying-after-washing/"
 cta:
-  title: "귀하의 위생 및 취급 요구 사항에 대해 알려주세요"
-  text: "식품 카테고리, 청소 방법, 온도, 적재, 색상 요구 사항, 수량을 알려주십시오."
+  title: "팔레트를 어떻게 세척하나요?"
+  text: "세척 방법, 물 온도, 건조 시간을 알려 주세요."
 ---

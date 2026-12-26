@@ -6,7 +6,7 @@ industry_key: "pharmaceutical-hygienic-manufacturing"
 hero:
   eyebrow: "Controlled handling"
   title: "Pallets and containers for clean production areas"
-  text: "Pharmaceutical and hygienic production areas need pallets and containers that are easy to clean, identify, inspect, and keep within controlled zones."
+  text: "First map the zones a pallet will enter. Choose surfaces you can clean and inspect, with markings that identify the zone."
   image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:
   - "Contamination risk from damaged, porous, or hard-to-clean handling assets"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/3-runner/1210-hero.jpg"
     summary: "For hygienic warehouse zones that still require rack compatibility and stiffness."
 related_resources:
-  - title: "Plastic Pallet Traceability & Labeling System"
+  - title: "Pallet release records for GMP areas"
+    url: "/resources/insights/260722-plastic-pallet-gmp-release-records/"
+  - title: "Pallet labels and batch tracking"
     url: "/resources/insights/2615-plastic-pallet-traceability-labeling-system/"
-  - title: "Incoming Inspection Plan"
-    url: "/resources/insights/2617-plastic-pallet-incoming-inspection-plan/"
 cta:
-  title: "Tell us about your clean-area requirements"
-  text: "Include area type, material preference, cleaning method, color coding, traceability, and load data."
+  title: "Where will the pallets circulate?"
+  text: "Tell us the zones, cleaning method and marking requirements."
 ---

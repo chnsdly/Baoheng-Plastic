@@ -1,4 +1,4 @@
-"""Check a fresh, non-minified Hugo build. Run: python scripts/check_catalog.py public
+"""Check a fresh Hugo build. Run: python scripts/check_catalog.py public
 Checks only local files, never contacts outside services or submits forms.
 """
 import argparse
@@ -19,7 +19,7 @@ root = args.site.resolve()
 if not (root / "index.html").is_file():
     parser.error("Pass the output folder of a successful Hugo build.")
 
-tags = re.compile(r'<(?:a|img|script|source|link|section|tr|video)\b[^>]*>', re.I)
+tags = re.compile(r'<(?:a|img|script|source|link|section|tr|video|input)\b[^>]*>', re.I)
 attrs = re.compile(r"""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""")
 known_hosts = {"www.baohengplastic.com", "baohengplastic.com", "localhost", "127.0.0.1"}
 files = set()
@@ -85,9 +85,15 @@ for number, (page, src) in enumerate(load_pages()):
         print(f"Scanned {number} pages", flush=True)
     lang = page.split("/")[1] if page.split("/")[1] in ("zh","es","fr","ko","ru") else "en"
     detail = None
+    product_ref = False
     gallery, variants = [], []
     for match in tags.finditer(src):
         tag = match[0]
+        if tag[:6].lower() == "<input" and "product_ref" in tag:
+            # Hugo may omit the attribute quotes in a minified build.
+            fields = {k.lower(): v or w or x for k, v, w, x in attrs.findall(tag)}
+            if fields.get("name") == "product_ref" and fields.get("type") == "hidden":
+                product_ref = True
         if not any(x in tag for x in ("href=", "src=", "srcset=", "poster=", "data-product=", "data-key=")):
             continue
         a = {k: html.unescape(v or w or x) for k,v,w,x in attrs.findall(tag)}
@@ -126,7 +132,7 @@ for number, (page, src) in enumerate(load_pages()):
         flag("Dimensions not supplied", key, page, warnings)
     if len(set(gallery)) != len(gallery) or len(set(variants)) != len(variants):
         flag("Duplicate photo URL or model", key, page)
-    if "spec-notes" not in src or 'name="product_ref"' not in src or "data-quote" not in src:
+    if "spec-notes" not in src or not product_ref or "data-quote" not in src:
         flag("Missing selection or inquiry element",key,page)
     title = re.search(r"<title>(.*?)</title>", src, re.S)
     if not title or title[1] in titles[lang]:

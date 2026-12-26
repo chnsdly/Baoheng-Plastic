@@ -6,7 +6,7 @@ industry_key: "chemical-spill-control"
 hero:
   eyebrow: "Обращение с химикатами"
   title: "Поддоны для сбора проливов из бочек"
-  text: "Для хранения химикатов и обращения с бочками требуется нечто большее, чем просто грузоподъемность. Покупатели должны учитывать меры локализации, химический контакт, конструкцию палубы, доступ для вилочного погрузчика и процедуры безопасности."
+  text: "Сопоставьте вместимость поддона с числом и объёмом бочек. Проверьте совместимость пластика с жидкостью."
   image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:
   - "Нагрузка на барабан концентрирует вес и создает риск точечной нагрузки"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/rectangular-tank-hero.jpg"
     summary: "Для работы с жидкостями или материалами, где важны формат контейнера и доступ для очистки."
 related_resources:
-  - title: "Выбор губ с противоскользящим краем"
-    url: "/resources/insights/2624-plastic-pallet-anti-slip-edge-lip-selection/"
-  - title: "План входного контроля"
-    url: "/resources/insights/2617-plastic-pallet-incoming-inspection-plan/"
+  - title: "Как подобрать объём поддона для сбора проливов"
+    url: "/resources/insights/2639-spill-containment-pallet-selection-checks/"
+  - title: "Как проверить химическую совместимость"
+    url: "/resources/insights/2634-plastic-pallet-chemical-compatibility-exposure-guide/"
 cta:
-  title: "Расскажите нам о химикатах и контейнерах."
-  text: "Укажите тип контейнера, контакт с жидкостью/химическим веществом, загрузку, необходимость контроля разливов, частоту перемещений и пункт назначения."
+  title: "Что хранится в бочках?"
+  text: "Укажите название жидкости, объём каждой бочки и требуемый объём сбора пролива."
 ---

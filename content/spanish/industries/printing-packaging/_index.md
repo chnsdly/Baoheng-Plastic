@@ -5,8 +5,8 @@ weight: 25
 industry_key: "printing-packaging"
 hero:
   eyebrow: "Manejo plano y limpio"
-  title: "Palés de superficie lisa para papel y embalajes"
-  text: "Las operaciones de impresión y empaque suelen necesitar soporte plano, superficies limpias, apilado estable y movimiento predecible entre producción, almacén y despacho."
+  title: "Palés para impresión y embalaje"
+  text: "El palé de transporte puede diferir del que alimenta la prensa. Compruebe si las barras de soporte necesitan ranuras al cambiar la pila de papel."
   image: "/images/products/pallet/print/industry-2.webp"
 challenges:
   - "Cubiertas irregulares afectan la estabilidad de pilas de papel o empaque"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/rectangular-container-hero.jpg"
     summary: "Para componentes de empaque, productos semielaborados y movimiento interno de materiales."
 related_resources:
-  - title: "Planificación de altura de apilado"
-    url: "/resources/insights/2622-plastic-pallet-stack-height-floor-storage-planning/"
-  - title: "Compatibilidad con envolvedoras stretch"
-    url: "/resources/insights/2636-plastic-pallet-stretch-wrapper-compatibility/"
+  - title: "¿Se pueden intercambiar palés planos y ranurados?"
+    url: "/resources/buying-guides/261226-flat-vs-grooved-printing-press-pallets/"
+  - title: "Cómo comprobar el paso del fleje en la línea"
+    url: "/resources/buying-guides/261029-plastic-pallet-strapping-machine-compatibility/"
 cta:
-  title: "Describa sus productos impresos o embalados"
-  text: "Incluya tipo de producto, altura de pila, preferencia de cubierta, tamaño de palet, carga, frecuencia de circulación y cantidad."
+  title: "¿Va a sustituir un palé de imprenta?"
+  text: "Indique el formato del papel, la altura de la pila y cómo la cambia."
 ---

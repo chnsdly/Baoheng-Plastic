@@ -6,7 +6,7 @@ industry_key: "chemical-spill-control"
 hero:
   eyebrow: "化工搬运"
   title: "桶装液体防泄漏托盘"
-  text: "化学品存储和桶装物料搬运不能只看载重。采购还需要确认围堵需求、化学接触、板面结构、叉车进入和现场安全流程。"
+  text: "先按桶数和单桶容量核对集液槽容积，再确认托盘材质是否适合接触这种液体。"
   image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:
   - "桶装载荷集中，容易形成点载荷风险"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/rectangular-tank-hero.jpg"
     summary: "适合液体或物料搬运中需要容器形式和清洗便利性的场景。"
 related_resources:
-  - title: "防滑边沿与防滑结构选型"
-    url: "/resources/insights/2624-plastic-pallet-anti-slip-edge-lip-selection/"
-  - title: "来料检验计划"
-    url: "/resources/insights/2617-plastic-pallet-incoming-inspection-plan/"
+  - title: "防泄漏托盘的集液槽怎么选？"
+    url: "/resources/insights/2639-spill-containment-pallet-selection-checks/"
+  - title: "如何核对托盘与化学品的兼容性？"
+    url: "/resources/insights/2634-plastic-pallet-chemical-compatibility-exposure-guide/"
 cta:
-  title: "告诉我们化学品和容器信息"
-  text: "请提供容器类型、液体或化学接触、载重、防泄漏需求、移动频率和目的地。"
+  title: "用什么桶，装什么液体？"
+  text: "请提供液体名称、桶的规格和所需集液容积。"
 ---

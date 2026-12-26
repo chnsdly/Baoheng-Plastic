@@ -6,7 +6,7 @@ industry_key: "chemical-spill-control"
 hero:
   eyebrow: "화학물질 취급"
   title: "드럼 보관용 누출 방지 팔레트"
-  text: "화학물질 저장 및 드럼 취급은 단순한 하중 용량 이상을 필요로 합니다. 구매자는 유출 방지, 화학물질 접촉, 데크 설계, 지게차 접근 및 안전 절차를 고려해야 합니다."
+  text: "드럼 수와 용량을 기준으로 유출액을 담을 수 있는 용량을 확인하고, 팔레트 재질이 해당 액체에 적합한지 검토하세요."
   image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:
   - "드럼 적재는 하중을 집중시키고 점 하중 위험을 발생시킵니다."
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/rectangular-tank-hero.jpg"
     summary: "용기 형식과 청소 접근이 중요한 액체 또는 재료 취급에 사용됩니다."
 related_resources:
-  - title: "미끄럼 방지 가장자리 선택"
-    url: "/resources/insights/2624-plastic-pallet-anti-slip-edge-lip-selection/"
-  - title: "입고 검사 계획"
-    url: "/resources/insights/2617-plastic-pallet-incoming-inspection-plan/"
+  - title: "누출 방지 팔레트의 수용량 선택"
+    url: "/resources/insights/2639-spill-containment-pallet-selection-checks/"
+  - title: "화학물질과 재질의 적합성 확인"
+    url: "/resources/insights/2634-plastic-pallet-chemical-compatibility-exposure-guide/"
 cta:
-  title: "화학물질과 용기에 대해 알려주십시오"
-  text: "용기 유형, 액체/화학물질 접촉, 적재량, 유출 방지 필요성, 이동 빈도, 목적지를 포함하십시오."
+  title: "드럼에 어떤 액체를 담나요?"
+  text: "액체명, 드럼 규격, 필요한 유출액 수용량을 알려 주세요."
 ---

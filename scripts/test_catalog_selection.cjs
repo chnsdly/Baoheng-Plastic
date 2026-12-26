@@ -37,6 +37,7 @@ const base=path.resolve(process.argv[2]||'public'), host="https://www.baohengpla
   await q.fill('XYZ-42');await help.click();assert.match(await notes.inputValue(),/XYZ-42/);await close.click();
   await q.fill('900-BDT-XL');await help.click();assert.equal(await notes.inputValue(),'custom note');await close.click();
   await visit('pallets');
+  if (!await p.locator('[name=footprint]').isVisible()) await p.locator('[data-refine]').click();
   await p.locator('[name=footprint]').selectOption({label:'1200 × 1000'});
   await p.locator('[name=q]').fill('200000 kg dynamic');await help.click();assert.match(await notes.inputValue(),/200000 kg dynamic.*1200 × 1000/);
   console.log(lang||'/en','OK');

@@ -62,3 +62,13 @@
   .library35 .guides35 aside:not(.starter-links){column-gap:16px}
   .library35 .query35 input::placeholder{font-size:14px}
 }
+
+.library35 .query35{gap:18px;max-width:100%;margin:26px 0 36px}
+.library35 .query35 label{gap:6px;font-size:13px;color:#51575a}
+.library35 .query35 :is(input,select){padding:0 12px;background-color:white;border:1px solid #c8cdcd;border-radius:2px}
+.library35 .query35 input{background-position:13px center;padding-left:42px}
+.library35 .query35 :is(input,select):hover{border-color:#808686}
+.library35 .query35 :is(input,select):focus-visible{outline:2px solid var(--r);outline-offset:1px;box-shadow:none}
+@media(max-width:767px){
+  .library35 .query35{margin:20px 0;gap:13px}
+}

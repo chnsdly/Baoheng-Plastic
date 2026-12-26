@@ -6,7 +6,7 @@ industry_key: "cold-chain-frozen-food"
 hero:
   eyebrow: "저온 취급"
   title: "저온 창고용 팔레트와 상자"
-  text: "저온 환경은 충격 위험을 증가시키며, 상온 창고보다 자재의 강도, 세척, 적재 및 취급 규율이 더 중요해집니다."
+  text: "같은 무게라도 상온에서 운반할 때와 냉동 창고 랙에 보관할 때의 허용 하중은 따로 확인하세요. 우선 최저 사용 온도부터 파악하세요."
   image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:
   - "팔레트는 예상 온도 범위 이하에서 사용될 경우 갈라지거나 부서지기 쉽습니다"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/nestable-crates-hero.jpg"
     summary: "세척과 재사용 순환이 중요한 냉장 및 냉동 유통용입니다."
 related_resources:
-  - title: "냉동고 등급 플라스틱 팔레트 선택"
+  - title: "냉동 창고용 팔레트 선택"
     url: "/resources/insights/2608-freezer-grade-plastic-pallet-selection-framework/"
-  - title: "콜드체인 적재 높이 계획"
-    url: "/resources/insights/2622-plastic-pallet-stack-height-floor-storage-planning/"
+  - title: "동결 트레이와 랙 레일의 규격 확인"
+    url: "/resources/buying-guides/261117-freezer-tray-rack-interface/"
 cta:
-  title: "귀하의 냉장 보관 요구 사항에 대해 알려주세요"
-  text: "온도 범위, 하중, 랙 간격, 저장 기간, 지게차 종류, 청소 방법 및 수량을 포함하세요."
+  title: "창고의 최저 온도는 몇 도인가요?"
+  text: "최저 온도, 팔레트당 무게, 보관 기간을 알려 주세요."
 ---

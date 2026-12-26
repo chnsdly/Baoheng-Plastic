@@ -2,6 +2,8 @@
 <div class="enhanced" inert id="filters">
   <section class="wrap lookup">
     <label class="query33">{{ $t.search }}<span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input type="search" name="q" placeholder="{{ $t.query }}"></span></label>
+    <button type="button" class="refine35" data-refine aria-controls="primary35 extras35" aria-expanded="false"><span class="refine-more">{{ $t.more }}</span><span class="refine-compact">{{ $t.filters }}</span></button>
+    <div id="primary35">
     <label>{{ $t.handling }}<select name="handling"><option value="">{{ $t.allHandling }}</option>{{ range slice "nest" "rated" "stackable" }}<option value="{{ . }}">{{ index $t . }}</option>{{ end }}</select></label>
     <label>{{ $t.footprint }} (mm)<select name="footprint"><option value="">{{ $t.allSizes }}</option>
       {{ $sizes := slice }}{{ range $items }}{{ with .size }}{{ $sizes = $sizes | append . }}{{ end }}{{ end }}
@@ -9,7 +11,7 @@
       {{ range uniq $sizes }}{{ $edges := split . " × " }}{{ $ordered = $ordered | append (dict "label" . "rank" (add (mul 10000 (int (index $edges 0))) (int (index $edges 1)))) }}{{ end }}
       {{ range sort $ordered "rank" }}<option>{{ .label }}</option>{{ end }}
     </select></label>
-    <button class="refine35" data-refine aria-controls="extras35" aria-expanded="false">{{ $t.more }}</button>
+    </div>
   </section>
   <section id="extras35" class="wrap extras35" hidden>
     {{ range slice (slice "base" $t.base (slice "runner" "leg" "double" "perimeter")) (slice "deck" $t.surface (slice "open" "smooth")) (slice "method" (i18n "spec.label.process") (slice "injection" "blow")) (slice "use" $t.uses (slice "food" "pharma" "spill" "print" "egg" "export")) }}

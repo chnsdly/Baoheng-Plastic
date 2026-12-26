@@ -6,7 +6,7 @@ industry_key: "cold-chain-frozen-food"
 hero:
   eyebrow: "低温搬运"
   title: "冷库用塑料托盘与周转筐"
-  text: "低温环境会放大冲击风险，因此材料韧性、清洁、堆码和搬运纪律比常温仓库更重要。"
+  text: "同样的载重，常温搬运和冷库上架要分开核对。选型从最低使用温度开始。"
   image: "/images/resources/260731-reefer-pallet-airflow-release.webp"
 challenges:
   - "托盘在低于预期的温度下使用，可能开裂或变脆"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/nestable-crates-hero.jpg"
     summary: "适合冷藏和冷冻配送，需要清洗和可重复周转。"
 related_resources:
-  - title: "冷库级塑料托盘选型"
+  - title: "低温用塑料托盘怎么选？"
     url: "/resources/insights/2608-freezer-grade-plastic-pallet-selection-framework/"
-  - title: "冷链堆码高度规划"
-    url: "/resources/insights/2622-plastic-pallet-stack-height-floor-storage-planning/"
+  - title: "冻结盘与冷冻架导轨怎么匹配？"
+    url: "/resources/buying-guides/261117-freezer-tray-rack-interface/"
 cta:
-  title: "告诉我们冷库的使用要求"
-  text: "请提供温度范围、载重、货架跨度、存储时长、叉车类型、清洗方式和数量。"
+  title: "最低温度是多少？"
+  text: "请注明最低温度、单托重量和在库时长。"
 ---

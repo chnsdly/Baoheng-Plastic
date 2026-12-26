@@ -6,7 +6,7 @@ industry_key: "food-beverage"
 hero:
   eyebrow: "Hygienic handling"
   title: "Washable pallets and containers for food production"
-  text: "Food and beverage operations often need cleanable surfaces, controlled material selection, color zoning, and stable handling during production and distribution."
+  text: "Where does water collect after washing? Check the deck, feet and spaces between reinforcing ribs."
   image: "/images/industry/food-1.jpg"
 challenges:
   - "Wood pallets create hygiene and moisture concerns in clean handling areas"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/drying-trays-hero.jpg"
     summary: "For food processing operations that need airflow, stacking, and repeated cleaning."
 related_resources:
-  - title: "Plastic Pallet Sanitation SOP"
+  - title: "Checking pallets after washing in a food warehouse"
     url: "/resources/insights/2611-plastic-pallet-sanitation-sop-for-food-warehouses/"
-  - title: "Closed Deck Plastic Pallet Selection"
-    url: "/resources/insights/2620-closed-deck-plastic-pallet-selection/"
+  - title: "How drains and ribs affect drying"
+    url: "/resources/insights/2627-plastic-pallet-drainage-drying-after-washing/"
 cta:
-  title: "Tell us about your hygiene and handling requirements"
-  text: "Tell us the food category, cleaning method, temperature, load, color requirements, and quantity."
+  title: "How do you wash your pallets?"
+  text: "Tell us the wash method, water temperature and drying time."
 ---

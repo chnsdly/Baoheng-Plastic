@@ -6,7 +6,7 @@ industry_key: "food-beverage"
 hero:
   eyebrow: "Manejo higiénico"
   title: "Palés y cajas lavables para la industria alimentaria"
-  text: "Las operaciones de alimentos y bebidas suelen necesitar superficies limpiables, selección controlada de material, separación por color y manejo estable desde producción hasta distribución."
+  text: "¿Dónde queda agua tras el lavado? Revise la superficie, los pies y los huecos entre los nervios de refuerzo."
   image: "/images/industry/food-1.jpg"
 challenges:
   - "Los palets de madera generan preocupaciones de humedad e higiene en áreas limpias"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/drying-trays-hero.jpg"
     summary: "Para procesos alimentarios que requieren flujo de aire, apilado y limpieza repetida."
 related_resources:
-  - title: "SOP de limpieza para palets en almacenes alimentarios"
+  - title: "Inspección tras el lavado en almacenes alimentarios"
     url: "/resources/insights/2611-plastic-pallet-sanitation-sop-for-food-warehouses/"
-  - title: "Selección de palets de plástico de cubierta cerrada"
-    url: "/resources/insights/2620-closed-deck-plastic-pallet-selection/"
+  - title: "Drenaje y secado de palés"
+    url: "/resources/insights/2627-plastic-pallet-drainage-drying-after-washing/"
 cta:
-  title: "Describa sus requisitos de higiene y manipulación"
-  text: "Indique categoría alimentaria, método de limpieza, temperatura, carga, requisitos de color y cantidad."
+  title: "¿Cómo lava los palés?"
+  text: "Indique el método de lavado, la temperatura del agua y el tiempo de secado."
 ---

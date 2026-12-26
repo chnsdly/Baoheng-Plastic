@@ -6,7 +6,7 @@ industry_key: "pharmaceutical-hygienic-manufacturing"
 hero:
   eyebrow: "Manejo controlado"
   title: "Palés y cajas para zonas de producción limpia"
-  text: "Las zonas farmacéuticas y de producción higiénica necesitan palets y contenedores fáciles de limpiar, identificar e inspeccionar, con una separación clara entre áreas."
+  text: "Defina las zonas por las que circulará el palé y elija superficies fáciles de limpiar e inspeccionar, con marcas que identifiquen cada zona."
   image: "/images/resources/2611-plastic-pallet-sanitation-sop-for-food-warehouses.webp"
 challenges:
   - "Activos dañados, porosos o difíciles de limpiar elevan el riesgo de contaminación"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/3-runner/1210-hero.jpg"
     summary: "Para zonas de almacén higiénicas que también requieren compatibilidad con estanterías."
 related_resources:
-  - title: "Sistema de trazabilidad y etiquetado de palets"
+  - title: "Registro de liberación de palés en zonas GMP"
+    url: "/resources/insights/260722-plastic-pallet-gmp-release-records/"
+  - title: "Etiquetas y seguimiento de lotes"
     url: "/resources/insights/2615-plastic-pallet-traceability-labeling-system/"
-  - title: "Plan de inspección de recepción"
-    url: "/resources/insights/2617-plastic-pallet-incoming-inspection-plan/"
 cta:
-  title: "Describa los requisitos de su zona limpia"
-  text: "Incluya tipo de área, preferencia de material, método de limpieza, codificación por color, trazabilidad y datos de carga."
+  title: "¿Qué zonas recorre el palé?"
+  text: "Indique las zonas, el método de limpieza y el marcado requerido."
 ---

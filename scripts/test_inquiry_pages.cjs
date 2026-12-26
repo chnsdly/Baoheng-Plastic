@@ -72,6 +72,18 @@ async function test() {
       await page.goto(origin + article + "?utm_source=offline-test&utm_campaign=local-" + lang);
       await page.goto(base + "/contact/", { referer: origin + article });
       const form = page.locator("form.lead-form:visible").first();
+      assert.deepEqual(await form.locator("label :is(input,textarea):visible").evaluateAll(els =>
+        els.map(el => [el.name,el.required])), [
+        ["name",true], ["country",true], ["email",true], ["phone",true], ["message",false]
+      ], lang + " required fields and optional notes");
+      const extra = form.locator(".lead-extra");
+      await extra.locator("summary").click();
+      assert.deepEqual(await extra.locator("input:visible").evaluateAll(els =>
+        els.map(el => [el.name,el.required])), [["qty",false], ["company",false], ["application",false]]);
+      await extra.locator("[name=qty]").fill("200");
+      await extra.locator("summary").click();
+      assert.ok(await extra.locator("[name=qty]").isHidden());
+      assert.equal(await form.evaluate(el => new FormData(el).get("qty")), "200");
       assert.equal(await form.locator("input[name=language]").inputValue(), lang);
       assert.equal(await form.locator("input[name=content_asset]").inputValue(), article);
       assert.equal(await form.locator("input[name=utm_campaign]").inputValue(), "local-" + lang);

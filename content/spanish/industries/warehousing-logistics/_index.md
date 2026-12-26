@@ -6,7 +6,7 @@ industry_key: "warehousing-logistics"
 hero:
   eyebrow: "Selección de palets para almacén"
   title: "Palés de plástico para estanterías y transporte"
-  text: "El palet debe adaptarse a la carga unitaria, la luz de la estantería, el montacargas o transpaleta, el apilado en el suelo y el retorno en vacío. Su construcción influye directamente en la seguridad, la vida útil y el coste total de manipulación."
+  text: "En estanterías, compruebe la distancia entre apoyos y el peso por palé. Si los retornos en vacío son frecuentes, valore los palés encajables."
   image: "/images/home/industries-1.jpg"
 challenges:
   - "Se cotiza carga en estantería sin indicar luz entre vigas ni expectativa de deflexión"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/pallet/nine-leg/1210-hero.jpg"
     summary: "Para movimientos de una vía, exportación y control del costo de retorno de vacíos."
 related_resources:
-  - title: "Palets encajables vs. rackeables"
+  - title: "¿Palés encajables o para estanterías?"
     url: "/resources/insights/2606-nestable-vs-rackable-plastic-pallets/"
-  - title: "Criterios de deflexión en estantería"
+  - title: "¿Qué flecha es admisible en estantería?"
     url: "/resources/insights/2623-plastic-pallet-rack-deflection-acceptance-criteria/"
 cta:
-  title: "Describa los requisitos de su almacén"
-  text: "Incluya carga por palet, luz de estantería, tiempo de almacenamiento, tipo de montacargas, altura de apilado y cantidad objetivo."
+  title: "¿Encaja el palé en sus estanterías?"
+  text: "Indique las medidas del palé, la carga y la distancia entre apoyos."
 ---

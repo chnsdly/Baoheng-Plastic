@@ -6,7 +6,7 @@ industry_key: "chemical-spill-control"
 hero:
   eyebrow: "Chemical handling"
   title: "Spill pallets for drums and liquid storage"
-  text: "Chemical storage and drum handling need more than load capacity. Buyers must consider containment, chemical contact, deck design, forklift access, and safety procedures."
+  text: "Check sump capacity against the number and size of drums. Then check the pallet material against the liquid stored."
   image: "/images/resources/2639-spill-containment-pallet-selection-checks.webp"
 challenges:
   - "Drum loads concentrate weight and create point-load risk"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/rectangular-tank-hero.jpg"
     summary: "For liquid or material handling where container format and cleaning access are important."
 related_resources:
-  - title: "Anti-slip Edge Lip Selection"
-    url: "/resources/insights/2624-plastic-pallet-anti-slip-edge-lip-selection/"
-  - title: "Incoming Inspection Plan"
-    url: "/resources/insights/2617-plastic-pallet-incoming-inspection-plan/"
+  - title: "Sizing the sump on a spill pallet"
+    url: "/resources/insights/2639-spill-containment-pallet-selection-checks/"
+  - title: "Checking chemical compatibility"
+    url: "/resources/insights/2634-plastic-pallet-chemical-compatibility-exposure-guide/"
 cta:
-  title: "Tell us about the chemicals and containers"
-  text: "Include container type, liquid/chemical contact, load, spill-control needs, movement frequency, and destination."
+  title: "What do your drums hold?"
+  text: "Share the liquid name, drum size and required sump capacity."
 ---

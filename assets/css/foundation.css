@@ -72,3 +72,9 @@ html:lang(ko) main :where(.hero,.range32,.chooserLab,.editor,.reading,.plant32,.
   html:focus-within,html{scroll-behavior:auto}
   .mast *,.entry main *,main .ic,main :is(a,button,img){transition-duration:0s}
 }
+
+/* Label the illustrative warehouse scene separately from factory photography. */
+.industry .scene,.sector-scene,.sector-visual{position:relative;min-width:0}
+.scene-source{position:absolute;bottom:10px;left:10px;padding:4px 8px;background:#191b1dba;color:#fff;font:12px/1.4 Arial,sans-serif;pointer-events:none}
+.sector-visual:has(.scene-source) img,.industry .scene:has(.scene-source:not([hidden])) img{object-position:50% 68%}
+@media(max-width:550px){.sector-scene .scene-source{font-size:10px;left:0;bottom:0;padding:2px 5px}}

@@ -67,11 +67,11 @@
   {{ $entries := slice }}
   {{ range .RegularPagesRecursive.ByDate.Reverse }}
     {{ $slug := lower .File.ContentBaseName }}
-    {{ $group := (partialCached "store/resource-class.html" $slug $slug).family }}
+    {{ $class := partialCached "store/resource-class.html" $slug $slug }}
     {{ $terms := printf "%s %v %v" $slug (.Params.tags | default slice) (.Params.products | default slice) | lower }}
     {{ $label := .Date.Format "2006-01-02" }}
     {{ if eq $root $ }}{{ $label = printf "%s · %s" .Parent.LinkTitle $label }}{{ end }}
-    {{ $entries = $entries | append (dict "title" .Title "url" .RelPermalink "terms" $terms "group" $group "label" $label) }}
+    {{ $entries = $entries | append (dict "title" .Title "url" .RelPermalink "terms" $terms "group" $class.family "groups" $class.families "label" $label) }}
   {{ end }}
   <script id="articles" type="application/json">{{ $entries | jsonify | safeJS }}</script>
   {{ end }}

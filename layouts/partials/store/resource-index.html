@@ -4,9 +4,10 @@
 {{- range $pages.ByDate.Reverse -}}
   {{- $slug := lower .File.ContentBaseName -}}
   {{- $class := partialCached "store/resource-class.html" $slug $slug -}}
-  {{- if $class.family -}}
-    {{- $index.Add $class.family (slice .) -}}
-    {{- if $class.topic }}{{ $index.Add (printf "%s/%s" $class.family $class.topic) (slice .) }}{{ end -}}
+  {{- $article := . -}}
+  {{- range $class.families -}}
+    {{- $index.Add . (slice $article) -}}
+    {{- if $class.topic }}{{ $index.Add (printf "%s/%s" . $class.topic) (slice $article) }}{{ end -}}
   {{- end -}}
 {{- end -}}
 {{- return $index.Values -}}

@@ -6,7 +6,7 @@ industry_key: "poultry-egg-handling"
 hero:
   eyebrow: "Обращение яиц и птицы"
   title: "Палеты и ящики для птицы и яиц"
-  text: "Производство птицы и яиц требует моющихся, повторяемых и стабильных систем обработки, которые уменьшают вероятность поломки, поддерживают соответствие лотков и упрощают обратную циркуляцию."
+  text: "Для яиц проверьте расположение лотков и устойчивость штабеля. Для живой птицы важны вентиляция ящиков и доступ для мойки."
   image: "/images/products/pallet/egg-tray-system/egg-tray-pallet-system-industry-3.webp"
 challenges:
   - "Нестабильная укладка лотков увеличивает вероятность поломок и потерь при транспортировке."
@@ -34,12 +34,12 @@ recommended_products:
     image: "/images/products/pallet/nine-leg/1210-hero.jpg"
     summary: "Для упрощенной логистики перемещения и возврата, где размещение уменьшает пустой объем."
 related_resources:
-  - title: "Цветовое кодирование разделения склада"
-    url: "/resources/insights/2619-plastic-pallet-color-coding-warehouse-segregation/"
-  - title: "Программа возврата пластиковых поддонов для контроля потерь"
-    url: "/resources/insights/2613-plastic-pallet-loss-control-return-program/"
+  - title: "Проверка лотков для яиц на палете"
+    url: "/resources/buying-guides/260914-egg-tray-pallet-system-acceptance/"
+  - title: "Приёмка ящиков для перевозки птицы"
+    url: "/resources/buying-guides/261003-live-poultry-transport-container-acceptance/"
 cta:
-  title: "Расскажите нам о ваших лотках для яиц и процессе обращения с ними."
-  text: "Укажите размер лотка, площадь поддона, метод стирки, высоту штабеля, цикл возврата и целевое количество."
+  title: "Яйца или живая птица?"
+  text: "Укажите размеры лотков или ящиков и их количество в одном ярусе."
 ---
 

@@ -6,7 +6,7 @@ industry_key: "agriculture-fresh-produce"
 hero:
   eyebrow: "농산물 물류"
   title: "신선 농산물용 상자와 팔레트 박스"
-  text: "신선 농산물 상자와 팔레트 박스는 충분한 통풍과 배수가 필요하며, 반복 세척과 적재를 견뎌야 하고, 비어 있을 때 공간을 절약할 수 있어야 합니다."
+  text: "예냉할 때는 통풍구가 막히지 않아야 합니다. 빈 상자를 회수할 때는 겹쳐 넣거나 접으면 적재 공간을 줄일 수 있습니다."
   image: "/images/resources/260821-produce-crate-precooling-ventilation.jpg"
 challenges:
   - "일회용 또는 약한 포장은 제품 손상과 교체 비용을 증가시킵니다."
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/fold/smdd86a-hero.jpg"
     summary: "대량 농산물, 농업, 컨테이너 부피가 중요한 폐쇄형 물류를 위해."
 related_resources:
-  - title: "접이식 팔레트 박스 반품 공간 계산"
-    url: "/resources/insights/2621-foldable-pallet-box-return-space-calculation/"
-  - title: "빈 반품 물류 매뉴얼"
-    url: "/resources/insights/2618-plastic-pallet-empty-return-logistics-playbook/"
+  - title: "농산물 예냉에 맞는 통풍구 선택"
+    url: "/resources/insights/260821-produce-crate-precooling-ventilation/"
+  - title: "만재 시 쌓기와 빈 상자 겹쳐 넣기 시험"
+    url: "/resources/buying-guides/260902-stack-nest-produce-crate-route-changeover/"
 cta:
-  title: "귀하의 농산물 취급에 대해 알려주세요"
-  text: "제품 유형, 상자 크기, 수확/포장/세척 단계, 반품 흐름, 온도 및 수량을 포함하세요."
+  title: "상자 하나에 얼마나 담나요?"
+  text: "농산물 종류, 상자당 무게, 적재 단수를 알려 주세요."
 ---

@@ -5,8 +5,8 @@ weight: 25
 industry_key: "printing-packaging"
 hero:
   eyebrow: "Flat and clean handling"
-  title: "Flat-top pallets for paper and packaging"
-  text: "Printing and packaging operations often need flat deck support, clean surfaces, stable stacking, and predictable movement between production, storage, and shipping."
+  title: "Pallets for printing and packaging"
+  text: "A pallet that delivers paper to the press may differ from one that feeds it. Check whether the pile change requires grooves for support bars."
   image: "/images/products/pallet/print/industry-2.webp"
 challenges:
   - "Uneven pallet decks can affect paper or packaging stack stability"
@@ -34,11 +34,11 @@ recommended_products:
     image: "/images/products/crate-box/rectangular-container-hero.jpg"
     summary: "For packaging components, semi-finished goods, and internal material movement."
 related_resources:
-  - title: "Plastic Pallet Stack Height Planning"
-    url: "/resources/insights/2622-plastic-pallet-stack-height-floor-storage-planning/"
-  - title: "Plastic Pallet Stretch Wrapper Compatibility"
-    url: "/resources/insights/2636-plastic-pallet-stretch-wrapper-compatibility/"
+  - title: "Can flat and grooved press pallets be swapped?"
+    url: "/resources/buying-guides/261226-flat-vs-grooved-printing-press-pallets/"
+  - title: "Checking strap clearance on a packing line"
+    url: "/resources/buying-guides/261029-plastic-pallet-strapping-machine-compatibility/"
 cta:
-  title: "Tell us about your printing or packaging operation"
-  text: "Include product type, stack height, deck preference, pallet size, load, circulation frequency, and quantity."
+  title: "Replacing a press pallet?"
+  text: "Share the sheet size, pile height and how you change piles."
 ---

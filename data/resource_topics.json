@@ -1,4 +1,17 @@
 {
+  "home_guides": [
+    "261204-1200x1000-plastic-pallet-3-runner-vs-perimeter-base",
+    "261205-pallet-box-internal-dimensions-rigid-parts",
+    "261103-commercial-waste-bin-capacity-planning"
+  ],
+  "additional_families": {
+    "260725-iso-8611-pallet-box-test-scope": ["0"],
+    "261017-reusable-tote-automation-interface": ["0"],
+    "261214-pallet-collar-vs-foldable-pallet-box": ["0"],
+    "261222-600x400-crate-plastic-pallet-layout": ["0"],
+    "2626-anti-static-plastic-pallet-selection-guide": ["1", "2"],
+    "2643-plastic-load-carrier-selection-guide": ["1", "2"]
+  },
   "families": [
     ["3", "(waste|wheeled|commercial)-bins?(-|$)"],
     ["1", "pallet-box|bulk-container|pallet-collar"],

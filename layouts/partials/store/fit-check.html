@@ -1,8 +1,11 @@
 {{ $p := .p }}{{ $r := .r }}{{ $t := .t }}
-<section class="fit-panel" id="fit-check" aria-labelledby="fit-heading">
+<details class="fit-panel" id="fit-check">
+  <summary class="wrap fit-trigger">
+    <span>{{ $r.check }}</span>
+    <small>{{ $r.lift }} · {{ $r.rack }} · {{ $r.floor }}</small>
+  </summary>
   <div class="wrap fit-grid">
     <div class="fit-copy">
-      <div class="kicker">{{ $r.check }}</div>
       <h2 id="fit-heading">{{ $r.use }}</h2>
       <p data-case-note>{{ $r.liftHint }}</p>
       {{ if .compare }}<a class="textlink" href="#comparison">{{ $t.compare }} {{ partial "store/icon.html" "right" }}</a>{{ end }}
@@ -50,4 +53,4 @@
       <textarea id="quote-fit-note" rows="3" maxlength="600" aria-label="{{ $r.includeFit }}" hidden></textarea>
     </div>
   </template>
-</section>
+</details>
