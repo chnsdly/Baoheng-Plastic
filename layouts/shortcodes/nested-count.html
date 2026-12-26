@@ -1,0 +1,99 @@
+{{- /* Order of labels: 4 inputs, 4 outputs, reset, error, note, presets. */ -}}
+{{- $labels := dict
+    "en" (slice "One pallet (mm)" "10 nested pallets (mm)" "Usable height (mm)" "Floor positions" "Pallets per stack" "Pallets per container" "Added height per pallet" "Stack height" "Reset example" "Use positive whole numbers. Ten pallets must be taller than one and no taller than ten times its height." "Space estimate only. Check the full bundle, payload and stacking limits before booking." "Try a sample layout")
+    "zh" (slice "单块高度（毫米）" "10 块总高（毫米）" "可用净高（毫米）" "柜底垛位数" "每垛块数" "每柜块数" "多套一块增加" "整垛高度" "恢复示例" "请填写正整数。10 块总高须大于单块高度，且不能超过单块高度的 10 倍。" "仅按空间估算。订舱前还需核对整垛实测高度、允许载重和堆叠限制。" "选择示例排法")
+    "es" (slice "Altura de un palet (mm)" "Altura de 10 palets (mm)" "Altura útil (mm)" "Posiciones en el suelo" "Palets por pila" "Palets por contenedor" "Altura añadida por palet" "Altura de la pila" "Restablecer ejemplo" "Introduzca enteros positivos. La altura de 10 palets debe superar la de uno sin exceder diez veces esa altura." "Estimación por espacio. Antes de reservar, compruebe la pila embalada, la carga útil y los límites de apilado." "Ejemplos de distribución")
+    "fr" (slice "Hauteur d’une palette (mm)" "Hauteur de 10 palettes (mm)" "Hauteur utile (mm)" "Emplacements au sol" "Palettes par pile" "Palettes par conteneur" "Hauteur ajoutée par palette" "Hauteur de la pile" "Réinitialiser l’exemple" "Saisissez des entiers positifs. La hauteur de 10 palettes doit dépasser celle d’une palette sans en excéder le décuple." "Estimation selon l’espace disponible. Vérifiez la pile emballée, la charge utile et les limites d’empilage avant de réserver." "Exemples de chargement")
+    "ru" (slice "Высота поддона (мм)" "Высота 10 поддонов (мм)" "Доступная высота (мм)" "Мест на полу" "Поддонов в стопке" "Поддонов в контейнере" "Шаг вложения" "Высота стопки" "Вернуть пример" "Введите целые положительные числа. Высота стопки из 10 поддонов должна превышать высоту одного, но не более чем в 10 раз." "Расчёт только по габаритам. До бронирования проверьте упакованную стопку, грузоподъёмность и ограничения по штабелированию." "Примеры расстановки")
+    "ko" (slice "팔레트 1장 높이(mm)" "10장을 포갠 높이(mm)" "사용 가능 높이(mm)" "바닥에 놓을 묶음 수" "묶음당 수량(장)" "컨테이너당 수량(장)" "1장당 추가 높이" "묶음 높이" "예시로 초기화" "양의 정수를 입력하세요. 10장을 포갠 높이는 한 장의 높이보다 크고 그 10배 이하여야 합니다." "공간만 고려한 추정치입니다. 선적 예약 전에 포장한 묶음의 실제 치수와 허용 중량, 적재 한도를 확인하세요." "배치 예시")
+-}}
+{{- $t := index $labels .Page.Language.Lang | default $labels.en -}}
+<style>
+  .nestcalc{margin:1.6rem 0;padding:clamp(14px,3vw,26px);background:#f3f5f6;color:#202d36;line-height:1.4;font-size:1rem;font-variant-numeric:tabular-nums}
+  .nestcalc[hidden],.nestcalc [hidden]{display:none!important}
+  .nestcalc .nc-options{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:0 0 1rem}
+  .nestcalc .nc-options span{margin-right:auto;padding-right:.5rem;font-weight:600}
+  .nestcalc button{border:1px solid #a5b0b7;background:white;color:inherit;cursor:pointer;padding:.55rem .72rem;line-height:1.35;font-size:.94rem;min-height:42px}
+  .nestcalc button[aria-pressed=true]{color:white;background:#233746;border-color:#233746}
+  .nestcalc button:hover{border-color:#233746}
+  .nestcalc :is(input,button):focus-visible{outline:2px solid #b83223;outline-offset:2px}
+  .nestcalc .nc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.94rem 1.05rem}
+  .nestcalc label{display:block;font-weight:400;line-height:1.4;font-size:.96rem}
+  .nestcalc input{box-sizing:border-box;display:block;margin-top:.32rem;width:100%;min-width:0;border:1px solid #a5b0b7;background:#fff;color:#1f2730;font:inherit;font-size:1.15rem;border-radius:0;height:44px;padding:0 .65rem}
+  .nestcalc .nc-results{margin-top:1.25rem;border-top:1px solid #a5b0b7;padding-top:1rem;align-items:start}
+  .nestcalc .nc-results b{display:block;font-size:1.2rem;font-weight:600;line-height:1.25;color:#1e5377}
+  .nestcalc .nc-results div:nth-child(-n+2) b{font-size:clamp(1.6rem,4vw,2.25rem);color:#202d36}
+  .nestcalc .nc-note{margin-top:1rem;font-size:.93rem;color:#48545e}
+  .nestcalc button.nc-reset{background:none;color:#953223;border:0;text-decoration:underline;text-underline-offset:.22em;padding:.6rem 0 0}
+  @media(max-width:450px){.nestcalc .nc-options span{width:100%}.nestcalc .nc-options button{flex:1;padding:.45rem .18rem;font-size:.9rem}.nestcalc .nc-grid{gap:.9rem .7rem}}
+</style>
+<div class="nestcalc" hidden>
+  <div class="nc-options">
+    <span>{{ index $t 11 }}</span>
+    <button type="button" data-height="2150" data-positions="9" aria-pressed="false">20′ GP</button>
+    <button type="button" data-height="2150" data-positions="20" aria-pressed="false">40′ GP</button>
+    <button type="button" data-height="2400" data-positions="20" aria-pressed="true">40′ HC</button>
+  </div>
+  <div class="nc-grid">
+    {{- range $i,$v := slice 140 680 2400 20 }}
+    <label>{{ index $t $i }}<input type="number" inputmode="numeric" step="1" min="1" required value="{{ $v }}" autocomplete="off"></label>
+    {{- end }}
+  </div>
+  <div role="status" aria-live="polite" aria-atomic="true">
+    <div class="nc-grid nc-results">
+      {{- range seq 4 7 }}
+      <div>{{ index $t . }}<b></b></div>
+      {{- end }}
+    </div>
+    <div class="nc-error" style="margin-top:1rem;color:#982a1b" hidden>{{ index $t 9 }}</div>
+  </div>
+  <div class="nc-note">{{ index $t 10 }}</div>
+  <button class="nc-reset" type="button">{{ index $t 8 }}</button>
+</div>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  const fields = Array.from(root.querySelectorAll('input'));
+  const presets = root.querySelectorAll('[data-height]');
+  const result = root.querySelector('.nc-results');
+  const outputs = result.querySelectorAll('b');
+  const error = root.querySelector('.nc-error');
+  const fmt = new Intl.NumberFormat(document.documentElement.lang || 'en', {maximumFractionDigits:2});
+  const mm = document.documentElement.lang.startsWith('ru') ? ' мм' : ' mm';
+  function render() {
+    const values = fields.map(f => f.valueAsNumber);
+    const [one, ten, limit, slots] = values;
+    for (const p of presets) {
+      const on = +p.dataset.height === limit && +p.dataset.positions === slots;
+      p.setAttribute('aria-pressed', String(on));
+    }
+    const rise = ten - one;
+    // Keep the nine-step measurement as an integer until the division.
+    const count = limit < one ? 0 : 1 + Math.floor((limit - one) * 9 / rise);
+    const total = count * slots;
+    const valid = values.every(v => Number.isSafeInteger(v) && v > 0 && v <= 1000000)
+      && rise > 0 && ten <= 10 * one && Number.isSafeInteger(total);
+    result.hidden = !valid;
+    error.hidden = valid;
+    if (!valid) return;
+    const height = count ? one + (count - 1) * rise / 9 : 0;
+    const approx = rise % 9 ? '≈ ' : '';
+    outputs[0].textContent = fmt.format(count);
+    outputs[1].textContent = fmt.format(total);
+    outputs[2].textContent = approx + fmt.format(rise / 9) + mm;
+    outputs[3].textContent = (Number.isInteger(height) ? '' : '≈ ') + fmt.format(height) + mm;
+  }
+  for (const p of presets) p.addEventListener('click', () => {
+    fields[2].value = p.dataset.height;
+    fields[3].value = p.dataset.positions;
+    render();
+  });
+  root.querySelector('.nc-reset').addEventListener('click', () => {
+    fields.forEach(f => { f.value = f.defaultValue; });
+    render();
+  });
+  root.addEventListener('input', render);
+  render();
+  root.hidden = false;
+})();
+</script>
