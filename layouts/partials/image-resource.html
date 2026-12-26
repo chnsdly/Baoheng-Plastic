@@ -25,4 +25,9 @@
   {{- end -}}
 {{- end -}}
 
-{{- return (dict "raw" $raw "path" $resolvedPath "resource" $resource "isRemote" $isRemote) -}}
+{{- /* Resized variants already have a content-dependent name. Version the original only for display. */ -}}
+{{- $version := "" -}}
+{{- if and $resource (findRE "^images/products/(pallet|blow-molded|waste|crate-box)/.*(-hero|showcase[^/]*)[.]webp$" $resolvedPath) -}}
+  {{- $version = printf "?v=%.12s" (crypto.SHA256 $resource.Content) -}}
+{{- end -}}
+{{- return (dict "version" $version "raw" $raw "path" $resolvedPath "resource" $resource "isRemote" $isRemote) -}}

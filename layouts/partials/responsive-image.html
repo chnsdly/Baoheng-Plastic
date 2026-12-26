@@ -40,17 +40,22 @@
 
   {{- $srcset := slice -}}
   {{- $largest := $orig -}}
+  {{- $largestURL := "" -}}
   {{- range $finalWidths -}}
     {{- $img := $orig -}}
     {{- if not (and (eq . $orig.Width) (eq $orig.MediaType.SubType "webp") (or $photo (strings.HasPrefix $imageData.path "images/brand/"))) -}}
       {{- $img = $orig.Resize (printf "%dx webp q%d" . (cond $photo 87 82)) -}}
     {{- end -}}
-    {{- $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
+    {{- $largestURL = $img.RelPermalink -}}
+    {{- if and $imageData.version (eq $img.Width $orig.Width) -}}
+      {{- $largestURL = printf "%s%s" $largestURL $imageData.version -}}
+    {{- end -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $largestURL $img.Width) -}}
     {{- $largest = $img -}}
   {{- end -}}
 
 <img
-  src="{{ $largest.RelPermalink }}"
+  src="{{ $largestURL }}"
   srcset="{{ delimit $srcset ", " }}"
   sizes="{{ $sizes }}"
   width="{{ $largest.Width }}"

@@ -1,7 +1,9 @@
 {{- $src := "" -}}
 {{- $width := 1200 -}}
+{{- $versioned := false -}}
 {{- if reflect.IsMap . -}}
   {{- $src = .src | default "" -}}
+  {{- $versioned = .versioned | default false -}}
   {{- with .width }}{{- $width = . -}}{{- end -}}
 {{- else -}}
   {{- $src = . | default "" -}}
@@ -17,6 +19,9 @@
     {{- $img = .Resize (printf "%dx webp q82" .Width) -}}
   {{- end -}}
   {{- $url = $img.Permalink -}}
+  {{- if and $versioned $data.version (eq $img.Width .Width) -}}
+    {{- $url = printf "%s%s" $url $data.version -}}
+  {{- end -}}
 {{- else -}}
   {{- if $data.isRemote -}}
     {{- $url = $data.raw -}}
