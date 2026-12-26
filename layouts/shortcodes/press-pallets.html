@@ -1,0 +1,14 @@
+{{- /* Model photos and dimensions are from the two linked catalogue pages. */ -}}
+<div class="press-pallets" style="margin:1.7rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1.5rem;padding-block:1.25rem;border-block:1px solid var(--rule,#dedede)">
+  {{- range slice (dict "model" "105075" "label" (.Get "flat") "size" "1050 × 750 × 140") (dict "model" "105076" "label" (.Get "grooved") "size" "1050 × 760 × 165") }}
+    <div style="min-width:0">
+      <div style="aspect-ratio:4/3;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:#fff">
+        {{- partial "responsive-image.html" (dict "src" (printf "images/products/pallet/print/%s-hero.jpg" .model) "alt" (printf "%s · %s" .model .label) "widths" (slice 360 520 720 960) "sizes" "(max-width:34rem) 90vw, (max-width:64rem) 42vw, 360px") -}}
+      </div>
+      <div style="margin-top:.6rem;font-size:1rem;line-height:1.45">
+        <a href="{{ printf "/products/pallets/specialty-pallets/print_%s/" .model | relLangURL }}" style="font-weight:650;text-decoration:underline;text-underline-offset:.2em">{{ .model }} · {{ .label }}</a>
+        <div style="margin-top:.25rem;font-variant-numeric:tabular-nums">{{ .size }} mm</div>
+      </div>
+    </div>
+  {{- end }}
+</div>

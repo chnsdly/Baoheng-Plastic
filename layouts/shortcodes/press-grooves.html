@@ -1,0 +1,27 @@
+{{- /* Illustrative deck section. The dimension key is translated with the article. */ -}}
+<figure class="press-grooves" style="margin:1.75rem 0;padding:clamp(.8rem,3vw,1.6rem);background:#f4f6f8;color:#212c37">
+  <svg viewBox="0 0 600 200" style="display:block;width:100%;max-width:37rem;margin:0 auto" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#225580" d="M28 90H88V160H172V90H252V160H336V90H416V160H500V90H572V186H28Z"/>
+    <g stroke="#677884" stroke-width="1.6">
+      <path d="M28 32V87M416 32V87M500 32V87"/>
+      <path stroke-dasharray="5 5" d="M130 32V156M294 32V156"/>
+    </g>
+    <g stroke="#b43221" stroke-width="2.3">
+      <path d="M28 46H294M416 46H500M440 90V160M419 90H457"/>
+    </g>
+    <g fill="#b43221">
+      <path d="M28 46l12-5v10zM130 46l-12-5v10zM130 46l12-5v10zM294 46l-12-5v10zM416 46l12-5v10zM500 46l-12-5v10zM440 90l-5 12h10zM440 160l-5-12h10z"/>
+    </g>
+    <g font-family="Arial,sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#952716">
+      <text x="79" y="32">A</text><text x="212" y="32">B</text><text x="458" y="32">C</text><text x="470" y="136">D</text>
+    </g>
+  </svg>
+  <figcaption style="margin-top:.8rem;color:inherit;font-size:1rem;text-align:left;line-height:1.5">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem 1.2rem">
+      {{- range slice (slice "A" (.Get "offset")) (slice "B" (.Get "pitch")) (slice "C" (.Get "width")) (slice "D" (.Get "depth")) }}
+        <div style="display:grid;grid-template-columns:1.4em 1fr"><strong style="color:#952716">{{ index . 0 }}</strong><span>{{ index . 1 }}</span></div>
+      {{- end }}
+    </div>
+    <div style="margin-top:1rem;padding-top:.8rem;border-top:1px solid #d0d9df;color:#495865;font-size:.9rem">{{ .Get "caption" }}</div>
+  </figcaption>
+</figure>
