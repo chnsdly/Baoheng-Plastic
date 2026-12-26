@@ -36,7 +36,7 @@
     ]
   },
   "images/products/pallet/food/1210-white-hero.webp": {
-    "sha256": "a28407d423ef9b8798c2ebbc253b645676de7d8d0b8f5e3cac252e8632489160",
+    "sha256": "78b6a9e704a76020ee9ef42add08ac90e8f071924433bcd506e569d901017472",
     "scale": 0.89,
     "x": 0,
     "y": -1.5,
@@ -45,7 +45,7 @@
     ]
   },
   "images/products/waste/100l-waste-hero.webp": {
-    "sha256": "f0df597e3ae112f9f647cbda6a703ecaa5c95023eaa11956cf82eec7b067d4e4",
+    "sha256": "50643f2a6abe89e7e43cbab9c85bee5a5a6b799de16fa41e7ff0641c0cccff82",
     "scale": 0.92,
     "x": 0.3,
     "y": -4.6,
@@ -53,8 +53,8 @@
       [266,96], [800,96], [800,760], [266,760]
     ]
   },
-  "images/products/waste/1100l-waste-hero.jpg": {
-    "sha256": "c9242c1eef430f7e738bc84c5d31d502cfa41dd2d1202464a05ad308b8973e13",
+  "images/products/waste/1100l-waste-hero.webp": {
+    "sha256": "0ef5bdbd8aabed9061535298976137f184d3b69c8ab9d62a7ca8cc95d79b5145",
     "scale": 0.98,
     "x": 0,
     "y": -2,
@@ -63,7 +63,7 @@
     ]
   },
   "images/products/waste/120l-waste-hero.webp": {
-    "sha256": "d3fafa9d30111051d5aafdab20cc0be7e66cdaab55429559382866395ee75b97",
+    "sha256": "3b7721f4f1d71439c2bd24e540e03e42d73b079f0a8a72057510f176e6e8a25d",
     "scale": 0.9,
     "x": 1,
     "y": -4.3,
@@ -72,7 +72,7 @@
     ]
   },
   "images/products/waste/240l-waste-hero.webp": {
-    "sha256": "dc0fa9c0c5e11391bc05e1b5bb5fc9d1d9cd69eafd63e2f63175237e2efdbf22",
+    "sha256": "86024a3d5208b80aed2c0ca837ee4d16611b8155199fdcc10537f9703b898f46",
     "scale": 0.86,
     "x": 2,
     "y": -2.5,
@@ -81,7 +81,7 @@
     ]
   },
   "images/products/waste/30l-waste-hero.webp": {
-    "sha256": "2ea7c51376675706155e819ca0c1d482c9615cae54da0daa248ef6667be4535d",
+    "sha256": "654eea3b2df891e88f8eb41fcd897f983a7912c9c5ce2ebbb58a86522e77a204",
     "scale": 1,
     "x": -3,
     "y": -1.6,
@@ -90,7 +90,7 @@
     ]
   },
   "images/products/waste/50l-waste-hero.webp": {
-    "sha256": "4bd18e08f15ef3045bd234fa98101e543b9b11e2eae5603ae4c1caa967a2027b",
+    "sha256": "a5015c218e6a3ece686abeb733070549bb616134349070901d7ccb54b258ab2f",
     "scale": 1,
     "x": -0.6,
     "y": -2.5,
@@ -99,7 +99,7 @@
     ]
   },
   "images/products/waste/660l-waste-hero.webp": {
-    "sha256": "42041381c7fbd69724e80cebab5a2ff3802945d1c6b4d80f5a8749f42dc6988e",
+    "sha256": "d16b873ec999463c0cca7a7a6ab22f18c257eb2b7d0af4279c42ad2394187941",
     "scale": 0.86,
     "x": 0.4,
     "y": -1,

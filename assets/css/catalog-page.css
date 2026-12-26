@@ -51,11 +51,8 @@
   object-fit:contain;clip-path:var(--frame);translate:var(--offset);scale:var(--fit);filter:none
 }
 #results #cards :is([data-key="100l-waste"],[data-key="120l-waste"],[data-key="240l-waste"],[data-key="1100l-waste"]) figure.photo-card img{mix-blend-mode:multiply}
-#cards [data-key="nine-leg_1008"] figure img{scale:1.1;translate:1.8% -1%}
-#cards [data-key="nine-leg_1111"] figure img{scale:1.15;translate:-2% -1%}
-#cards [data-key="nine-leg_1311"] figure img{scale:.89}
-#results[data-cat="2"] #cards figure{background:#1f2123;isolation:isolate}
-#results[data-cat="2"] #cards figure img{mix-blend-mode:lighten}
+#results[data-cat="2"] #cards figure{background:linear-gradient(150deg,#d3d8db,#b9c1c6);isolation:isolate}
+#results[data-cat="2"] #cards figure img{mix-blend-mode:normal;filter:drop-shadow(0 5px 6px rgba(28,43,54,.115))}
 
 /* Tables retain the same emphasis and number alignment as the grid. */
 #results :is(.catalog-table,#model-list table){font-size:15px;font-variant-numeric:tabular-nums}

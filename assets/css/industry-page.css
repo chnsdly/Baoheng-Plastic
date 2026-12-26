@@ -27,8 +27,8 @@
 .sector-products{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px}
 .sector-sample{aspect-ratio:1.78;display:flex;justify-content:center}
 .sector-sample img{object-fit:contain;mix-blend-mode:multiply;padding:2%}
-.sector-sample--dark{background:#202224;isolation:isolate}
-.sector-sample--dark img{mix-blend-mode:lighten}
+.sector-sample--dark{background:linear-gradient(150deg,#d3d8db,#b9c1c6);isolation:isolate}
+.sector-sample--dark img{mix-blend-mode:normal;filter:drop-shadow(0 5px 6px rgba(28,43,54,.115))}
 .sector-sample--framed img{flex:none;width:auto;max-width:none;height:100%;padding:0;aspect-ratio:4/3;mix-blend-mode:normal;clip-path:var(--frame);scale:var(--fit);translate:var(--offset)}
 @media(max-width:680px){.sector-sample--framed img{height:80%}}
 .sector-check{align-items:start}

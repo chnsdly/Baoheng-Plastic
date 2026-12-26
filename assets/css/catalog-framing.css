@@ -1,8 +1,44 @@
-/* Match the visual weight of the six photographed three-runner models.
-   Keep the original proportions and leave the product gallery untouched. */
-#results #cards [data-key="3-runner_1111"] figure img{scale:1.13;translate:-.8% 1%}
-#results #cards [data-key="3-runner_1208"] figure img{scale:1.04;translate:-.7% .4%}
-#results #cards [data-key="3-runner_1210"] figure img{scale:1.07;translate:-.7% .2%}
-#results #cards [data-key="3-runner_1212"] figure img{scale:1.07;translate:-.4% .8%}
-#results #cards [data-key="3-runner_1311"] figure img{scale:1.07;translate:-.2% 1.3%}
-#results #cards [data-key="3-runner_1412"] figure img{scale:.98;translate:-1% 0}
+/* Preserve each photograph’s perspective. Center on visible plastic, not the canvas.
+   Lower camera angles get slightly more width. Dimensions and galleries are untouched. */
+#results #cards [data-key="3-runner_1111"] figure img{scale:1.1;translate:-1%}
+#results #cards [data-key="3-runner_1208"] figure img{scale:1.06;translate:-0.5% 1.5%}
+#results #cards [data-key="3-runner_1210"] figure img{scale:1.05;translate:-0.5% 1%}
+#results #cards [data-key="3-runner_1212"] figure img{scale:1.06;translate:0 1.5%}
+#results #cards [data-key="3-runner_1311"] figure img{scale:1.05;translate:0 2%}
+#results #cards [data-key="3-runner_1412"] figure img{scale:1.02;translate:-1% 1.5%}
+#results #cards [data-key="blow-molding_1111"] figure img{scale:1.18;translate:0 1.5%}
+#results #cards [data-key="blow-molding_1208"] figure img{scale:1.11;translate:0 2%}
+#results #cards [data-key="blow-molding_1210"] figure img{scale:1.15;translate:0.5% 1.5%}
+#results #cards [data-key="blow-molding_1212"] figure img{scale:1.15;translate:0.5% 2%}
+#results #cards [data-key="blow-molding_1311"] figure img{scale:1.15;translate:0.5% 1.5%}
+#results #cards [data-key="blow-molding_1412"] figure img{scale:1.14;translate:0.5% 2%}
+#results #cards [data-key="double-faced_1111"] figure img{scale:1.12;translate:-1% 0.5%}
+#results #cards [data-key="double-faced_1210"] figure img{scale:1.11;translate:-2% 1.5%}
+#results #cards [data-key="double-faced_1212"] figure img{scale:1.12;translate:-1% 1.5%}
+#results #cards [data-key="double-faced_1311"] figure img{scale:1.08;translate:-2% 1%}
+#results #cards [data-key="double-faced_1412"] figure img{scale:1.07;translate:-1% 1%}
+#results #cards [data-key="food_blue_1210"] figure img{scale:1.05;translate:0.5% 1%}
+#results #cards [data-key="food_green_1210"] figure img{scale:1.08;translate:-0.5% -0.5%}
+#results #cards [data-key="nine-leg_1008"] figure img{scale:1.24;translate:2% 1.5%}
+#results #cards [data-key="nine-leg_1010"] figure img{scale:1.12;translate:-2% 2%}
+#results #cards [data-key="nine-leg_1111"] figure img{scale:1.32;translate:-1.5% 1.5%}
+#results #cards [data-key="nine-leg_1208"] figure img{scale:1.16;translate:0 1.5%}
+#results #cards [data-key="nine-leg_1210"] figure img{scale:1.1;translate:-1.5% 2%}
+#results #cards [data-key="nine-leg_1212"] figure img{scale:1.07;translate:-1.5% 1.5%}
+#results #cards [data-key="nine-leg_1311"] figure img{scale:.93;translate:0.5%}
+#results #cards [data-key="perimeter-base_1111"] figure img{scale:1.06;translate:0 1.5%}
+#results #cards [data-key="perimeter-base_1208"] figure img{scale:1.08;translate:0 1.5%}
+#results #cards [data-key="perimeter-base_1210"] figure img{scale:1.11;translate:0.5% 1.5%}
+#results #cards [data-key="perimeter-base_1212"] figure img{scale:1.05;translate:0 2%}
+#results #cards [data-key="perimeter-base_1311"] figure img{scale:1.04;translate:0 2%}
+#results #cards [data-key="perimeter-base_1412"] figure img{scale:1.16;translate:1.5% 1.5%}
+#results #cards [data-key="print_080060"] figure img{scale:1.09;translate:0.5% 1.5%}
+#results #cards [data-key="print_080063"] figure img{scale:1.16;translate:0 -2.5%}
+#results #cards [data-key="print_105075"] figure img{scale:1.16;translate:0.5% 1%}
+#results #cards [data-key="print_105076"] figure img{scale:1.04;translate:1.5% 3%}
+#results #cards [data-key="spill_068068"] figure img{scale:1.19;translate:0.5% -0.5%}
+#results #cards [data-key="spill_072072"] figure img{scale:1.19;translate:-3.5% -0.5%}
+#results #cards [data-key="spill_130068-15"] figure img{scale:1.13;translate:1% -1.5%}
+#results #cards [data-key="spill_130068-30"] figure img{scale:1.11}
+#results #cards [data-key="spill_130130-15"] figure img{scale:1.12;translate:0.5%}
+#results #cards [data-key="spill_130130-30"] figure img{scale:1.09;translate:0 2%}
