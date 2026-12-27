@@ -104,6 +104,8 @@ Construya la comparación por ruta con estos bloques:
 
 En muchos sitios, el argumento más sólido para pasar a plástico no es decir que "dura más" en general. Es una reducción documentada de roturas, dificultad de limpieza, variación dimensional, preparación de exportación o incertidumbre en rack dentro de una ruta concreta.
 
+Introduzca los datos de la ruta en la [calculadora de coste por viaje](/resources/buying-guides/261227-plastic-vs-wood-pallet-cost-per-trip/) para saber cuánto puede pagar por un palet de plástico con entrega incluida.
+
 ## Información que debe enviar antes de cotizar
 
 El proveedor solo puede recomendar un modelo adecuado si el RFQ describe el trabajo que debe hacer el palet. Envíe, si es posible con fotos:

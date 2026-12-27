@@ -104,6 +104,8 @@ Construisez la comparaison par flux avec ces postes :
 
 Dans beaucoup de sites, l'argument le plus solide pour le plastique n'est pas de dire qu'il "dure plus longtemps" en général. C'est une réduction documentée de la casse, des difficultés de nettoyage, des variations dimensionnelles, de la préparation export ou de l'incertitude en rack sur un flux précis.
 
+Le [calculateur du coût par rotation](/resources/buying-guides/261227-plastic-vs-wood-pallet-cost-per-trip/) permet de chiffrer le prix livré maximal d’une palette en plastique à partir des coûts relevés sur ce circuit.
+
 ## Informations à envoyer avant devis
 
 Un fournisseur ne peut recommander un modèle adapté que si le RFQ décrit le travail attendu de la palette. Envoyez, si possible avec photos :

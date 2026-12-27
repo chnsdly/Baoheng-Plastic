@@ -104,6 +104,8 @@ Build a lane-level comparison with these buckets:
 
 For many sites, the strongest case for plastic pallets is not a universal "they last longer" statement. It is a documented reduction in breakage, cleaning difficulty, dimensional variation, export preparation, or rack-related uncertainty in a specific lane.
 
+With those figures, use the [wood vs. plastic pallet cost calculator](/resources/buying-guides/261227-plastic-vs-wood-pallet-cost-per-trip/) to find the highest delivered price that still matches your current cost per trip.
+
 ## RFQ information to send before quotation
 
 A supplier can only recommend a suitable model if the RFQ describes the work the pallet must do. Send this information with photos where possible:

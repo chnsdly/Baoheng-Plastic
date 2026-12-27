@@ -1,0 +1,113 @@
+{{- /* One pair of columns. The first six labels are headers and input names. */ -}}
+{{- $copy := dict
+  "en" (slice "Wood" "Plastic" "Delivered price per pallet" "Average loaded trips per pallet" "Upkeep per trip" "Empty return per trip" "Cost per trip" "Minimum whole trips for plastic to match or beat wood" "Maximum plastic pallet price at the entered trip count" "Reset example" "Enter prices above zero, at least one trip and nonnegative costs. Use up to two decimal places and no thousands separators." "No break-even at these costs" "Plastic vs. wood pallet costs")
+  "zh" (slice "木托盘" "塑料托盘" "每块到厂价" "平均使用次数" "每次分拣、清洗和维修费" "每次空托盘回运费" "单次成本" "塑料托盘至少用几次能打平或更省钱" "按当前使用次数，塑料托盘每块到厂价上限" "恢复示例" "到厂价须大于 0，使用次数至少为 1，费用不能为负数。最多保留两位小数，请勿加千位分隔符。" "按当前费用无法持平" "木托盘与塑料托盘单次使用成本比较")
+  "fr" (slice "Bois" "Plastique" "Prix livré par palette" "Rotations par palette en moyenne" "Entretien par rotation" "Retour à vide par rotation" "Coût par rotation" "Rotations nécessaires pour égaler ou réduire le coût du bois" "Prix livré maximal de la palette plastique pour le nombre de rotations indiqué" "Rétablir l’exemple" "Indiquez un prix positif, au moins une rotation et des frais positifs ou nuls. Deux décimales maximum, sans séparateur de milliers." "Seuil impossible à atteindre avec ces frais" "Comparaison du coût des palettes en bois et en plastique")
+  "es" (slice "Madera" "Plástico" "Precio por palet con entrega" "Viajes con carga por palet de media" "Mantenimiento por viaje" "Retorno en vacío por viaje" "Coste por viaje" "Viajes mínimos para que el plástico cueste igual o menos que la madera" "Precio máximo del palet de plástico con entrega para los viajes indicados" "Restaurar el ejemplo" "El precio debe ser positivo. Indique al menos un viaje y gastos no negativos. Use hasta dos decimales y no separe los millares." "Con estos gastos no se alcanza el equilibrio" "Coste de los palets de madera y plástico")
+  "ru" (slice "Дерево" "Пластик" "Цена поддона с доставкой" "Среднее число оборотов поддона" "Обслуживание за оборот" "Возврат пустого поддона за оборот" "Затраты на рейс" "Минимум оборотов, чтобы пластиковый поддон обходился не дороже деревянного" "Предельная цена пластикового поддона с доставкой при указанном числе оборотов" "Вернуть пример" "Цена должна быть больше нуля, число оборотов — не меньше одного, расходы — неотрицательными. До двух знаков после запятой, без разделителей тысяч." "При таких расходах сравняться в цене нельзя" "Затраты на деревянные и пластиковые поддоны")
+  "ko" (slice "목재" "플라스틱" "배송비 포함 장당 가격" "한 장당 평균 출하 횟수" "회당 관리비" "회당 빈 팔레트 회수비" "회당 비용" "플라스틱 팔레트의 회당 비용이 목재 이하가 되는 최소 출하 횟수" "입력한 횟수 기준 플라스틱 팔레트의 장당 최고 구매가 (배송비 포함)" "예시로 초기화" "가격은 0보다 크게, 횟수는 1 이상, 비용은 0 이상으로 입력하세요. 천 단위 구분 기호 없이 소수점 둘째 자리까지 입력할 수 있습니다." "현재 비용으로는 손익분기점에 도달할 수 없습니다" "목재와 플라스틱 팔레트 비용 비교")
+-}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $t := index $copy $lang | default $copy.en -}}
+{{- $comma := in (slice "es" "fr" "ru") $lang -}}
+<style>
+  .tripcost{--rule:#cbd4da;background:#f3f6f7;color:#202d36;padding:clamp(.8rem,3vw,1.6rem);margin:1.65rem 0;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .tripcost[hidden],.tripcost [hidden]{display:none!important}
+  .tripcost .tc-row{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));column-gap:clamp(.4rem,2vw,1.4rem);align-items:center;margin-bottom:.72rem}
+  .tripcost .tc-row>*:nth-child(n+2){text-align:right}
+  .tripcost input{display:block;background:#fff;border:1px solid #97a7b2;border-radius:2px;color:inherit;box-sizing:border-box;width:100%;min-width:0;height:44px;font:inherit;font-size:1.07rem;line-height:1.25;padding:.45rem .55rem}
+  .tripcost input[aria-invalid=true]{border-color:#a52e23}
+  .tripcost :is(input,button):focus-visible{outline:2px solid #9a3227;outline-offset:2px}
+  .tripcost .tc-total{border-block:1px solid var(--rule);padding:1rem 0;margin:1.1rem 0;font-weight:600}
+  .tripcost .tc-total b{font-size:clamp(1.2rem,3vw,1.7rem);line-height:1.2}
+  .tripcost .tc-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;font-size:.94rem;color:#394955}
+  .tripcost .tc-terms b{display:block;font-size:1.55rem;color:#155374;margin-bottom:.12rem;line-height:1.15}
+  .tripcost .tc-terms b.tc-na{font-size:1rem;line-height:1.35}
+  .tripcost .tc-warn{color:#942d22;font-size:.96rem}
+  .tripcost button{background:transparent;color:#8c3023;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;padding:.8rem 0 .25rem;min-height:44px;font-size:.94rem}
+  @media(max-width:520px){
+    .tripcost{font-size:.9rem}
+    .tripcost .tc-row{grid-template-columns:minmax(0,1.28fr) repeat(2,minmax(0,1fr))}
+    .tripcost input{font-size:1rem;padding:.32rem}
+    .tripcost .tc-terms{grid-template-columns:1fr;font-size:.9rem}
+    .tripcost .tc-terms div{display:flex;align-items:center;gap:.85rem}
+    .tripcost .tc-terms b{min-width:4rem;font-size:1.28rem}
+    .tripcost .tc-terms b.tc-na{min-width:0;flex:1 0 45%}
+  }
+</style>
+<div class="tripcost" role="group" aria-label="{{ index $t 12 }}" hidden>
+  <div class="tc-row"><span></span><b>{{ index $t 0 }}</b><b>{{ index $t 1 }}</b></div>
+  {{- range $i, $row := slice (slice "12" "36") (slice "8" "25") (slice "0.40" "0.10") (slice "0.60" "0.60") }}
+    {{- $name := index $t (add 2 $i) }}
+    <div class="tc-row">
+      <span>{{ $name }}</span>
+      {{- range $col, $v := $row }}
+        <input type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="{{ index $t $col }} · {{ $name }}" value="{{ if $comma }}{{ replace $v "." "," }}{{ else }}{{ $v }}{{ end }}">
+      {{- end }}
+    </div>
+  {{- end }}
+  <div role="status" aria-live="polite" aria-atomic="true">
+    <div class="tc-output">
+      <div class="tc-row tc-total">
+        <span>{{ index $t 6 }}</span>
+        <b aria-label="{{ index $t 0 }}"></b><b aria-label="{{ index $t 1 }}"></b>
+      </div>
+      <div class="tc-terms">
+        <div><b></b><span>{{ index $t 7 }}</span></div>
+        <div><b></b><span>{{ index $t 8 }}</span></div>
+      </div>
+    </div>
+    <div hidden class="tc-warn">{{ index $t 10 }}</div>
+  </div>
+  <button type="button">{{ index $t 9 }}</button>
+  <span hidden class="tc-unavailable">{{ index $t 11 }}</span>
+</div>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  const inputs = Array.from(root.querySelectorAll('input'));
+  const panel = root.querySelector('.tc-output');
+  const [wood, plastic, minimum, ceiling] = panel.querySelectorAll('b');
+  const warning = root.querySelector('.tc-warn');
+  const unavailable = root.querySelector('.tc-unavailable').textContent;
+  const locale = document.documentElement.lang || 'en';
+  const whole = new Intl.NumberFormat(locale);
+  const point = whole.formatToParts(1.1).find(p => p.type === 'decimal').value;
+  const money = cents => whole.format(cents / 100n) + point + String(cents % 100n).padStart(2, '0');
+  // Prices in cents, trips in hundredths. Keep the break-even test exact.
+  function hundredths(field, index) {
+    const raw = field.value.trim().replace(',', '.');
+    const [units, fraction = ''] = raw.split('.');
+    const value = /^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(raw)
+      ? BigInt(units + fraction.padEnd(2, '0')) : -1n;
+    const limit = index < 2 ? 1n : index < 4 ? 100n : 0n;
+    const invalid = value < limit;
+    field.setAttribute('aria-invalid', String(invalid));
+    return invalid ? null : value;
+  }
+  function render() {
+    const values = inputs.map(hundredths);
+    const bad = values.includes(null);
+    panel.hidden = bad;
+    warning.hidden = !bad;
+    if (bad) return;
+    const [w, p, nw, np, sw, sp, rw, rp] = values;
+    const woodTotal = 100n * w + nw * (sw + rw);
+    const plasticTotal = 100n * p + np * (sp + rp);
+    wood.textContent = money((woodTotal + nw / 2n) / nw);
+    plastic.textContent = money((plasticTotal + np / 2n) / np);
+    const room = woodTotal - nw * (sp + rp);
+    minimum.classList.toggle('tc-na', room <= 0n);
+    minimum.textContent = room > 0n ? whole.format((p * nw + room - 1n) / room) : unavailable;
+    // Round down to avoid suggesting a bid above the exact parity price.
+    ceiling.textContent = room > 0n ? money(room * np / (100n * nw)) : '—';
+  }
+  root.addEventListener('input', render);
+  root.querySelector('button').addEventListener('click', () => {
+    inputs.forEach(field => { field.value = field.defaultValue; });
+    render();
+  });
+  render();
+  root.hidden = false;
+})();
+</script>
